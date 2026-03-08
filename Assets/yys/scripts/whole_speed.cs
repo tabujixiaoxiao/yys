@@ -10,9 +10,12 @@ public class whole_speed : MonoBehaviour
     public static Camera[] arrcas;
     public  Camera[] arrcameras;
     public Transform[] arrTrans;//传入
-    public static Transform[] starrTrans;
     public int[] speeds;
+    public string[] names;
+    public bool[] friends;
+    public skill[] arrskills;
     public static unitdata[] arrunits;
+    public GameObject[] arrobjes;
     int Cmp(int x,int y)
     {
         return y.CompareTo(x);
@@ -20,10 +23,16 @@ public class whole_speed : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        arrskills=new skill[arrTrans.Length];
         arrunits = new unitdata[arrTrans.Length];
+        for(int i = 0; i < arrunits.Length; i++)
+        {
+            skill s1 = new skill(names[i] + "技能", 2, false, false);
+            arrskills[i] = s1;
+        }
         for(int i = 0; i < arrTrans.Length; i++)
         {
-            unitdata p1=new unitdata(speeds[i], arrTrans[i]);
+            unitdata p1 = new unitdata(names[i],speeds[i],friends[i],arrskills[i], arrTrans[i], arrobjes[i]);
             arrunits[i] = p1;
         }
         System.Array.Sort(arrunits, (a, b) => b.speed.CompareTo(a.speed));
@@ -33,7 +42,7 @@ public class whole_speed : MonoBehaviour
     }
     // Update is called once per frame
     void Update()
-    {
+    {    
         if (Input.GetKeyDown(KeyCode.Space))
         {   int w = curturn;
             curturn++;

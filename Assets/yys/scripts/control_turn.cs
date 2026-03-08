@@ -9,7 +9,7 @@ public class myturn0 : MonoBehaviour
     public bool flag = true;
     // Update is called once per frame
     void Update()
-    {   Vector3 v= whole_speed.arrunits[whole_speed.curturn].location.position;
+    {   Vector3 v= whole_speed.arrunits[whole_speed.curturn].transform.position;
         transform.position =v+new Vector3(0,-1.482f,-0.5f);
         Vector3 e = transform.localEulerAngles;
         e.y += speed * Time.deltaTime;
