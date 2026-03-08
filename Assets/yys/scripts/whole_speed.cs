@@ -25,10 +25,14 @@ public class whole_speed : MonoBehaviour
     {
         arrskills=new skill[arrTrans.Length];
         arrunits = new unitdata[arrTrans.Length];
-        for(int i = 0; i < arrunits.Length; i++)
+        /*for(int i = 0; i < arrunits.Length; i++)
         {
             skill s1 = new skill(names[i] + "¼¼ÄÜ", 2, false, false);
             arrskills[i] = s1;
+        }*/
+        for(int i = 0; i < SkillManager.Instance.skillDict.Count;i++)
+        {
+            arrskills[i] = SkillManager.Instance.skills[i.ToString()];
         }
         for(int i = 0; i < arrTrans.Length; i++)
         {
@@ -42,7 +46,19 @@ public class whole_speed : MonoBehaviour
     }
     // Update is called once per frame
     void Update()
-    {    
+    {   bool actskill=skills_active.nowactskill;
+        if (actskill)
+        {
+            if(Input.GetMouseButtonDown(0))
+            {
+                Ray ray = arrcameras[curturn].ScreenPointToRay(Input.mousePosition);
+                RaycastHit hit;
+                if(Physics.Raycast(ray, out hit))
+                {
+                   
+                }
+            }
+        }
         if (Input.GetKeyDown(KeyCode.Space))
         {   int w = curturn;
             curturn++;

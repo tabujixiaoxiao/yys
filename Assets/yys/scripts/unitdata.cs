@@ -5,7 +5,7 @@ public class skill
 {
     public string name;
     public int obje;//0为自己，1为敌人，2为全体,3为友方
-    public skill(string name, int obje, bool range_a, bool range_s)
+    public skill(string name, int obje)
     {
         this.name = name;
         this.obje = obje;

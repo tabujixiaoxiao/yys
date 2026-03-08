@@ -6,6 +6,7 @@ public class skills_active : MonoBehaviour
 {
     public skill curskill;
     public GameObject curobje;
+    public static bool nowactskill = false;
     // Start is called before the first frame update
     public void clickskill()
     {   
@@ -57,6 +58,8 @@ public class skills_active : MonoBehaviour
                 }
             }
         }
+        nowactskill = true;
+
     }
     // Update is called once per frame
     void Update()
