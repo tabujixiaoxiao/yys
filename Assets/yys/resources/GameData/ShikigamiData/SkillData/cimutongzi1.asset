@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: cimutongzi1
+  m_EditorClassIdentifier: 
+  skillId: 7
+  skillName: 111
+  icon: {fileID: 21300000, guid: 53f5512535b33234690cbaf0222984f1, type: 3}
+  counts: 1
+  cost: 0
+  targetType: 0
+  range: Enemy
+  damage: 20
+  heal: 0
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
