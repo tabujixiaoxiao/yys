@@ -83,7 +83,6 @@ public class skills_active : MonoBehaviour
             SkillData curskill = own.shikskill[curind];
             if (Input.GetMouseButtonDown(0))
             {
-                Debug.Log(1);
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
@@ -94,7 +93,6 @@ public class skills_active : MonoBehaviour
                     if (boolobj.enabled)
                     {
 
-                        Debug.Log("点击了技能范围内的对象");
                         //执行效果
 
                         for (int i = 0; i < whole_speed.arrobjes_pub.Length; i++)

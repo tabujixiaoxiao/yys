@@ -5,7 +5,6 @@ public class shikigamiDatas : ScriptableObject
 {
     public string shikigamiId;
     public string shikigamiName;
-    public int stspeed;
     public bool friend;
     public Sprite icon;
     public Sprite lihui;
