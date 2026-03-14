@@ -9,68 +9,57 @@ public class whole_speed : MonoBehaviour
     public Camera worldcamera;
     public static int curturn = 0;
     public GameObject[] arrobjes;
-    public static GameObject[] arrobjes_uipub;
+    public static int[] arrobjes_uipub;
     public static GameObject[] arrobjes_pub;
-    public List<GameObject> temp_objes;
-    public static int maxsize_queue = 10;
+    public static int maxsize_queue = 80;
+    public int cursize = 0;
+    public  Dictionary<int, Shikimanager> shikiMap;
+    public static List<Cur_Turn_Id>cur_turns_ids;
     public int Cmp(GameObject g1,GameObject g2)
     {
         float g1speed = g1.GetComponent<Shikimanager>().stspeed;
         float g2speed = g2.GetComponent<Shikimanager>().stspeed;
         return g2speed.CompareTo(g1speed);
     }
-    public int Cmppercent(GameObject g1, GameObject g2)
-    {
-        float g1speed = g1.GetComponent<Shikimanager>().percent_turn;
-        float g2speed = g2.GetComponent<Shikimanager>().percent_turn;
+    public int Cmppercent(Cur_Turn_Id g1, Cur_Turn_Id g2)
+    {  
+        float g1speed = g1.cur_percent;
+        float g2speed = g2.cur_percent;
         return g2speed.CompareTo(g1speed);
     }
     // Start is called before the first frame update
     void Awake()
     {
+        curturn = 0;
+        cursize = 0;
+        shikiMap = ShikiRegistry.shikiMap;
         worldcamera.enabled=true;
         System.Array.Sort(arrobjes,Cmp);//排序
-        arrobjes_uipub = new GameObject[maxsize_queue];
+        arrobjes_uipub = new int[maxsize_queue];
         float minn_speed = arrobjes[arrobjes.Length - 1].GetComponent<Shikimanager>().stspeed;
-        Debug.Log(minn_speed);
         arrobjes_pub = arrobjes;
-        for (int i = 0; i < arrobjes.Length; i++)
-        {
-            Shikimanager curs1 = arrobjes[i].GetComponent<Shikimanager>();
-            arrobjes[i].GetComponent<Shikimanager>().percent_turn =curs1.stspeed / minn_speed;//比例算出来
-            //Debug.Log(arrobjes[i].GetComponent<Shikimanager>().percent_turn);
-            curs1.percent_turn += 80;//加个常数避免负数
-            temp_objes.Add(arrobjes[i]);
-        }
-        temp_objes.Sort(Cmppercent);
         for(int i = 0; i < arrobjes.Length; i++)
         {
-            arrobjes_uipub[i] = arrobjes[i];
-        }//浅拷贝
-        int cursize = 0;
-        while (cursize < maxsize_queue)
-        {
-            arrobjes_uipub[cursize] = temp_objes[0];
-            cursize++;
-            temp_objes[0].GetComponent<Shikimanager>().percent_turn -= 1;//每次出队列的对象的百分比都要减去1
-            temp_objes.Sort(Cmppercent);
+            Shikimanager curs1 = arrobjes[i].GetComponent<Shikimanager>();
+            arrobjes[i].GetComponent<Shikimanager>().percent_turn = curs1.stspeed / minn_speed;//比例算出来
+            curs1.percent_turn += 80;//加个常数避免负数
         }
+        for (int i = 0; i < maxsize_queue; i++)
+        {
+            Shikimanager curs1 = arrobjes[i%arrobjes.Length].GetComponent<Shikimanager>();
+            Cur_Turn_Id curturnid =new Cur_Turn_Id(curs1.Id, curs1.percent_turn);
+            cur_turns_ids.Add(curturnid);
+            curs1.percent_turn -= 1;
+        }
+        cur_turns_ids.Sort(Cmppercent);
     }
     // Update is called once per frame
     void Update()
     {   
         shikigamiDatas curshiki = arrobjes[curturn].GetComponent<Shikimanager>().curshiki;
         if (skills_active.nowactskill)
-        {
-            int cursize = 0;
-            while (cursize < maxsize_queue)
-            {
-                arrobjes_uipub[cursize] = temp_objes[0];
-                cursize++;
-                temp_objes[0].GetComponent<Shikimanager>().percent_turn -= 1;//每次出队列的对象的百分比都要减去1
-                temp_objes.Sort(Cmppercent);
-            }//释放完技能更新当前队列的队员
-            int w = curturn;
+        {   
+            cursize=0;
             curturn++;
             curturn %= arrobjes.Length;
             skills_active.nowactskill = false;
