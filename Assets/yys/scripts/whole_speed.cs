@@ -1,7 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
-using JetBrains.Annotations;
 using UnityEngine;
 
 public class whole_speed : MonoBehaviour
@@ -13,57 +10,125 @@ public class whole_speed : MonoBehaviour
     public static GameObject[] arrobjes_pub;
     public static int maxsize_queue = 80;
     public int cursize = 0;
-    public  Dictionary<int, Shikimanager> shikiMap;
-    public static List<Cur_Turn_Id>cur_turns_ids;
-    public int Cmp(GameObject g1,GameObject g2)
+    public Dictionary<int, Shikimanager> shikiMap;
+    public static List<Cur_Turn_Id> cur_turns_ids = new List<Cur_Turn_Id>();
+
+    public int Cmp(GameObject g1, GameObject g2)
     {
         float g1speed = g1.GetComponent<Shikimanager>().stspeed;
         float g2speed = g2.GetComponent<Shikimanager>().stspeed;
         return g2speed.CompareTo(g1speed);
     }
-    public int Cmppercent(Cur_Turn_Id g1, Cur_Turn_Id g2)
-    {  
-        float g1speed = g1.cur_percent;
-        float g2speed = g2.cur_percent;
-        return g2speed.CompareTo(g1speed);
-    }
-    // Start is called before the first frame update
+
     void Awake()
     {
         curturn = 0;
         cursize = 0;
-        shikiMap = ShikiRegistry.shikiMap;
-        worldcamera.enabled=true;
-        System.Array.Sort(arrobjes,Cmp);//排序
+        worldcamera.enabled = true;
+        System.Array.Sort(arrobjes, Cmp);
         arrobjes_uipub = new int[maxsize_queue];
-        float minn_speed = arrobjes[arrobjes.Length - 1].GetComponent<Shikimanager>().stspeed;
         arrobjes_pub = arrobjes;
-        for(int i = 0; i < arrobjes.Length; i++)
-        {
-            Shikimanager curs1 = arrobjes[i].GetComponent<Shikimanager>();
-            arrobjes[i].GetComponent<Shikimanager>().percent_turn = curs1.stspeed / minn_speed;//比例算出来
-            curs1.percent_turn += 80;//加个常数避免负数
-        }
-        for (int i = 0; i < maxsize_queue; i++)
-        {
-            Shikimanager curs1 = arrobjes[i%arrobjes.Length].GetComponent<Shikimanager>();
-            Cur_Turn_Id curturnid =new Cur_Turn_Id(curs1.Id, curs1.percent_turn);
-            cur_turns_ids.Add(curturnid);
-            curs1.percent_turn -= 1;
-        }
-        cur_turns_ids.Sort(Cmppercent);
+        ShikiRegistry.Register(arrobjes_pub);
+        shikiMap = ShikiRegistry.shikiMap;
+        BuildTurnQueue();
+        SyncCurrentTurnWithQueue();
     }
-    // Update is called once per frame
-    void Update()
-    {   
-        shikigamiDatas curshiki = arrobjes[curturn].GetComponent<Shikimanager>().curshiki;
-        if (skills_active.nowactskill)
-        {   
-            cursize=0;
-            curturn++;
-            curturn %= arrobjes.Length;
-            skills_active.nowactskill = false;
 
+    void BuildTurnQueue()
+    {
+        cur_turns_ids.Clear();
+        if (arrobjes == null || arrobjes.Length == 0)
+        {
+            return;
+        }
+
+        float minSpeed = Mathf.Max(1f, arrobjes[arrobjes.Length - 1].GetComponent<Shikimanager>().stspeed);
+        List<Cur_Turn_Id> generatedTurns = new List<Cur_Turn_Id>(maxsize_queue * arrobjes.Length);
+        for (int i = 0; i < arrobjes.Length; i++)
+        {
+            Shikimanager shikiManager = arrobjes[i].GetComponent<Shikimanager>();
+            if (shikiManager == null)
+            {
+                continue;
+            }
+
+            float speed = Mathf.Max(1f, shikiManager.stspeed);
+            float turnInterval = minSpeed / speed;
+            shikiManager.percent_turn = turnInterval;
+
+            for (int turnIndex = 0; turnIndex < maxsize_queue; turnIndex++)
+            {
+                float absoluteOrder = turnInterval * (turnIndex + 1);
+                generatedTurns.Add(new Cur_Turn_Id(shikiManager.Id, absoluteOrder));
+            }
+        }
+
+        generatedTurns.Sort(CompareTurnOrder);
+
+        for (int i = 0; i < Mathf.Min(maxsize_queue, generatedTurns.Count); i++)
+        {
+            cur_turns_ids.Add(generatedTurns[i]);
+            arrobjes_uipub[i] = generatedTurns[i].turn_id;
+        }
+    }
+
+    int CompareTurnOrder(Cur_Turn_Id left, Cur_Turn_Id right)
+    {
+        int compare = left.cur_percent.CompareTo(right.cur_percent);
+        if (compare != 0)
+        {
+            return compare;
+        }
+
+        if (shikiMap != null &&
+            shikiMap.TryGetValue(left.turn_id, out Shikimanager leftShiki) &&
+            shikiMap.TryGetValue(right.turn_id, out Shikimanager rightShiki))
+        {
+            compare = rightShiki.stspeed.CompareTo(leftShiki.stspeed);
+            if (compare != 0)
+            {
+                return compare;
+            }
+        }
+
+        return left.turn_id.CompareTo(right.turn_id);
+    }
+
+    void SyncCurrentTurnWithQueue()
+    {
+        if (cur_turns_ids.Count == 0 || arrobjes_pub == null)
+        {
+            curturn = 0;
+            return;
+        }
+
+        int currentId = cur_turns_ids[0].turn_id;
+        for (int i = 0; i < arrobjes_pub.Length; i++)
+        {
+            Shikimanager shikiManager = arrobjes_pub[i].GetComponent<Shikimanager>();
+            if (shikiManager != null && shikiManager.Id == currentId)
+            {
+                curturn = i;
+                return;
+            }
+        }
+
+        curturn = 0;
+    }
+
+    void Update()
+    {
+        System.Array.Sort(arrobjes_pub, Cmp);
+        if (skills_active.nowactskill)
+        {
+            cursize = 0;
+            if (cur_turns_ids.Count > 0)
+            {
+                cur_turns_ids.RemoveAt(0);
+            }
+
+            SyncCurrentTurnWithQueue();
+            skills_active.nowactskill = false;
         }
     }
 }

@@ -1,22 +1,41 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ShikiRegistry : MonoBehaviour
 {
-
     public static Dictionary<int, Shikimanager> shikiMap = new Dictionary<int, Shikimanager>();
-    void Awake()
+
+    public static void Register(GameObject[] shikiObjects)
     {
         shikiMap.Clear();
-        for (int i = 0; i < whole_speed.arrobjes_pub.Length; i++)
+        if (shikiObjects == null)
         {
-            GameObject obj = whole_speed.arrobjes_pub[i];
+            return;
+        }
+
+        for (int i = 0; i < shikiObjects.Length; i++)
+        {
+            GameObject obj = shikiObjects[i];
+            if (obj == null)
+            {
+                continue;
+            }
+
             Shikimanager shikiManager = obj.GetComponent<Shikimanager>();
             if (shikiManager != null)
             {
                 shikiMap[shikiManager.Id] = shikiManager;
             }
         }
+    }
+
+    void Awake()
+    {
+        if (whole_speed.arrobjes_pub == null || whole_speed.arrobjes_pub.Length == 0)
+        {
+            return;
+        }
+
+        Register(whole_speed.arrobjes_pub);
     }
 }

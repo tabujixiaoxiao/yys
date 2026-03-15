@@ -1,116 +1,238 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class skills_active : MonoBehaviour
 {
     public skill curskill;
     public GameObject curobje;
-    public static bool chosebool = false;// «∑Ò—°‘Ò¡Àººƒ‹
-    public static bool nowactskill = false;// «∑ÒÕÍ≥… Õ∑≈
-    public int curind;//µ„ª˜µƒƒƒ∏ˆººƒ‹
-    // Start is called before the first frame update    
+    public static bool chosebool = false;
+    public static bool nowactskill = false;
+    public int curind;//ÂΩìÂâçÈÄâÊã©ÁöÑÁ¨¨Âá†‰∏™ÊäÄËÉΩ
+
+    private static readonly List<GameObject> highlightedTargets = new List<GameObject>();
+    private List<GameObject> activeTargets = new List<GameObject>();//Â≠òÊîæÈÄâÊã©ÁöÑÁõÆÊ†á
+
     public void Start()
     {
         chosebool = false;
         nowactskill = false;
+        ClearHighlights();
     }
+
     public void clickskill()
-    {   if (chosebool) return;
-        int curturn = whole_speed.curturn;
-        shikigamiDatas own = whole_speed.arrobjes_pub[curturn].GetComponent<Shikimanager>().curshiki;
-        bool own_friend = whole_speed.arrobjes_pub[curturn].GetComponent<Shikimanager>().friend;
-        SkillData curskill = own.shikskill[curind];
-        if (curskill.range == "Self")
+    {
+        int currentTurn = whole_speed.curturn;
+        GameObject currentObj = whole_speed.arrobjes_pub[currentTurn];
+        Shikimanager currentManager = currentObj.GetComponent<Shikimanager>();
+        if (currentManager == null || currentManager.curshiki == null)
         {
             return;
         }
-        else if (curskill.range == "Enemy")
+
+        SkillData currentSkill = currentManager.curshiki.shikskill[curind];
+        if (currentSkill == null)
         {
-            int size = whole_speed.arrobjes_pub.Length;
-            for (int i = 0; i < size; i++)
-            {
-                GameObject next = whole_speed.arrobjes_pub[i];
-                shikigamiDatas next_shiki = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().curshiki;
-                bool  next_friend = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().friend;
-                if (next_friend != own_friend)
-                {
-                    Light curli = next.GetComponentInChildren<Light>();
-                    curli.enabled = true;
-                }
-            }
-            //ººƒ‹Œ™µ–»À
+            return;
         }
-        else if (curskill.range == "All")
-        {
-            int size = whole_speed.arrobjes_pub.Length;
-            for (int i = 0; i < size; i++)
-            {
-                GameObject next = whole_speed.arrobjes_pub[i];
-                shikigamiDatas next_shiki = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().curshiki;
-                Light curli = next.GetComponentInChildren<Light>();
-                curli.enabled = true;
-            }
 
-        }//»´ÃÂ
-        else if (curskill.range == "Friendly")
+        if (currentSkill.range == "Self")
         {
-            int size = whole_speed.arrobjes_pub.Length;
-            for (int i = 0; i < size; i++)
-            {
-                GameObject next = whole_speed.arrobjes_pub[i];
-                shikigamiDatas next_shiki = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().curshiki;
-                bool next_friend = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().friend;
-                if (next_friend == own_friend)
-                {
-                    Light curli = next.GetComponentInChildren<Light>();
-                    curli.enabled = true;
-                }
-            }
-        }//”—∑Ω
+            ClearSelection();
+            return;
+        }
+
         chosebool = true;
-
-
+        RefreshHighlights(currentManager.friend, currentSkill.range);
     }
-    // Update is called once per frame
+
     void Update()
     {
-        if (chosebool)
+        if (!chosebool)
         {
-            int curturn = whole_speed.curturn;
-            shikigamiDatas own = whole_speed.arrobjes_pub[curturn].GetComponent<Shikimanager>().curshiki;
-            SkillData curskill = own.shikskill[curind];
-            if (Input.GetMouseButtonDown(0))
+            return;
+        }
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        if (!Input.GetMouseButtonDown(0))
+        {
+            return;
+        }
+
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (!Physics.Raycast(ray, out RaycastHit hit))
+        {
+            return;
+        }
+
+        Shikimanager targetManager = hit.collider.GetComponentInParent<Shikimanager>();
+        if (targetManager == null)
+        {
+            return;
+        }
+
+        Light targetLight = targetManager.GetComponentInChildren<Light>();
+        if (targetLight == null || !targetLight.enabled)
+        {
+            return;
+        }
+
+        ChoseTargets(whole_speed.arrobjes_pub[whole_speed.curturn], targetManager.gameObject);
+        Settleskill(whole_speed.arrobjes_pub[whole_speed.curturn]);
+        ClearSelection();
+        nowactskill = true;
+    }
+
+    void Settleskill(GameObject g1)
+    {
+        SkillData curskill = g1.GetComponent<Shikimanager>().curshiki.shikskill[curind];
+        int damage = curskill.damage;
+        int heal = curskill.heal;
+        float pullBarPercent = curskill.pullBarPercent;
+        float pushBarPercent = curskill.pushBarPercent;
+
+        if (damage != 0)
+        {
+            for (int i = 0; i < activeTargets.Count; i++)
             {
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                RaycastHit hit;
-                if (Physics.Raycast(ray, out hit))
+                GameObject target = activeTargets[i];
+                Shikimanager targetManager = target.GetComponent<Shikimanager>();
+                if (targetManager != null)
                 {
-                    GameObject obj = hit.collider.gameObject;
-                    Light boolobj = obj.GetComponentInChildren<Light>();
-                    if(boolobj==null||obj==null) return;
-                    if (boolobj.enabled)
-                    {
-
-                        //÷¥–––ßπ˚
-
-                        for (int i = 0; i < whole_speed.arrobjes_pub.Length; i++)
-                        {
-                            GameObject next = whole_speed.arrobjes_pub[i];
-                            shikigamiDatas next_shiki = whole_speed.arrobjes_pub[i].GetComponent<Shikimanager>().curshiki;
-                            Light curli = next.GetComponentInChildren<Light>();
-                            curli.enabled = false;
-                        }//√µ∆
-                        chosebool = false;
-                        nowactskill = true;
-                    }
-                    else
-                    {
-                        return;
-                    }
+                    targetManager.HP = Mathf.Max(targetManager.HP - damage, targetManager.maxHP);
                 }
             }
         }
+
+        if (heal != 0)
+        {
+            for (int i = 0; i < activeTargets.Count; i++)
+            {
+                GameObject target = activeTargets[i];
+                Shikimanager targetManager = target.GetComponent<Shikimanager>();
+                if (targetManager != null)
+                {
+                    targetManager.HP = Mathf.Min(heal + targetManager.HP, targetManager.maxHP);
+                }
+            }
+        }
+
+        if (pullBarPercent != 0 || pushBarPercent != 0)
+        {
+            for (int i = 0; i < activeTargets.Count; i++)
+            {
+                GameObject target = activeTargets[i];
+                Shikimanager targetManager = target.GetComponent<Shikimanager>();
+                if (targetManager != null)
+                {
+                    targetManager.percent_turn += pullBarPercent - pushBarPercent;
+                }
+            }
+        }
+    }
+
+    void ChoseTargets(GameObject g1, GameObject g2)
+    {
+        SkillData curskill = g1.GetComponent<Shikimanager>().curshiki.shikskill[curind];
+        if (curskill.counts == 1)
+        {
+            activeTargets.Add(g2);
+            return;
+        }
+
+        for (int i = 0; i < whole_speed.arrobjes_pub.Length; i++)
+        {
+            GameObject target = whole_speed.arrobjes_pub[i];
+            Light targetLight = target.GetComponentInChildren<Light>();
+            if (targetLight != null && targetLight.enabled)
+            {
+                continue;
+            }
+
+            activeTargets.Add(target);
+        }
+    }
+
+    void RefreshHighlights(bool ownFriend, string range)
+    {
+        ClearHighlights();
+        if (whole_speed.arrobjes_pub == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < whole_speed.arrobjes_pub.Length; i++)
+        {
+            GameObject target = whole_speed.arrobjes_pub[i];
+            if (!ShouldHighlight(target, ownFriend, range))
+            {
+                continue;
+            }
+
+            Light targetLight = target.GetComponentInChildren<Light>();
+            if (targetLight == null)
+            {
+                continue;
+            }
+
+            targetLight.enabled = true;
+            highlightedTargets.Add(target);
+        }
+    }
+
+    bool ShouldHighlight(GameObject target, bool ownFriend, string range)
+    {
+        Shikimanager targetManager = target.GetComponent<Shikimanager>();
+        if (targetManager == null)
+        {
+            return false;
+        }
+
+        if (range == "All")
+        {
+            return true;
+        }
+
+        if (range == "Enemy")
+        {
+            return targetManager.friend != ownFriend;
+        }
+
+        if (range == "Friendly")
+        {
+            return targetManager.friend == ownFriend;
+        }
+
+        return false;
+    }
+
+    void ClearSelection()
+    {
+        chosebool = false;
+        ClearHighlights();
+    }
+
+    static void ClearHighlights()
+    {
+        for (int i = 0; i < highlightedTargets.Count; i++)
+        {
+            GameObject target = highlightedTargets[i];
+            if (target == null)
+            {
+                continue;
+            }
+
+            Light targetLight = target.GetComponentInChildren<Light>();
+            if (targetLight != null)
+            {
+                targetLight.enabled = false;
+            }
+        }
+
+        highlightedTargets.Clear();
     }
 }

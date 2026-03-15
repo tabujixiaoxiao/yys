@@ -134,7 +134,6 @@ GameObject:
   - component: {fileID: 114829101}
   - component: {fileID: 114829100}
   - component: {fileID: 114829099}
-  - component: {fileID: 114829098}
   m_Layer: 5
   m_Name: Button_turns (9)
   m_TagString: Untagged
@@ -161,20 +160,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114829098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 114829096}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &114829099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,7 +204,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114829098}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -325,7 +310,6 @@ GameObject:
   - component: {fileID: 388255064}
   - component: {fileID: 388255063}
   - component: {fileID: 388255062}
-  - component: {fileID: 388255061}
   m_Layer: 5
   m_Name: Button_turns (10)
   m_TagString: Untagged
@@ -352,20 +336,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: -25}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &388255061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388255059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &388255062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -410,7 +380,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 388255061}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -472,7 +442,6 @@ GameObject:
   - component: {fileID: 433660901}
   - component: {fileID: 433660900}
   - component: {fileID: 433660899}
-  - component: {fileID: 433660898}
   m_Layer: 5
   m_Name: Button_turns (7)
   m_TagString: Untagged
@@ -499,20 +468,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 100}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &433660898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 433660896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &433660899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,7 +512,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 433660898}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -619,7 +574,6 @@ GameObject:
   - component: {fileID: 449563310}
   - component: {fileID: 449563309}
   - component: {fileID: 449563308}
-  - component: {fileID: 449563307}
   m_Layer: 5
   m_Name: Button_turns (4)
   m_TagString: Untagged
@@ -646,20 +600,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 231}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &449563307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 449563305}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &449563308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -704,7 +644,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 449563307}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -1032,7 +972,7 @@ MonoBehaviour:
   - {fileID: 1108429903}
   - {fileID: 1466931003}
   - {fileID: 781420189}
-  temp_objes: []
+  cursize: 0
 --- !u!4 &592259289
 Transform:
   m_ObjectHideFlags: 0
@@ -1304,10 +1244,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 1
   curshiki: {fileID: 11400000, guid: 22d5fb24443df0b4ba954ae2995bf642, type: 2}
   friend: 0
   stspeed: 4
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &740473693
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,7 +1263,6 @@ GameObject:
   - component: {fileID: 740473698}
   - component: {fileID: 740473697}
   - component: {fileID: 740473696}
-  - component: {fileID: 740473695}
   m_Layer: 5
   m_Name: Button_turns (6)
   m_TagString: Untagged
@@ -1347,20 +1289,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 125}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &740473695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 740473693}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &740473696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1405,7 +1333,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 740473695}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -1574,10 +1502,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 6
   curshiki: {fileID: 11400000, guid: 654af22f2b60c904c829bec6d0e2bf8c, type: 2}
   friend: 1
   stspeed: 15
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &810547019
 GameObject:
   m_ObjectHideFlags: 0
@@ -1915,7 +1846,6 @@ GameObject:
   - component: {fileID: 966187041}
   - component: {fileID: 966187040}
   - component: {fileID: 966187039}
-  - component: {fileID: 966187038}
   - component: {fileID: 966187037}
   m_Layer: 5
   m_Name: Button_turns (1)
@@ -1955,7 +1885,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f80c3fb2cee632941a21e334de8982b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turns_objes: []
   btns:
   - {fileID: 388255062}
   - {fileID: 114829099}
@@ -1967,21 +1896,6 @@ MonoBehaviour:
   - {fileID: 1256012854}
   - {fileID: 1939644009}
   - {fileID: 966187039}
-  max_turnsize: 10
---- !u!114 &966187038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 966187035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &966187039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2026,7 +1940,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 966187038}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -2499,10 +2413,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 2
   curshiki: {fileID: 11400000, guid: 22d5fb24443df0b4ba954ae2995bf642, type: 2}
   friend: 0
   stspeed: 8
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &1108429903
 GameObject:
   m_ObjectHideFlags: 0
@@ -2622,10 +2539,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 4
   curshiki: {fileID: 11400000, guid: 22d5fb24443df0b4ba954ae2995bf642, type: 2}
   friend: 1
   stspeed: 5
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &1185556774
 GameObject:
   m_ObjectHideFlags: 0
@@ -2732,7 +2652,6 @@ GameObject:
   - component: {fileID: 1256012856}
   - component: {fileID: 1256012855}
   - component: {fileID: 1256012854}
-  - component: {fileID: 1256012853}
   m_Layer: 5
   m_Name: Button_turns (3)
   m_TagString: Untagged
@@ -2759,20 +2678,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 264}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1256012853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1256012851}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &1256012854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2817,7 +2722,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1256012853}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -2986,10 +2891,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 3
   curshiki: {fileID: 11400000, guid: e9bbe82432195194ea77a2ee051d9e9e, type: 2}
   friend: 0
   stspeed: 12
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &1466931003
 GameObject:
   m_ObjectHideFlags: 0
@@ -3109,10 +3017,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09aa589dba3e28343be83283a77751d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Id: 5
   curshiki: {fileID: 11400000, guid: e9bbe82432195194ea77a2ee051d9e9e, type: 2}
   friend: 1
   stspeed: 10
   percent_turn: 0
+  maxHP: 0
+  HP: 0
 --- !u!1 &1483127067
 GameObject:
   m_ObjectHideFlags: 0
@@ -3288,6 +3199,7 @@ GameObject:
   - component: {fileID: 1646446268}
   - component: {fileID: 1646446267}
   - component: {fileID: 1646446271}
+  - component: {fileID: 1646446272}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -3392,6 +3304,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a4196a044cb6414884d44641a74e18d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1646446272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646446266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c38b63a5b6aaab4a96d227d61eddbf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1669679819
@@ -3521,7 +3445,6 @@ GameObject:
   - component: {fileID: 1689432467}
   - component: {fileID: 1689432466}
   - component: {fileID: 1689432465}
-  - component: {fileID: 1689432464}
   m_Layer: 5
   m_Name: Button_turns (8)
   m_TagString: Untagged
@@ -3548,20 +3471,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 75}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1689432464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1689432462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &1689432465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3606,7 +3515,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1689432464}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -3668,7 +3577,6 @@ GameObject:
   - component: {fileID: 1803823259}
   - component: {fileID: 1803823258}
   - component: {fileID: 1803823257}
-  - component: {fileID: 1803823256}
   m_Layer: 5
   m_Name: Button_turns (5)
   m_TagString: Untagged
@@ -3695,20 +3603,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 180}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1803823256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803823254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &1803823257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3753,7 +3647,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1803823256}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
@@ -3935,7 +3829,6 @@ GameObject:
   - component: {fileID: 1939644011}
   - component: {fileID: 1939644010}
   - component: {fileID: 1939644009}
-  - component: {fileID: 1939644008}
   m_Layer: 5
   m_Name: Button_turns (2)
   m_TagString: Untagged
@@ -3962,20 +3855,6 @@ RectTransform:
   m_AnchoredPosition: {x: 880, y: 306}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1939644008
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1939644006}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b244d16ec8dd424ea3854ab10724807, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curobje: {fileID: 0}
-  curind: 2
 --- !u!114 &1939644009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4020,7 +3899,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1939644008}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: skills_active, Assembly-CSharp
         m_MethodName: clickskill
         m_Mode: 1
