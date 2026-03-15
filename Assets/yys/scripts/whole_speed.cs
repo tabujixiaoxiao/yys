@@ -10,7 +10,7 @@ public class whole_speed : MonoBehaviour
     public static GameObject[] arrobjes_pub;
     public static int maxsize_queue = 80;
     public int cursize = 0;
-    public Dictionary<int, Shikimanager> shikiMap;
+    public static Dictionary<int, Shikimanager> shikiMap;
     public static List<Cur_Turn_Id> cur_turns_ids = new List<Cur_Turn_Id>();
 
     public int Cmp(GameObject g1, GameObject g2)
@@ -72,7 +72,7 @@ public class whole_speed : MonoBehaviour
         }
     }
 
-    int CompareTurnOrder(Cur_Turn_Id left, Cur_Turn_Id right)
+    static public int CompareTurnOrder(Cur_Turn_Id left, Cur_Turn_Id right)
     {
         int compare = left.cur_percent.CompareTo(right.cur_percent);
         if (compare != 0)
@@ -105,20 +105,16 @@ public class whole_speed : MonoBehaviour
         int currentId = cur_turns_ids[0].turn_id;
         for (int i = 0; i < arrobjes_pub.Length; i++)
         {
-            Shikimanager shikiManager = arrobjes_pub[i].GetComponent<Shikimanager>();
+            Shikimanager shikiManager = shikiMap[cur_turns_ids[0].turn_id].GetComponent<Shikimanager>();
             if (shikiManager != null && shikiManager.Id == currentId)
             {
-                curturn = i;
                 return;
             }
         }
-
-        curturn = 0;
     }
 
     void Update()
     {
-        System.Array.Sort(arrobjes_pub, Cmp);
         if (skills_active.nowactskill)
         {
             cursize = 0;
@@ -126,9 +122,11 @@ public class whole_speed : MonoBehaviour
             {
                 cur_turns_ids.RemoveAt(0);
             }
-
+            Debug.Log(cur_turns_ids.Count);
             SyncCurrentTurnWithQueue();
+            cur_turns_ids.Sort(CompareTurnOrder);
             skills_active.nowactskill = false;
+            curturn++;
         }
     }
 }
