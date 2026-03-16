@@ -1,0 +1,53 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+public class Hp_manager : MonoBehaviour
+{
+    public Shikimanager[] shikimanagers;
+    public Camera cma1;
+    public Vector3 offset = new Vector3(0, 2f, 0);
+    public GameObject[] objes;
+
+    void Start()
+    {
+        if (objes.Length != shikimanagers.Length)
+        {
+            Debug.LogError("objes 和 shikimanagers 数组长度不一致！");
+            return;
+        }
+
+        for (int i = 0; i < shikimanagers.Length; i++)
+        {
+            if (shikimanagers[i] != null && shikimanagers[i].curhp != null)
+            {
+                shikimanagers[i].curhp.maxValue = shikimanagers[i].maxHP;
+            }
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (objes.Length != shikimanagers.Length) return;
+
+        for (int i = 0; i < objes.Length; i++)
+        {
+            if (objes[i] == null || shikimanagers[i] == null || shikimanagers[i].curhp == null)
+                continue;
+            GameObject target = objes[i];
+            Slider slider = shikimanagers[i].curhp;
+
+            Vector3 screenPos = cma1.WorldToScreenPoint(target.transform.position + offset);
+
+            if (screenPos.z <= 0)
+            {
+                slider.gameObject.SetActive(false);
+                continue;
+            }
+            slider.gameObject.SetActive(true);
+            slider.transform.position = screenPos;
+            slider.maxValue = shikimanagers[i].maxHP;
+            slider.value = shikimanagers[i].HP;
+        }
+    }
+}

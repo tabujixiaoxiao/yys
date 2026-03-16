@@ -5,10 +5,9 @@ using UnityEngine.EventSystems;
 public class skills_active : MonoBehaviour
 {
     public skill curskill;
-    public GameObject curobje;
     public static bool chosebool = false;
     public static bool nowactskill = false;
-    public int curind;//当前选择的第几个技能
+    public static int curind;//当前选择的第几个技能
 
     private static readonly List<GameObject> highlightedTargets = new List<GameObject>();
     private List<GameObject> activeTargets = new List<GameObject>();//存放选择的目标
@@ -20,8 +19,9 @@ public class skills_active : MonoBehaviour
         ClearHighlights();
     }
 
-    public void clickskill()
+    public void clickskill(int indx)
     {
+        curind = indx;
         int currentTurn = whole_speed.curturn;
         GameObject currentObj = whole_speed.arrobjes_pub[currentTurn];
         Shikimanager currentManager = currentObj.GetComponent<Shikimanager>();
@@ -89,7 +89,10 @@ public class skills_active : MonoBehaviour
 
     void Settleskill(GameObject g1)
     {
+
         SkillData curskill = g1.GetComponent<Shikimanager>().curshiki.shikskill[curind];
+        GameObject currentObj = whole_speed.arrobjes_pub[whole_speed.curturn];
+        //Debug.Log(currentObj);
         int damage = curskill.damage;
         int heal = curskill.heal;
         float pullBarPercent = curskill.pullBarPercent;
@@ -100,10 +103,11 @@ public class skills_active : MonoBehaviour
             for (int i = 0; i < activeTargets.Count; i++)
             {
                 GameObject target = activeTargets[i];
+                Debug.Log(target);
                 Shikimanager targetManager = target.GetComponent<Shikimanager>();
                 if (targetManager != null)
                 {
-                    targetManager.HP = Mathf.Max(targetManager.HP - damage, targetManager.maxHP);
+                    targetManager.HP = Mathf.Max(targetManager.HP - damage, 0);
                 }
             }
         }
@@ -137,6 +141,7 @@ public class skills_active : MonoBehaviour
 
     void ChoseTargets(GameObject g1, GameObject g2)
     {
+        activeTargets.Clear();
         SkillData curskill = g1.GetComponent<Shikimanager>().curshiki.shikskill[curind];
         if (curskill.counts == 1)
         {
@@ -148,12 +153,10 @@ public class skills_active : MonoBehaviour
         {
             GameObject target = whole_speed.arrobjes_pub[i];
             Light targetLight = target.GetComponentInChildren<Light>();
-            if (targetLight != null && targetLight.enabled)
+            if (targetLight.enabled)
             {
-                continue;
+                activeTargets.Add(target);
             }
-
-            activeTargets.Add(target);
         }
     }
 

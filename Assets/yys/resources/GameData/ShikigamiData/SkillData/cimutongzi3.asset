@@ -15,7 +15,7 @@ MonoBehaviour:
   skillId: 9
   skillName: q2ew
   icon: {fileID: 21300000, guid: e11a7e1d5b112c2458cc3d04a4c57e2e, type: 3}
-  counts: 3
+  counts: 1
   cost: 3
   targetType: 0
   range: Enemy

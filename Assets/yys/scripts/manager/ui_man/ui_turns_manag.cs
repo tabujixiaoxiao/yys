@@ -36,7 +36,6 @@ public class ui_turns_manag : MonoBehaviour
 
             curimage.sprite = shikiManager.curshiki.icon;
         }
-
         for (int i = showCount; i < btns.Length; i++)
         {
             Image curimage = btns[i].GetComponent<Image>();
