@@ -138,7 +138,9 @@ public class skills_active : MonoBehaviour
                     stcurturn++;
                 }
                 Debug.Log(cur_turns_ids[stcurturn].cur_percent);
-                cur_turns_ids[stcurturn].cur_percent =cur_turns_ids[stcurturn].cur_percent + pullBarPercent - pushBarPercent;
+                float mxpercent = cur_turns_ids[0].cur_percent;
+                cur_turns_ids.Add(new Cur_Turn_Id(cur_turns_ids[stcurturn].turn_id,
+                    Mathf.Max(cur_turns_ids[stcurturn].cur_percent + pullBarPercent - pushBarPercent,mxpercent)));
                 Debug.Log(cur_turns_ids[stcurturn].cur_percent);
             }
         }
