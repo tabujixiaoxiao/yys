@@ -11,6 +11,7 @@ public class skills_active : MonoBehaviour
 
     private static readonly List<GameObject> highlightedTargets = new List<GameObject>();
     private List<GameObject> activeTargets = new List<GameObject>();//存放选择的目标
+    public Dictionary<int, Shikimanager> shikiMap = ShikiRegistry.shikiMap;
 
     public void Start()
     {
@@ -89,7 +90,6 @@ public class skills_active : MonoBehaviour
 
     void Settleskill(GameObject g1)
     {
-
         SkillData curskill = g1.GetComponent<Shikimanager>().curshiki.shikskill[curind];
         GameObject currentObj = whole_speed.arrobjes_pub[whole_speed.curturn];
         //Debug.Log(currentObj);
@@ -97,13 +97,13 @@ public class skills_active : MonoBehaviour
         int heal = curskill.heal;
         float pullBarPercent = curskill.pullBarPercent;
         float pushBarPercent = curskill.pushBarPercent;
-
+        List<Cur_Turn_Id> cur_turns_ids=whole_speed.cur_turns_ids;
+        Debug.Log("当前的速度"+cur_turns_ids[0].cur_percent);
         if (damage != 0)
         {
             for (int i = 0; i < activeTargets.Count; i++)
             {
                 GameObject target = activeTargets[i];
-                Debug.Log(target);
                 Shikimanager targetManager = target.GetComponent<Shikimanager>();
                 if (targetManager != null)
                 {
@@ -131,10 +131,15 @@ public class skills_active : MonoBehaviour
             {
                 GameObject target = activeTargets[i];
                 Shikimanager targetManager = target.GetComponent<Shikimanager>();
-                if (targetManager != null)
+                int targetId = targetManager.Id;
+                int stcurturn= 0;
+                while (cur_turns_ids[stcurturn].turn_id != targetId)
                 {
-                    targetManager.percent_turn += pullBarPercent - pushBarPercent;
+                    stcurturn++;
                 }
+                Debug.Log(cur_turns_ids[stcurturn].cur_percent);
+                cur_turns_ids[stcurturn].cur_percent =cur_turns_ids[stcurturn].cur_percent + pullBarPercent - pushBarPercent;
+                Debug.Log(cur_turns_ids[stcurturn].cur_percent);
             }
         }
     }

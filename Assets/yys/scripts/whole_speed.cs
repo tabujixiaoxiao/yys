@@ -53,13 +53,12 @@ public class whole_speed : MonoBehaviour
             }
 
             float speed = Mathf.Max(1f, shikiManager.stspeed);
-            float turnInterval = minSpeed / speed;
-            shikiManager.percent_turn = turnInterval;
+            float turnInterval = speed / minSpeed;
+            shikiManager.percent_turn = turnInterval + 40f;
 
             for (int turnIndex = 0; turnIndex < maxsize_queue; turnIndex++)
             {
-                float absoluteOrder = turnInterval * (turnIndex + 1);
-                generatedTurns.Add(new Cur_Turn_Id(shikiManager.Id, absoluteOrder));
+                generatedTurns.Add(new Cur_Turn_Id(shikiManager.Id, shikiManager.percent_turn - turnIndex));
             }
         }
 
@@ -74,7 +73,7 @@ public class whole_speed : MonoBehaviour
 
     int CompareTurnOrder(Cur_Turn_Id left, Cur_Turn_Id right)
     {
-        int compare = left.cur_percent.CompareTo(right.cur_percent);
+        int compare = right.cur_percent.CompareTo(left.cur_percent);
         if (compare != 0)
         {
             return compare;
@@ -96,6 +95,7 @@ public class whole_speed : MonoBehaviour
 
     void SyncCurrentTurnWithQueue()
     {
+        cur_turns_ids.Sort(CompareTurnOrder);
         if (cur_turns_ids.Count == 0 || arrobjes_pub == null)
         {
             curturn = 0;
