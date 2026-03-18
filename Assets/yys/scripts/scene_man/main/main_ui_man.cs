@@ -3,26 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class log_ma : MonoBehaviour
+public class main_ui_man : MonoBehaviour
 {
-    public bool flag = false;
     // Start is called before the first frame update
+    public bool flag = false;
     void Start()
     {
         flag = false;
     }
 
     // Update is called once per frame
-    public void On_click()
+    public void  Onclick()
     {
-        Debug.Log(1);
         flag = true;
-        if (flag == true)
+        if (flag)
         {
-            Debug.Log(1);
+            curvalue.nextSceneName = "map_scenes";
             SceneManager.LoadScene("qiehuan_scenes");
-            while (curvalue.nowbar <= 100) ;
-            SceneManager.LoadScene("basic_scenes");
         }
     }
 }
