@@ -98,7 +98,7 @@ public class skills_active : MonoBehaviour
         float pullBarPercent = curskill.pullBarPercent;
         float pushBarPercent = curskill.pushBarPercent;
         List<Cur_Turn_Id> cur_turns_ids=whole_speed.cur_turns_ids;
-        Debug.Log("当前的速度"+cur_turns_ids[0].cur_percent);
+        // Debug.Log("当前的速度"+cur_turns_ids[0].cur_percent);
         if (damage != 0)
         {
             for (int i = 0; i < activeTargets.Count; i++)
@@ -137,11 +137,11 @@ public class skills_active : MonoBehaviour
                 {
                     stcurturn++;
                 }
-                Debug.Log(cur_turns_ids[stcurturn].cur_percent);
+                //Debug.Log(cur_turns_ids[stcurturn].cur_percent);
                 float mxpercent = cur_turns_ids[0].cur_percent;
                 cur_turns_ids.Add(new Cur_Turn_Id(cur_turns_ids[stcurturn].turn_id,
                     Mathf.Max(cur_turns_ids[stcurturn].cur_percent + pullBarPercent - pushBarPercent,mxpercent)));
-                Debug.Log(cur_turns_ids[stcurturn].cur_percent);
+                //Debug.Log(cur_turns_ids[stcurturn].cur_percent);
             }
         }
     }

@@ -3099,7 +3099,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 2
   curshiki: {fileID: 11400000, guid: 22d5fb24443df0b4ba954ae2995bf642, type: 2}
-  friend: 0
+  friend: 1
   stspeed: 8
   percent_turn: 0
   HP: 150
@@ -4026,7 +4026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 3
   curshiki: {fileID: 11400000, guid: e9bbe82432195194ea77a2ee051d9e9e, type: 2}
-  friend: 0
+  friend: 1
   stspeed: 12
   percent_turn: 0
   HP: 150
