@@ -6,20 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/yys/scenes/basic_scenes.unity
-    guid: 8d581990510f6394b8cf12f5c7cc0ac9
-  - enabled: 1
     path: Assets/yys/scenes/log_scenes.unity
     guid: cfb03f0d9b8b8694ab9a3781628d082e
   - enabled: 1
-    path: Assets/yys/scenes/qiehuan_scenes.unity
-    guid: 872f8773e316e6f4e93cc104f8e6fa7b
+    path: Assets/yys/scenes/main_scenes.unity
+    guid: 1873951f46a045a4f8982f1765ca456d
   - enabled: 1
     path: Assets/yys/scenes/map_scenes.unity
     guid: da531917fee1c6643a40ffcb33effef4
   - enabled: 1
-    path: Assets/yys/scenes/main_scenes.unity
-    guid: 1873951f46a045a4f8982f1765ca456d
+    path: Assets/yys/scenes/basic_scenes.unity
+    guid: 8d581990510f6394b8cf12f5c7cc0ac9
+  - enabled: 1
+    path: Assets/yys/scenes/qiehuan_scenes.unity
+    guid: 872f8773e316e6f4e93cc104f8e6fa7b
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 290a6e6411d135049940bec2237b8938, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
