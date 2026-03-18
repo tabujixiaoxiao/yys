@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class log_ma  : MonoBehaviour
+public class log_ma : MonoBehaviour
 {
-    public bool flag=false;
+    public bool flag = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,8 +20,9 @@ public class log_ma  : MonoBehaviour
         if (flag == true)
         {
             Debug.Log(1);
-            SceneManager.LoadScene("basic _scenes");
+            SceneManager.LoadScene("qiehuan_scenes");
+            while (curvalue.nowbar <= 100) ;
+            SceneManager.LoadScene("basic_scenes");
         }
     }
-
 }
