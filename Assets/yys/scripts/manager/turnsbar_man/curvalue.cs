@@ -9,7 +9,7 @@ public class curvalue : MonoBehaviour
 {
     public TMP_Text nowvalue;
     public Slider slider;
-    public static int nowbar;
+    public static float nowbar;
     public static string nextSceneName;
 
     // 进入过场场景后重置进度，等待切到目标场景。
@@ -30,11 +30,10 @@ public class curvalue : MonoBehaviour
             return;
         }
 
-        slider.value += 250 * Time.deltaTime;
+        slider.value += 1f * 0.1f;
         slider.value = Mathf.Min(slider.value, 100f);
-        nowbar = (int)slider.value;
-        nowvalue.text = nowbar.ToString();
-
+        nowbar = slider.value;
+        nowvalue.text = ((int)nowbar).ToString();
         if (nowbar >= 100 && !string.IsNullOrEmpty(nextSceneName))
         {
             string targetScene = nextSceneName;
