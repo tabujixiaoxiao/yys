@@ -1,7 +1,8 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
 public class Hp_manager : MonoBehaviour
 {
     public Shikimanager[] shikimanagers;
@@ -11,9 +12,9 @@ public class Hp_manager : MonoBehaviour
 
     void Start()
     {
-        if (objes.Length != shikimanagers.Length)
+        if (objes == null || shikimanagers == null || objes.Length != shikimanagers.Length)
         {
-            Debug.LogError("objes ºÍ shikimanagers Êı×é³¤¶È²»Ò»ÖÂ£¡");
+            Debug.LogError("objes å’Œ shikimanagers æ•°ç»„é•¿åº¦ä¸ä¸€è‡´ï¼");
             return;
         }
 
@@ -22,21 +23,37 @@ public class Hp_manager : MonoBehaviour
             if (shikimanagers[i] != null && shikimanagers[i].curhp != null)
             {
                 shikimanagers[i].curhp.maxValue = shikimanagers[i].maxHP;
+                shikimanagers[i].curhp.value = shikimanagers[i].HP;
             }
         }
     }
 
     void LateUpdate()
     {
-        if (objes.Length != shikimanagers.Length) return;
+        if (objes == null || shikimanagers == null || objes.Length != shikimanagers.Length)
+        {
+            return;
+        }
+
+        if (cma1 == null)
+        {
+            cma1 = Camera.main;
+        }
+
+        if (cma1 == null)
+        {
+            return;
+        }
 
         for (int i = 0; i < objes.Length; i++)
         {
             if (objes[i] == null || shikimanagers[i] == null || shikimanagers[i].curhp == null)
+            {
                 continue;
+            }
+
             GameObject target = objes[i];
             Slider slider = shikimanagers[i].curhp;
-
             Vector3 screenPos = cma1.WorldToScreenPoint(target.transform.position + offset);
 
             if (screenPos.z <= 0)
@@ -44,6 +61,7 @@ public class Hp_manager : MonoBehaviour
                 slider.gameObject.SetActive(false);
                 continue;
             }
+
             slider.gameObject.SetActive(true);
             slider.transform.position = screenPos;
             slider.maxValue = shikimanagers[i].maxHP;

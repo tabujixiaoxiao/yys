@@ -1,53 +1,91 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
 [CreateAssetMenu(fileName = "NewFire", menuName = "YYS/Fire Data")]
 public class perbtn: ScriptableObject
 {
     public Button[] everybtns;
+}
 
-}//»ğÑæ²ÉÓÃ¶¯»­·½Ê½À´´¢´æ¶¯»­
+// ç«ç„°é‡‡ç”¨åŠ¨ç”»æ–¹å¼æ¥å‚¨å­˜åŠ¨ç”»
 public class everyfire: MonoBehaviour
 {
     public bool able;
-    public perbtn everybtn;//´æ·ÅÃ¿¸ö¹í»ğÊÇ·ñÁÁÒÔ¼°¶¯»­
+    public perbtn everybtn;// å­˜æ”¾æ¯ä¸ªé¬¼ç«æ˜¯å¦äº®ä»¥åŠåŠ¨ç”»
 }
+
 public class firrturn_man : MonoBehaviour
 {
-    public int turns;//ÖµÓòÎª[0,5]
-    public int flag;//ÊÇ·ñ½øĞĞÁËÒ»¸öÎÒ·½»ØºÏ
+    public int turns;// å€¼åŸŸä¸º[0,5]
+    public int flag;// æ˜¯å¦è¿›è¡Œäº†ä¸€ä¸ªæˆ‘æ–¹å›åˆ
     public int curturn;
     private GameObject[] arrobjes;
     int addcount = 0;
-    public everyfire[] btns;//´æ·Å¹í»ğµÄ°´Å¥
-    // Start is called before the first frame update
+    int lastTurn = -1;
+    public everyfire[] btns;// å­˜æ”¾é¬¼ç«çš„æŒ‰é’®
+
     void Start()
     {
         turns = 0;
         curturn = whole_speed.curturn;
-        arrobjes= whole_speed.arrobjes_pub;
+        arrobjes = whole_speed.arrobjes_pub;
         addcount = 0;
+        lastTurn = -1;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (whole_speed.arrobjes_pub == null || whole_speed.arrobjes_pub.Length == 0)
+        {
+            return;
+        }
+
+        arrobjes = whole_speed.arrobjes_pub;
         curturn = whole_speed.curturn;
+        if (curturn < 0 || curturn >= arrobjes.Length || arrobjes[curturn] == null)
+        {
+            return;
+        }
+
+        if (curturn == lastTurn)
+        {
+            UpdateFireButtons();
+            return;
+        }
+
+        lastTurn = curturn;
         Shikimanager curshiki = arrobjes[curturn].GetComponent<Shikimanager>();
-        if (curshiki.friend == true)
+        if (curshiki != null && curshiki.friend == true)
         {
             turns++;
         }
+
         if (turns >= 5)
         {
             addcount += 5;
             turns %= 5;
         }
-        addcount=Mathf.Max(addcount, 5);
-        for(int i=0; i < addcount; i++)
+
+        addcount = Mathf.Max(addcount, 5);
+        UpdateFireButtons();
+    }
+
+    void UpdateFireButtons()
+    {
+        if (btns == null)
         {
-            btns[i].able = true;
+            return;
+        }
+
+        int showCount = Mathf.Min(addcount, btns.Length);
+        for (int i = 0; i < showCount; i++)
+        {
+            if (btns[i] != null)
+            {
+                btns[i].able = true;
+            }
         }
     }
 }
