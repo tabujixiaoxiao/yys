@@ -2280,6 +2280,8 @@ GameObject:
   - component: {fileID: 592259289}
   - component: {fileID: 592259288}
   - component: {fileID: 592259290}
+  - component: {fileID: 592259291}
+  - component: {fileID: 592259292}
   m_Layer: 0
   m_Name: arrspeed
   m_TagString: Untagged
@@ -2345,6 +2347,44 @@ MonoBehaviour:
   - {fileID: 1108429903}
   - {fileID: 1466931003}
   turnIndicator: {fileID: 604149796}
+--- !u!114 &592259291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592259287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4c83ff91fe4cc4814cb02c5773eb36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  logRoot: {fileID: 0}
+  logText: {fileID: 0}
+  maxLines: 8
+  panelSize: {x: 440, y: 190}
+--- !u!114 &592259292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592259287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baae08268d6e4aa1ba85dda5d77939bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allyUnits:
+  - {fileID: 717065711}
+  - {fileID: 1051199392}
+  - {fileID: 1313719709}
+  enemyUnits:
+  - {fileID: 1108429908}
+  - {fileID: 1466931008}
+  - {fileID: 781420194}
+  victorySpritePath: BattleResult/victory_result
+  defeatSpritePath: BattleResult/defeat_result
 --- !u!1 &604149796
 GameObject:
   m_ObjectHideFlags: 0
