@@ -355,14 +355,15 @@ public class BattleResultController : MonoBehaviour
 
     void RestartBattle()
     {
-        skills_active.battleEnded = false;
-        skills_active.nowactskill = false;
-        skills_active.chosebool = false;
+        skills_active.ResetBattleState();
+        whole_speed.ResetBattleState();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void ReturnToMainViaTransition()
     {
+        skills_active.ResetBattleState();
+        whole_speed.ResetBattleState();
         curvalue.nextSceneName = "main_scenes";
         SceneManager.LoadScene("qiehuan_scenes");
     }

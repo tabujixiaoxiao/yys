@@ -11,19 +11,26 @@ public class skills_active : MonoBehaviour
     public static bool battleEnded = false;
     public static int curind;
     public static int completedActorId = -1;
-    public static string statusText = "Skill: none";
+    public static string statusText = "技能：未选择";
 
     private static readonly List<GameObject> highlightedTargets = new List<GameObject>();
     private readonly List<GameObject> activeTargets = new List<GameObject>();
 
     public void Start()
     {
+        ResetBattleState();
+        ClearHighlights();
+    }
+
+    public static void ResetBattleState()
+    {
         chosebool = false;
         nowactskill = false;
         battleEnded = false;
         completedActorId = -1;
-        statusText = "Skill: none";
-        ClearHighlights();
+        curind = 0;
+        statusText = "技能：未选择";
+        ClearStaticHighlights();
     }
 
     void OnGUI()
@@ -69,20 +76,20 @@ public class skills_active : MonoBehaviour
         Shikimanager targetManager = GetPointerTarget();
         if (targetManager == null)
         {
-            statusText = "Skill " + curind + ": click a highlighted unit";
+            statusText = "技能 " + (curind + 1) + "：请选择高亮目标";
             return;
         }
 
         if (!highlightedTargets.Contains(targetManager.gameObject))
         {
-            statusText = "Skill " + curind + ": target not selectable";
+            statusText = "技能 " + (curind + 1) + "：目标不可选";
             return;
         }
 
         GameObject actor = GetCurrentActor();
         if (actor == null)
         {
-            statusText = "Skill " + curind + ": actor missing";
+            statusText = "技能 " + (curind + 1) + "：当前行动单位丢失";
             return;
         }
 
@@ -100,34 +107,34 @@ public class skills_active : MonoBehaviour
     {
         if (battleEnded)
         {
-            statusText = "Battle ended";
+            statusText = "战斗已结束";
             return;
         }
 
         GameObject actor = GetCurrentActor();
         if (actor == null)
         {
-            statusText = "Skill: turn data not ready";
+            statusText = "技能：行动数据未就绪";
             return;
         }
 
         Shikimanager actorManager = actor.GetComponent<Shikimanager>();
         if (actorManager == null || !actorManager.IsAlive || actorManager.curshiki == null)
         {
-            statusText = "Skill: actor has no shiki data";
+            statusText = "技能：当前行动单位缺少式神数据";
             return;
         }
 
         if (actorManager.curshiki.shikskill == null || index < 0 || index >= actorManager.curshiki.shikskill.Length)
         {
-            statusText = "Skill " + index + ": missing slot";
+            statusText = "技能 " + (index + 1) + "：技能槽缺失";
             return;
         }
 
         SkillData selectedSkill = actorManager.curshiki.shikskill[index];
         if (selectedSkill == null)
         {
-            statusText = "Skill " + index + ": missing data";
+            statusText = "技能 " + (index + 1) + "：技能数据缺失";
             return;
         }
 
@@ -141,7 +148,7 @@ public class skills_active : MonoBehaviour
             SettleSkill(actor);
             ClearHighlights();
             FlashTargets();
-            statusText = "Skill " + curind + ": self used";
+            statusText = "技能 " + (curind + 1) + "：已对自身释放";
             if (!battleEnded)
             {
                 CompleteAction(actor);
@@ -277,6 +284,7 @@ public class skills_active : MonoBehaviour
             if (targetManager.IsAlive)
             {
                 ApplySpecialEffects(actorManager, targetManager, selectedSkill);
+                ApplyBuffs(actorManager, targetManager, selectedSkill);
             }
         }
 
@@ -317,11 +325,12 @@ public class skills_active : MonoBehaviour
 
         if (selectedSkill.speedBuffValue != 0)
         {
-            int oldSpeed = targetManager.stspeed;
+            int oldSpeed = targetManager.EffectiveSpeed;
             targetManager.stspeed = Mathf.Max(1, targetManager.stspeed + selectedSkill.speedBuffValue);
-            statusText = "Speed: " + targetManager.gameObject.name + " now " + targetManager.stspeed;
+            whole_speed.RequestTurnQueueRebuild();
+            statusText = "速度：" + targetManager.gameObject.name + " 当前 " + targetManager.EffectiveSpeed;
             BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 使用 " + GetSkillDisplayName(selectedSkill) +
-                "，使 " + GetUnitDisplayName(targetManager) + " 速度从 " + oldSpeed + " 变为 " + targetManager.stspeed);
+                "，使 " + GetUnitDisplayName(targetManager) + " 速度从 " + oldSpeed + " 变为 " + targetManager.EffectiveSpeed);
         }
 
         if (selectedSkill.pullBarPercent == 0 && selectedSkill.pushBarPercent == 0)
@@ -342,7 +351,7 @@ public class skills_active : MonoBehaviour
                 float maxPercent = curTurns[0].cur_percent;
                 float nextPercent = curTurns[i].cur_percent + selectedSkill.pullBarPercent - selectedSkill.pushBarPercent;
                 curTurns[i].cur_percent = Mathf.Clamp(nextPercent, -999f, maxPercent + 1f);
-                statusText = "Turn bar: " + targetManager.gameObject.name + " " + curTurns[i].cur_percent;
+                statusText = "行动条：" + targetManager.gameObject.name + " " + curTurns[i].cur_percent;
                 if (selectedSkill.pullBarPercent != 0)
                 {
                     BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 使用 " + GetSkillDisplayName(selectedSkill) +
@@ -368,17 +377,51 @@ public class skills_active : MonoBehaviour
             return;
         }
 
-        targetManager.HP = Mathf.Clamp(hp, 0, targetManager.maxHP);
-        if (targetManager.curhp != null)
-        {
-            targetManager.curhp.maxValue = targetManager.maxHP;
-            targetManager.curhp.value = targetManager.HP;
-        }
+        targetManager.SetHp(hp);
 
-        statusText = "Hit: " + targetManager.gameObject.name + " HP " + targetManager.HP + "/" + targetManager.maxHP;
-        if (targetManager.HP <= 0 && targetManager.ApplyDeathIfNeeded())
+        statusText = "受击：" + targetManager.gameObject.name + " 生命 " + targetManager.HP + "/" + targetManager.maxHP;
+        if (targetManager.HP <= 0)
         {
             CheckBattleResult();
+        }
+    }
+
+    void ApplyBuffs(Shikimanager actorManager, Shikimanager targetManager, SkillData selectedSkill)
+    {
+        // 技能的直接效果结算完后，再按技能配置尝试给目标附加 Buff。
+        if (selectedSkill == null || selectedSkill.buffsToApply == null || selectedSkill.buffsToApply.Length == 0)
+        {
+            return;
+        }
+
+        float hitRate = Mathf.Clamp01(selectedSkill.buffHitRate);
+        if (hitRate <= 0f)
+        {
+            return;
+        }
+
+        BuffController buffController = targetManager.GetComponent<BuffController>();
+        if (buffController == null)
+        {
+            buffController = targetManager.gameObject.AddComponent<BuffController>();
+        }
+
+        for (int i = 0; i < selectedSkill.buffsToApply.Length; i++)
+        {
+            BuffData buffData = selectedSkill.buffsToApply[i];
+            if (buffData == null)
+            {
+                continue;
+            }
+
+            if (hitRate < 1f && Random.value > hitRate)
+            {
+                BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 的 " + GetSkillDisplayName(selectedSkill) +
+                    " 未能附加 " + buffData.DisplayName);
+                continue;
+            }
+
+            buffController.AddBuff(buffData, actorManager);
         }
     }
 
@@ -425,7 +468,7 @@ public class skills_active : MonoBehaviour
         ClearHighlightVisuals();
         if (whole_speed.arrobjes_pub == null)
         {
-            statusText = "Skill " + curind + ": unit list missing";
+            statusText = "技能 " + (curind + 1) + "：单位列表缺失";
             return;
         }
 
@@ -446,7 +489,7 @@ public class skills_active : MonoBehaviour
             highlightedTargets.Add(target);
         }
 
-        statusText = "Skill " + curind + ": " + highlightedTargets.Count + " selectable target(s)";
+        statusText = "技能 " + (curind + 1) + "：可选目标 " + highlightedTargets.Count + " 个";
     }
 
     bool ShouldHighlight(GameObject target, bool actorIsFriend, string range)
@@ -633,14 +676,14 @@ public class skills_active : MonoBehaviour
         }
     }
 
-    void EndBattle(string message)
+    public static void EndBattle(string message)
     {
         battleEnded = true;
         chosebool = false;
         nowactskill = false;
         completedActorId = -1;
         statusText = message;
-        ClearHighlights();
+        ClearStaticHighlights();
         Debug.Log(message);
         BattleLogUI.Log(message);
     }
@@ -652,6 +695,11 @@ public class skills_active : MonoBehaviour
     }
 
     void ClearHighlightVisuals()
+    {
+        ClearStaticHighlights();
+    }
+
+    static void ClearStaticHighlights()
     {
         for (int i = 0; i < highlightedTargets.Count; i++)
         {

@@ -14,13 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 8
   skillName: 2222
+  skillDescription: 
   icon: {fileID: 21300000, guid: aa42dea23cea0e743898a1671f152c8f, type: 3}
   counts: 1
   cost: 0
   targetType: 4
+  effectRange: 0
   range: Self
   damage: 0
+  damageMultiplier: 1
   heal: 0
+  healMultiplier: 1
   pullBarPercent: 0
   pushBarPercent: 0
   speedBuffValue: 0
+  buffsToApply:
+  - {fileID: 11400000, guid: fa4c89c8140b7dd4187c524292cd935e, type: 2}
+  buffHitRate: 1

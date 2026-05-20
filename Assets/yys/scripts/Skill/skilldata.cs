@@ -44,6 +44,10 @@ public class SkillData : ScriptableObject
     [Range(0f, 1f)] public float pushBarPercent;
     public int speedBuffValue;
 
+    [Header("Buff Config")]
+    public BuffData[] buffsToApply;
+    [Range(0f, 1f)] public float buffHitRate = 1f;
+
     public string DisplayName
     {
         get { return string.IsNullOrEmpty(skillName) ? name : skillName; }

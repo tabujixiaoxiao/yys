@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +25,29 @@ public class Shikimanager : MonoBehaviour
         get { return !isDead; }
     }
 
+    public int EffectiveSpeed
+    {
+        get
+        {
+            // 行动排序统一读取这里，基础速度 + 速度 Buff 修正，最低为 1。
+            BuffController buffController = GetComponent<BuffController>();
+            int speedModifier = buffController == null ? 0 : buffController.GetSpeedModifier();
+            return Mathf.Max(1, stspeed + speedModifier);
+        }
+    }
+
+    public void SetHp(int hp)
+    {
+        HP = Mathf.Clamp(hp, 0, maxHP);
+        if (curhp != null)
+        {
+            curhp.maxValue = maxHP;
+            curhp.value = HP;
+        }
+
+        ApplyDeathIfNeeded();
+    }
+
     public bool ApplyDeathIfNeeded()
     {
         if (isDead || HP > 0)
@@ -39,10 +60,20 @@ public class Shikimanager : MonoBehaviour
         HideBattlePresentation();
         whole_speed.RemoveUnitFromTurnQueue(Id);
 
-        string message = GetDisplayName() + " 已死亡";
+        string message = GetDisplayName() + " 已阵亡";
         Debug.Log(message);
         BattleLogUI.Log(message);
         return true;
+    }
+
+    public string GetDisplayName()
+    {
+        if (curshiki != null && !string.IsNullOrEmpty(curshiki.shikigamiName))
+        {
+            return curshiki.shikigamiName;
+        }
+
+        return gameObject.name;
     }
 
     void HideBattlePresentation()
@@ -104,15 +135,5 @@ public class Shikimanager : MonoBehaviour
                 attachedCanvases[i].gameObject.SetActive(false);
             }
         }
-    }
-
-    string GetDisplayName()
-    {
-        if (curshiki != null && !string.IsNullOrEmpty(curshiki.shikigamiName))
-        {
-            return curshiki.shikigamiName;
-        }
-
-        return gameObject.name;
     }
 }

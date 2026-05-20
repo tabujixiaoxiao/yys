@@ -5,6 +5,7 @@ using UnityEngine;
 public class whole_speed : MonoBehaviour
 {
     static whole_speed instance;
+    static bool turnQueueRebuildRequested;
 
     public Camera worldcamera;
     public static int curturn = 0;
@@ -12,9 +13,12 @@ public class whole_speed : MonoBehaviour
     public static int[] arrobjes_uipub;
     public static GameObject[] arrobjes_pub;
     public static int maxsize_queue = 80;
+    const int QueueRefillThreshold = 12;
     public int cursize = 0;
     public Dictionary<int, Shikimanager> shikiMap;
     public static List<Cur_Turn_Id> cur_turns_ids = new List<Cur_Turn_Id>();
+    int processedTurnId = -1;
+    float processedTurnPercent = float.NaN;
 
     public int Cmp(GameObject g1, GameObject g2)
     {
@@ -27,17 +31,29 @@ public class whole_speed : MonoBehaviour
             return g2Alive.CompareTo(g1Alive);
         }
 
-        float g1speed = g1Manager == null ? 0f : g1Manager.stspeed;
-        float g2speed = g2Manager == null ? 0f : g2Manager.stspeed;
+        float g1speed = g1Manager == null ? 0f : g1Manager.EffectiveSpeed;
+        float g2speed = g2Manager == null ? 0f : g2Manager.EffectiveSpeed;
         return g2speed.CompareTo(g1speed);
     }
 
     void Awake()
     {
         instance = this;
-        curturn = 0;
         cursize = 0;
-        worldcamera.enabled = true;
+        ResetBattleState();
+        processedTurnId = -1;
+        processedTurnPercent = float.NaN;
+        if (worldcamera != null)
+        {
+            worldcamera.enabled = true;
+        }
+
+        if (arrobjes == null)
+        {
+            arrobjes = new GameObject[0];
+        }
+
+        BattleTeamLoader.LoadPlayerTeamIntoBattle(arrobjes);
         System.Array.Sort(arrobjes, Cmp);
         arrobjes_uipub = new int[maxsize_queue];
         arrobjes_pub = arrobjes;
@@ -45,6 +61,29 @@ public class whole_speed : MonoBehaviour
         shikiMap = ShikiRegistry.shikiMap;
         BuildTurnQueue();
         SyncCurrentTurnWithQueue();
+    }
+
+    void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
+        }
+    }
+
+    public static void ResetBattleState()
+    {
+        curturn = 0;
+        arrobjes_uipub = null;
+        arrobjes_pub = null;
+        cur_turns_ids.Clear();
+        turnQueueRebuildRequested = false;
+    }
+
+    public static void RequestTurnQueueRebuild()
+    {
+        // 速度 Buff 变化时先打标记，等当前行动结算后再重建，避免打断正在处理的回合。
+        turnQueueRebuildRequested = true;
     }
 
     void BuildTurnQueue()
@@ -70,7 +109,7 @@ public class whole_speed : MonoBehaviour
                 continue;
             }
 
-            float speed = Mathf.Max(1f, shikiManager.stspeed);
+            float speed = Mathf.Max(1f, shikiManager.EffectiveSpeed);
             float turnInterval = speed / minSpeed;
             shikiManager.percent_turn = turnInterval + 40f;
 
@@ -87,6 +126,8 @@ public class whole_speed : MonoBehaviour
             cur_turns_ids.Add(generatedTurns[i]);
             arrobjes_uipub[i] = generatedTurns[i].turn_id;
         }
+
+        SyncTurnIdCache();
     }
 
     int CompareTurnOrder(Cur_Turn_Id left, Cur_Turn_Id right)
@@ -108,7 +149,7 @@ public class whole_speed : MonoBehaviour
             shikiMap.TryGetValue(left.turn_id, out Shikimanager leftShiki) &&
             shikiMap.TryGetValue(right.turn_id, out Shikimanager rightShiki))
         {
-            compare = rightShiki.stspeed.CompareTo(leftShiki.stspeed);
+            compare = rightShiki.EffectiveSpeed.CompareTo(leftShiki.EffectiveSpeed);
             if (compare != 0)
             {
                 return compare;
@@ -155,15 +196,29 @@ public class whole_speed : MonoBehaviour
         }
 
         RemoveDeadTurns();
+        EnsureTurnQueueReady();
         if (skills_active.nowactskill)
         {
             cursize = 0;
             RemoveNextTurnForActor(skills_active.completedActorId);
+            processedTurnId = -1;
+            processedTurnPercent = float.NaN;
+            if (turnQueueRebuildRequested)
+            {
+                BuildTurnQueue();
+                turnQueueRebuildRequested = false;
+            }
+            else
+            {
+                EnsureTurnQueueReady();
+            }
 
             SyncCurrentTurnWithQueue();
             skills_active.nowactskill = false;
             skills_active.completedActorId = -1;
         }
+
+        ProcessCurrentTurnStart();
     }
 
     public static void RemoveUnitFromTurnQueue(int unitId)
@@ -205,6 +260,71 @@ public class whole_speed : MonoBehaviour
         SyncTurnIdCache();
     }
 
+    void EnsureTurnQueueReady()
+    {
+        if (skills_active.battleEnded)
+        {
+            return;
+        }
+
+        int aliveCount = GetAliveUnitCount();
+        if (aliveCount <= 0)
+        {
+            cur_turns_ids.Clear();
+            SyncTurnIdCache();
+            return;
+        }
+
+        if (cur_turns_ids.Count < Mathf.Min(QueueRefillThreshold, aliveCount))
+        {
+            BuildTurnQueue();
+        }
+    }
+
+    void ProcessCurrentTurnStart()
+    {
+        // 当前行动单位真正出手前，先结算它身上的持续伤害、治疗和控制。
+        if (skills_active.battleEnded || cur_turns_ids.Count == 0 || arrobjes_pub == null)
+        {
+            return;
+        }
+
+        Cur_Turn_Id currentTurn = cur_turns_ids[0];
+        if (processedTurnId == currentTurn.turn_id && Mathf.Approximately(processedTurnPercent, currentTurn.cur_percent))
+        {
+            return;
+        }
+
+        processedTurnId = currentTurn.turn_id;
+        processedTurnPercent = currentTurn.cur_percent;
+
+        Shikimanager actor = GetUnitById(currentTurn.turn_id);
+        if (actor == null || !actor.IsAlive)
+        {
+            return;
+        }
+
+        BuffController buffController = actor.GetComponent<BuffController>();
+        if (buffController == null)
+        {
+            return;
+        }
+
+        bool canAct = buffController.HandleTurnStart();
+        if (!actor.IsAlive)
+        {
+            SyncCurrentTurnWithQueue();
+            return;
+        }
+
+        if (!canAct)
+        {
+            skills_active.statusText = actor.GetDisplayName() + " 被控制，跳过行动";
+            skills_active.completedActorId = actor.Id;
+            skills_active.nowactskill = true;
+        }
+    }
+
     void RemoveDeadTurns()
     {
         cur_turns_ids.RemoveAll(item => !IsUnitAlive(item.turn_id));
@@ -236,6 +356,37 @@ public class whole_speed : MonoBehaviour
             shikiManager.IsAlive;
     }
 
+    Shikimanager GetUnitById(int unitId)
+    {
+        if (shikiMap == null)
+        {
+            return null;
+        }
+
+        shikiMap.TryGetValue(unitId, out Shikimanager shikiManager);
+        return shikiManager;
+    }
+
+    int GetAliveUnitCount()
+    {
+        if (arrobjes == null)
+        {
+            return 0;
+        }
+
+        int count = 0;
+        for (int i = 0; i < arrobjes.Length; i++)
+        {
+            Shikimanager shikiManager = arrobjes[i] == null ? null : arrobjes[i].GetComponent<Shikimanager>();
+            if (shikiManager != null && shikiManager.IsAlive)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
     float GetMinAliveSpeed()
     {
         float minSpeed = float.MaxValue;
@@ -252,7 +403,7 @@ public class whole_speed : MonoBehaviour
                 continue;
             }
 
-            minSpeed = Mathf.Min(minSpeed, Mathf.Max(1f, shikiManager.stspeed));
+            minSpeed = Mathf.Min(minSpeed, Mathf.Max(1f, shikiManager.EffectiveSpeed));
         }
 
         return minSpeed == float.MaxValue ? 1f : minSpeed;

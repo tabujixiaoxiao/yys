@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -22,7 +20,7 @@ public class curvalue : MonoBehaviour
         }
     }
 
-    // 过场页自己推进进度，满 100 后再切到上一场景指定的目标场景。
+    // 过场页自动推进进度，满 100 后切到上一场景指定的目标场景。
     void Update()
     {
         if (slider == null || nowvalue == null)
@@ -30,7 +28,7 @@ public class curvalue : MonoBehaviour
             return;
         }
 
-        slider.value += 1f * 0.1f;
+        slider.value += 0.1f;
         slider.value = Mathf.Min(slider.value, 100f);
         nowbar = slider.value;
         nowvalue.text = ((int)nowbar).ToString();
