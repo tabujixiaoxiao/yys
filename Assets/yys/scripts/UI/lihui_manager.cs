@@ -14,7 +14,7 @@ public class lihui_manager : MonoBehaviour
         int curturn = whole_speed.curturn;
         Image curimage = btn.GetComponent<Image>();
         shikigamiDatas s1 = whole_speed.arrobjes_pub[curturn].GetComponent<Shikimanager>().curshiki;
-        curimage.sprite = s1.icon;
+        curimage.sprite = s1.lihui;
 
     }
 }

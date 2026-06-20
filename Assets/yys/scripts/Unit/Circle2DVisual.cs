@@ -80,6 +80,12 @@ public class Circle2DVisual : MonoBehaviour
         }
     }
 
+    // curshiki 被存档加载器替换后，重新读取该式神的头像并刷新战场显示。
+    public void RefreshFromShikiData()
+    {
+        RefreshVisual(true);
+    }
+
     void RefreshVisual(bool allowAddComponents)
     {
         Hide3DRendering();
@@ -127,6 +133,7 @@ public class Circle2DVisual : MonoBehaviour
         spriteRenderer.transform.localRotation = Quaternion.identity;
         spriteRenderer.transform.localScale = Vector3.one;
         spriteRenderer.sprite = GetCircleSprite();
+        NormalizeSpriteSize();
         spriteRenderer.sortingOrder = 0;
 
         if (GetComponent<Shikimanager>() == null)
@@ -170,7 +177,8 @@ public class Circle2DVisual : MonoBehaviour
         }
 
         Shikimanager shiki = GetComponent<Shikimanager>();
-        if (circleSpriteAsset != null)
+        bool hasShikiIcon = shiki != null && shiki.curshiki != null && shiki.curshiki.icon != null;
+        if (circleSpriteAsset != null || hasShikiIcon)
         {
             normalColor = Color.white;
         }
@@ -182,11 +190,43 @@ public class Circle2DVisual : MonoBehaviour
         spriteRenderer.color = highlighted ? highlightColor : normalColor;
     }
 
+    // 不同头像的像素尺寸和 Pixels Per Unit 可能不同，统一缩放到战斗圆圈直径。
+    void NormalizeSpriteSize()
+    {
+        if (spriteRenderer == null || spriteRenderer.sprite == null)
+        {
+            return;
+        }
+
+        Vector2 spriteSize = spriteRenderer.sprite.bounds.size;
+        float largestSide = Mathf.Max(spriteSize.x, spriteSize.y);
+        if (largestSide <= 0f)
+        {
+            return;
+        }
+
+        float targetDiameter = radius * 2f;
+        float scale = targetDiameter / largestSide;
+        spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
+    }
+
     Sprite GetCircleSprite()
     {
+        Shikimanager shiki = GetComponent<Shikimanager>();
+        if (shiki != null && shiki.curshiki != null && shiki.curshiki.icon != null)
+        {
+            return shiki.curshiki.icon;
+        }
+
         if (circleSpriteAsset != null)
         {
             return circleSpriteAsset;
+        }
+
+        // 行动光环没有 Shikimanager，保留场景中绑定的环形图片，不能替换成单位头像。
+        if (shiki == null && spriteRenderer != null && spriteRenderer.sprite != null)
+        {
+            return spriteRenderer.sprite;
         }
 
         if (circleSprite != null)

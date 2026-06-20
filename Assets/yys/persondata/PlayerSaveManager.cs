@@ -63,9 +63,9 @@ public static class PlayerSaveManager
         PlayerSaveData saveData = new PlayerSaveData(); // 新建一份空存档。
         saveData.gold = 1000;
 
-        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_001", "1", 1));
-        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_002", "2", 1));
-        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_003", "3", 1));
+        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_001", "4", 1));
+        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_002", "5", 1));
+        saveData.ownedShikis.Add(CreateOwnedShiki("shiki_003", "6", 1));
 
         saveData.teamShikiInstanceIds.Add("shiki_001");
         saveData.teamShikiInstanceIds.Add("shiki_002");

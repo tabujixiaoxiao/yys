@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,6 +19,43 @@ public static class ShikiDataRepository
 
         shikiById.TryGetValue(shikigamiId, out shikigamiDatas shikiData);
         return shikiData;
+    }
+
+    // 返回全部固定式神配置的副本，并优先按照数字 shikigamiId 从小到大排序。
+    public static List<shikigamiDatas> GetAll()
+    {
+        EnsureLoaded();
+        List<shikigamiDatas> allShikis = new List<shikigamiDatas>(shikiById.Values);
+        allShikis.Sort(CompareById);
+        return allShikis;
+    }
+
+    // 数字 ID 按数值排序；非数字 ID 放在后面并按文本排序。
+    static int CompareById(shikigamiDatas left, shikigamiDatas right)
+    {
+        if (left == null)
+        {
+            return right == null ? 0 : 1;
+        }
+
+        if (right == null)
+        {
+            return -1;
+        }
+
+        bool leftIsNumber = int.TryParse(left.shikigamiId, out int leftId);
+        bool rightIsNumber = int.TryParse(right.shikigamiId, out int rightId);
+        if (leftIsNumber && rightIsNumber)
+        {
+            return leftId.CompareTo(rightId);
+        }
+
+        if (leftIsNumber != rightIsNumber)
+        {
+            return leftIsNumber ? -1 : 1;
+        }
+
+        return string.Compare(left.shikigamiId, right.shikigamiId, StringComparison.Ordinal);
     }
 
     // 清空并重新加载配置缓存，通常调试时才会用到。

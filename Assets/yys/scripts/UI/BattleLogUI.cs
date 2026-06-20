@@ -110,7 +110,7 @@ public class BattleLogUI : MonoBehaviour
         textTransform.offsetMax = new Vector2(-12f, -10f);
 
         logText = textObject.AddComponent<Text>();
-        logText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        logText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         logText.fontSize = 16;
         logText.alignment = TextAnchor.UpperLeft;
         logText.color = Color.white;

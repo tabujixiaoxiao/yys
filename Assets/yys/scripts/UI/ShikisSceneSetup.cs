@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class ShikisSceneSetup : MonoBehaviour
 {
@@ -68,28 +69,21 @@ public class ShikisSceneSetup : MonoBehaviour
         ClearGeneratedAvatarButtons();
         avatarButtonTemplate.gameObject.SetActive(false);
 
-        PlayerSaveData saveData = PlayerSaveManager.Load();
-        if (saveData == null || saveData.ownedShikis == null || saveData.ownedShikis.Count == 0)
+        List<shikigamiDatas> allShikis = ShikiDataRepository.GetAll();
+        if (allShikis.Count == 0)
         {
-            Debug.LogWarning("ShikisSceneSetup: player has no owned shikis to show.");
+            Debug.LogWarning("ShikisSceneSetup: no shikigami data was found in Resources.");
             ClearPortrait();
             return;
         }
 
         bool selectedFirstValidShiki = false;
         int visibleIndex = 0;
-        for (int i = 0; i < saveData.ownedShikis.Count; i++)
+        for (int i = 0; i < allShikis.Count; i++)
         {
-            OwnedShikiData ownedShiki = saveData.ownedShikis[i];
-            if (ownedShiki == null)
-            {
-                continue;
-            }
-
-            shikigamiDatas shikiData = ShikiDataRepository.GetById(ownedShiki.shikigamiId);
+            shikigamiDatas shikiData = allShikis[i];
             if (shikiData == null)
             {
-                Debug.LogWarning("ShikisSceneSetup: missing shiki data: " + ownedShiki.shikigamiId);
                 continue;
             }
 
@@ -180,12 +174,32 @@ public class ShikisSceneSetup : MonoBehaviour
 
         Sprite portrait = shikiData.lihui != null ? shikiData.lihui : shikiData.icon;
         selectedPortraitImage.sprite = portrait;
-        selectedPortraitImage.preserveAspect = true;
+        FitPortraitToViewport(portrait);
 
         if (shikiData.lihui == null)
         {
             Debug.LogWarning("ShikisSceneSetup: missing portrait for shiki, using icon instead: " + shikiData.shikigamiName);
         }
+    }
+
+    // 保持立绘原始比例并覆盖整个右侧裁切区域，避免横向拉伸角色。
+    void FitPortraitToViewport(Sprite portrait)
+    {
+        if (selectedPortraitImage == null)
+        {
+            return;
+        }
+
+        AspectRatioFitter fitter = selectedPortraitImage.GetComponent<AspectRatioFitter>();
+        if (fitter == null || portrait == null || portrait.rect.height <= 0f)
+        {
+            selectedPortraitImage.preserveAspect = true;
+            return;
+        }
+
+        selectedPortraitImage.preserveAspect = false;
+        fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        fitter.aspectRatio = portrait.rect.width / portrait.rect.height;
     }
 
     void ClearPortrait()

@@ -93,7 +93,6 @@ public class Battle2DSceneSetup : MonoBehaviour
             int column = i % 3;
             bool upperRow = i >= 3;
             unit.transform.position = new Vector3((column - 1) * 4f, upperRow ? 3.6f : 0.8f, 0f);
-            unit.transform.localScale = new Vector3(4f, 4f, 4f);
 
             Shikimanager shiki = unit.GetComponent<Shikimanager>();
             if (shiki != null)
@@ -154,7 +153,6 @@ public class Battle2DSceneSetup : MonoBehaviour
         }
 
         visual.radius = 0.65f;
-        turnIndicator.transform.localScale = new Vector3(4.7f, 4.7f, 1f);
     }
 
     string GetCurrentTurnText()

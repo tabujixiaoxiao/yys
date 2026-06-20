@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2cb28f43ae8b14db19240f0fe5805e, type: 3}
+  m_Name: name1
+  m_EditorClassIdentifier: 
+  shikigamiId: 4
+  shikigamiName: name1
+  stspeed: 10
+  maxHP: 150
+  friend: 0
+  icon: {fileID: 21300000, guid: 13cb39f837d7f884fae43a14f20415db, type: 3}
+  lihui: {fileID: 21300000, guid: a5dfe42c15be8b14ba2ceaf2e5f67213, type: 3}
+  shikskill:
+  - {fileID: 11400000, guid: 1b9e84d1e25db7f468366e24dc1195f7, type: 2}
+  - {fileID: 11400000, guid: 3313dbb90f724d043b095e431493ed90, type: 2}
+  - {fileID: 11400000, guid: 8cf011e9789c0984c9331a3af10b0b2d, type: 2}

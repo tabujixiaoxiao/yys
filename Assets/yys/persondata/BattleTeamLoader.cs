@@ -69,6 +69,12 @@ public static class BattleTeamLoader
         manager.stspeed = Mathf.Max(1, shikiData.stspeed + ((level - 1) / 10) * SpeedPerTenLevels + equipmentSpeed);
         manager.maxHP = Mathf.Max(1, shikiData.maxHP + (level - 1) * HpPerLevel + equipmentHp);
         manager.SetHp(manager.maxHP);
+
+        Circle2DVisual visual = manager.GetComponent<Circle2DVisual>();
+        if (visual != null)
+        {
+            visual.RefreshFromShikiData();
+        }
     }
 
     // 统计某只式神已装备物品提供的某个属性总加成。

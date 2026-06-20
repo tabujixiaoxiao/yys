@@ -185,11 +185,6 @@ public class whole_speed : MonoBehaviour
 
     void Update()
     {
-        if (arrobjes_pub != null)
-        {
-            System.Array.Sort(arrobjes_pub, Cmp);
-        }
-
         if (skills_active.battleEnded)
         {
             return;
