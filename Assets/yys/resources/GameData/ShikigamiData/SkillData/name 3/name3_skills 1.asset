@@ -16,12 +16,12 @@ MonoBehaviour:
   skillName: 
   skillDescription: 
   icon: {fileID: 21300000, guid: 0c20813c180ca8f4298584c0ae1ef719, type: 3}
-  counts: 1
+  counts: 0
   cost: 0
   targetType: 0
   effectRange: 0
   range: 
-  damage: 0
+  damage: 90
   damageMultiplier: 1
   heal: 0
   healMultiplier: 1

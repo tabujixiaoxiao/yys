@@ -17,6 +17,7 @@ public class BuffData : ScriptableObject
     public string buffName;
     public BuffType buffType;
     public bool isDebuff;
+    public Sprite icon;
 
     [Header("Effect Values")]
     public int value;

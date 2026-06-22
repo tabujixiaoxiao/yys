@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6abec2bf1c4f4cf28b1a768cc9d5d946, type: 3}
+  m_Name: stage1
+  m_EditorClassIdentifier: 
+  stageId: 1
+  stageName: 
+  enemies:
+  - shikigami: {fileID: 11400000, guid: 20c70ab6504ea9d419dec2b9d4ac4a3d, type: 2}
+    maxHP: 150
+    speed: 40
+  - shikigami: {fileID: 11400000, guid: 0cc499fda197d464dbb2d5cfc1441dac, type: 2}
+    maxHP: 150
+    speed: 20
+  - shikigami: {fileID: 11400000, guid: 9a2469d10efd86c40bb0ee1f32937971, type: 2}
+    maxHP: 300
+    speed: 10

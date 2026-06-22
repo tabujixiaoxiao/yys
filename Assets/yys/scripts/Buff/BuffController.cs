@@ -1,11 +1,19 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 // 挂在每个战斗单位上，统一管理该单位身上的 Buff/Debuff。
 public class BuffController : MonoBehaviour
 {
+    public static event Action<BuffController> BuffsChanged;
+
     public Shikimanager owner;
     public List<ActiveBuff> activeBuffs = new List<ActiveBuff>();
+
+    public IReadOnlyList<ActiveBuff> ActiveBuffs
+    {
+        get { return activeBuffs; }
+    }
 
     void Awake()
     {
@@ -36,6 +44,7 @@ public class BuffController : MonoBehaviour
             existing.value = data.value;
             BattleLogUI.Log(owner.GetDisplayName() + " 的 " + existing.DisplayName + " 已刷新");
             RequestQueueRebuildIfSpeed(data);
+            NotifyBuffsChanged();
             return;
         }
 
@@ -44,6 +53,7 @@ public class BuffController : MonoBehaviour
         activeBuffs.Add(activeBuff);
         BattleLogUI.Log(owner.GetDisplayName() + " 获得状态：" + activeBuff.DisplayName);
         RequestQueueRebuildIfSpeed(data);
+        NotifyBuffsChanged();
     }
 
     public int GetSpeedModifier()
@@ -122,9 +132,7 @@ public class BuffController : MonoBehaviour
             return;
         }
 
-        int beforeHp = owner.HP;
-        owner.SetHp(owner.HP - damage);
-        int actualDamage = Mathf.Max(0, beforeHp - owner.HP);
+        int actualDamage = Mathf.Max(0, -owner.ApplyHpChange(-damage));
         if (actualDamage > 0)
         {
             BattleLogUI.Log(owner.GetDisplayName() + " 受到 " + buff.DisplayName + "，损失 " + actualDamage + " 点生命");
@@ -141,9 +149,7 @@ public class BuffController : MonoBehaviour
             return;
         }
 
-        int beforeHp = owner.HP;
-        owner.SetHp(owner.HP + heal);
-        int actualHeal = Mathf.Max(0, owner.HP - beforeHp);
+        int actualHeal = Mathf.Max(0, owner.ApplyHpChange(heal));
         if (actualHeal > 0)
         {
             BattleLogUI.Log(owner.GetDisplayName() + " 受到 " + buff.DisplayName + "，恢复 " + actualHeal + " 点生命");
@@ -152,6 +158,7 @@ public class BuffController : MonoBehaviour
 
     void TickDurations()
     {
+        bool changed = activeBuffs.Count > 0;
         for (int i = activeBuffs.Count - 1; i >= 0; i--)
         {
             ActiveBuff buff = activeBuffs[i];
@@ -168,6 +175,11 @@ public class BuffController : MonoBehaviour
                 RequestQueueRebuildIfSpeed(buff.data);
                 activeBuffs.RemoveAt(i);
             }
+        }
+
+        if (changed)
+        {
+            NotifyBuffsChanged();
         }
     }
 
@@ -198,5 +210,10 @@ public class BuffController : MonoBehaviour
         {
             owner = GetComponent<Shikimanager>();
         }
+    }
+
+    void NotifyBuffsChanged()
+    {
+        BuffsChanged?.Invoke(this);
     }
 }

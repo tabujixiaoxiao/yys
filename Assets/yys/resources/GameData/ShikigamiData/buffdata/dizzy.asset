@@ -16,5 +16,6 @@ MonoBehaviour:
   buffName: "\u7729\u6655"
   buffType: 3
   isDebuff: 1
+  icon: {fileID: 21300000, guid: b466dc0261e6ed9469d52480485a1fd6, type: 3}
   value: 0
   durationTurns: 1

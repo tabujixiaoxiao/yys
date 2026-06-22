@@ -16,7 +16,7 @@ MonoBehaviour:
   skillName: 
   skillDescription: 
   icon: {fileID: 21300000, guid: 59064d4318e5544409cc3f58546f7e9a, type: 3}
-  counts: 1
+  counts: 2
   cost: 0
   targetType: 0
   effectRange: 0
@@ -25,8 +25,9 @@ MonoBehaviour:
   damageMultiplier: 1
   heal: 0
   healMultiplier: 1
-  pullBarPercent: 0
+  pullBarPercent: 0.5
   pushBarPercent: 0
   speedBuffValue: 0
-  buffsToApply: []
+  buffsToApply:
+  - {fileID: 11400000, guid: 6fceed213638e854f85fea4ef61882a5, type: 2}
   buffHitRate: 1

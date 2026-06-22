@@ -21,10 +21,10 @@ MonoBehaviour:
   targetType: 0
   effectRange: 0
   range: 
-  damage: 0
+  damage: 20
   damageMultiplier: 1
   heal: 0
-  healMultiplier: 1
+  healMultiplier: 0
   pullBarPercent: 0
   pushBarPercent: 0
   speedBuffValue: 0

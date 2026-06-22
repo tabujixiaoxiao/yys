@@ -32,6 +32,85 @@ public static class BattleTeamLoader
         }
     }
 
+    // 把地图选择关卡中的三个敌人依次写入 oppo0、oppo1、oppo2。
+    public static void LoadSelectedStageEnemies(GameObject[] battleUnits)
+    {
+        StageData stageData = BattleStageContext.SelectedStage;
+        if (stageData == null)
+        {
+            Debug.Log("No stage selected; keeping enemy data configured in basic_scenes.");
+            return;
+        }
+
+        List<Shikimanager> enemySlots = GetEnemySlots(battleUnits);
+        if (enemySlots.Count != StageData.EnemyCount)
+        {
+            Debug.LogWarning("Stage " + stageData.stageId + " requires exactly 3 enemy slots, but found " + enemySlots.Count + ".");
+            return;
+        }
+
+        for (int i = 0; i < StageData.EnemyCount; i++)
+        {
+            if (!stageData.TryGetEnemy(i, out StageEnemyConfig enemy))
+            {
+                Debug.LogWarning("Stage " + stageData.stageId + " enemy slot " + i + " is incomplete; keeping scene enemies unchanged.");
+                return;
+            }
+        }
+
+        for (int i = 0; i < StageData.EnemyCount; i++)
+        {
+            stageData.TryGetEnemy(i, out StageEnemyConfig enemy);
+            ApplyStageEnemyToSlot(enemySlots[i], enemy);
+        }
+    }
+
+    static List<Shikimanager> GetEnemySlots(GameObject[] battleUnits)
+    {
+        List<Shikimanager> result = new List<Shikimanager>();
+        if (battleUnits == null)
+        {
+            return result;
+        }
+
+        for (int i = 0; i < battleUnits.Length; i++)
+        {
+            GameObject unit = battleUnits[i];
+            Shikimanager manager = unit == null ? null : unit.GetComponent<Shikimanager>();
+            if (manager != null && unit.name.StartsWith("oppo"))
+            {
+                result.Add(manager);
+            }
+        }
+
+        result.Sort((left, right) => string.CompareOrdinal(left.gameObject.name, right.gameObject.name));
+        return result;
+    }
+
+    static void ApplyStageEnemyToSlot(Shikimanager manager, StageEnemyConfig enemy)
+    {
+        manager.curshiki = enemy.shikigami;
+        manager.friend = false;
+        manager.battleSide = BattleSide.Enemy;
+        manager.isDead = false;
+        manager.stspeed = Mathf.Max(1, enemy.speed);
+        manager.maxHP = Mathf.Max(1, enemy.maxHP);
+        manager.SetHp(manager.maxHP);
+
+        BuffController buffController = manager.GetComponent<BuffController>();
+        if (buffController != null)
+        {
+            buffController.activeBuffs.Clear();
+        }
+
+        Circle2DVisual visual = manager.GetComponent<Circle2DVisual>();
+        if (visual != null)
+        {
+            visual.RefreshFromShikiData();
+            visual.SetVisible(true);
+        }
+    }
+
     // 判断一个战斗单位是不是我方槽位，兼容 friend、battleSide 和 mycube 命名。
     static bool IsAllySlot(Shikimanager manager, GameObject unitObject)
     {

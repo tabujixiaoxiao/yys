@@ -253,9 +253,8 @@ public class skills_active : MonoBehaviour
             int damageValue = selectedSkill.GetDamageValue();
             if (damageValue != 0)
             {
-                int beforeHp = targetManager.HP;
-                SetHp(targetManager, Mathf.Max(targetManager.HP - damageValue, 0));
-                int actualDamage = Mathf.Max(0, beforeHp - targetManager.HP);
+                int actualDamage = Mathf.Max(0, -targetManager.ApplyHpChange(-Mathf.Max(0, damageValue)));
+                UpdateHpStatus(targetManager);
                 if (actualDamage > 0)
                 {
                     BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 使用 " + GetSkillDisplayName(selectedSkill) +
@@ -271,9 +270,8 @@ public class skills_active : MonoBehaviour
             int healValue = selectedSkill.GetHealValue();
             if (healValue != 0 && targetManager.IsAlive)
             {
-                int beforeHp = targetManager.HP;
-                SetHp(targetManager, Mathf.Min(targetManager.HP + healValue, targetManager.maxHP));
-                int actualHeal = Mathf.Max(0, targetManager.HP - beforeHp);
+                int actualHeal = Mathf.Max(0, targetManager.ApplyHpChange(Mathf.Max(0, healValue)));
+                UpdateHpStatus(targetManager);
                 if (actualHeal > 0)
                 {
                     BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 使用 " + GetSkillDisplayName(selectedSkill) +
@@ -370,16 +368,14 @@ public class skills_active : MonoBehaviour
         }
     }
 
-    void SetHp(Shikimanager targetManager, int hp)
+    void UpdateHpStatus(Shikimanager targetManager)
     {
         if (targetManager == null)
         {
             return;
         }
 
-        targetManager.SetHp(hp);
-
-        statusText = "受击：" + targetManager.gameObject.name + " 生命 " + targetManager.HP + "/" + targetManager.maxHP;
+        statusText = "生命：" + targetManager.gameObject.name + " " + targetManager.HP + "/" + targetManager.maxHP;
         if (targetManager.HP <= 0)
         {
             CheckBattleResult();

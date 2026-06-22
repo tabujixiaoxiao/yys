@@ -21,12 +21,13 @@ MonoBehaviour:
   targetType: 0
   effectRange: 0
   range: 
-  damage: 0
+  damage: 10
   damageMultiplier: 1
   heal: 0
   healMultiplier: 1
   pullBarPercent: 0
   pushBarPercent: 0
   speedBuffValue: 0
-  buffsToApply: []
+  buffsToApply:
+  - {fileID: 11400000, guid: fa4c89c8140b7dd4187c524292cd935e, type: 2}
   buffHitRate: 1

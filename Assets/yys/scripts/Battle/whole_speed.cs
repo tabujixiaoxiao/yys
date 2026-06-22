@@ -54,6 +54,7 @@ public class whole_speed : MonoBehaviour
         }
 
         BattleTeamLoader.LoadPlayerTeamIntoBattle(arrobjes);
+        BattleTeamLoader.LoadSelectedStageEnemies(arrobjes);
         System.Array.Sort(arrobjes, Cmp);
         arrobjes_uipub = new int[maxsize_queue];
         arrobjes_pub = arrobjes;

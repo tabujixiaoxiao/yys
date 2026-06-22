@@ -205,7 +205,7 @@ public class Circle2DVisual : MonoBehaviour
             return;
         }
 
-        float targetDiameter = radius * 2f;
+        float targetDiameter = radius * 2.7f;
         float scale = targetDiameter / largestSide;
         spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
     }

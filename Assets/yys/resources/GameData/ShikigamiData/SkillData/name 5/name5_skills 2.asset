@@ -28,5 +28,6 @@ MonoBehaviour:
   pullBarPercent: 0
   pushBarPercent: 0
   speedBuffValue: 0
-  buffsToApply: []
+  buffsToApply:
+  - {fileID: 11400000, guid: 6fceed213638e854f85fea4ef61882a5, type: 2}
   buffHitRate: 1

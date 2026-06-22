@@ -48,6 +48,25 @@ public class Shikimanager : MonoBehaviour
         ApplyDeathIfNeeded();
     }
 
+    // 修改战斗中的生命值并触发飘字。负数表示伤害，正数表示治疗，返回实际变化量。
+    public int ApplyHpChange(int amount)
+    {
+        if (amount == 0 || isDead)
+        {
+            return 0;
+        }
+
+        int beforeHp = HP;
+        SetHp(HP + amount);
+        int actualChange = HP - beforeHp;
+        if (actualChange != 0)
+        {
+            FloatingCombatTextController.Show(this, actualChange);
+        }
+
+        return actualChange;
+    }
+
     public bool ApplyDeathIfNeeded()
     {
         if (isDead || HP > 0)
