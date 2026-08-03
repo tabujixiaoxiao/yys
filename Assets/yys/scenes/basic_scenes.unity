@@ -157,7 +157,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 519, y: -550}
   m_SizeDelta: {x: 70, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1621850
@@ -277,7 +277,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 577, y: -550}
   m_SizeDelta: {x: 70, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &90243294
@@ -2260,15 +2260,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab54e4f3808331b49882bb4314a9a229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxFire: 8
+  startFire: 4
+  turnFireMax: 5
+  turnFireReward: 3
   turns: 0
   flag: 0
   curturn: 0
+  currentFire: 0
+  fireIcons: []
+  turnFireIcons: []
   btns:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  fireIconPosition: {x: -240, y: -402}
+  fireIconOffsetFromTurnFire: {x: 0, y: 105}
+  fireIconSpacing: 48
+  fireCountTextOffset: {x: 62, y: -8}
+  turnFireBarPosition: {x: 20, y: -502}
+  showFireCountText: 1
+  animateLitFire: 1
+  fireAnimationFps: 8
 --- !u!1 &592259287
 GameObject:
   m_ObjectHideFlags: 0
@@ -2535,10 +2550,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c280442276614b1489b1e798c0ca1674, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.65
+  radius: 0.22
   allyColor: {r: 0.24, g: 0.58, b: 1, a: 1}
   enemyColor: {r: 1, g: 0.36, b: 0.32, a: 1}
-  highlightColor: {r: 1, g: 0.9, b: 0.25, a: 1}
+  highlightColor: {r: 1, g: 0.9, b: 0.25, a: 0.45}
   hitColor: {r: 1, g: 1, b: 1, a: 1}
   circleSpriteAsset: {fileID: 0}
 --- !u!1 &717065704
@@ -3127,7 +3142,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 402, y: -550}
   m_SizeDelta: {x: 70, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &794343666
@@ -3354,15 +3369,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab54e4f3808331b49882bb4314a9a229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxFire: 8
+  startFire: 4
+  turnFireMax: 5
+  turnFireReward: 3
   turns: 0
   flag: 0
   curturn: 0
+  currentFire: 0
+  fireIcons: []
+  turnFireIcons: []
   btns:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  fireIconPosition: {x: -240, y: -402}
+  fireIconOffsetFromTurnFire: {x: 0, y: 105}
+  fireIconSpacing: 48
+  fireCountTextOffset: {x: 62, y: -8}
+  turnFireBarPosition: {x: 20, y: -502}
+  showFireCountText: 1
+  animateLitFire: 1
+  fireAnimationFps: 3
 --- !u!1 &854401860
 GameObject:
   m_ObjectHideFlags: 0
@@ -3492,7 +3522,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 343, y: -550}
   m_SizeDelta: {x: 70, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &875196214
@@ -6367,7 +6397,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 460, y: -550}
   m_SizeDelta: {x: 70, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1730950050
@@ -7633,7 +7663,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5078125, y: 0.5078125, z: 1}
+  m_LocalScale: {x: 0.171875, y: 0.171875, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 604149801}
@@ -7680,7 +7710,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: cd21439890fdea34da17fda80226b481, type: 3}
-  m_Color: {r: 1, g: 0.9, b: 0.25, a: 1}
+  m_Color: {r: 1, g: 0.9, b: 0.25, a: 0.45}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -7717,7 +7747,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 717065708}
@@ -7801,7 +7831,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 781420193}
@@ -7885,7 +7915,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1051199391}
@@ -7969,7 +7999,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1108429907}
@@ -8053,7 +8083,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1313719708}
@@ -8137,7 +8167,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.390625, y: 0.390625, z: 1}
+  m_LocalScale: {x: 0.52734375, y: 0.52734375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1466931007}
@@ -8241,8 +8271,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4f4e67278c54f9b89fc1ccfe9d3b824, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   textLayer: {fileID: 3002000002}
   textTemplate: {fileID: 3002000014}
   worldCamera: {fileID: 0}
@@ -8307,8 +8337,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -8457,8 +8487,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
@@ -8517,8 +8547,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 08f9bab94e0248a7a2174ba5b1525709, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   statusLayer: {fileID: 3004000002}
   iconTemplate: {fileID: 3004000014}
   worldCamera: {fileID: 961739752}
@@ -8582,8 +8612,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -8657,8 +8687,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shikigamiId: 5
   shikigamiName: name2
-  stspeed: 10
+  stspeed: 128
   maxHP: 150
   friend: 0
   icon: {fileID: 21300000, guid: c4ae6ca2d5c51e24d9680fff3eff23bf, type: 3}

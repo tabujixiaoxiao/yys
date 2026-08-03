@@ -256,8 +256,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b5e560210fc1988489591b8294d101f5, type: 2}
-  m_sharedMaterial: {fileID: 876632532390220479, guid: b5e560210fc1988489591b8294d101f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -365,15 +365,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curimage: {fileID: 1449398736}
   sprs:
-  - {fileID: 21300000, guid: c115abdf831001746acd918bf321a549, type: 3}
-  - {fileID: 21300000, guid: 8f865458f0be4bb47960d3f1543fd7a1, type: 3}
-  - {fileID: 21300000, guid: 3ddc23433d77186498adb4e21e038cf3, type: 3}
-  - {fileID: 21300000, guid: 072dcded80cecd748aa320f47fde02ed, type: 3}
-  - {fileID: 21300000, guid: 6f1bc298bb8454a43ad95e216c5241b0, type: 3}
-  - {fileID: 21300000, guid: f36583268629abe4c80bc7a7cfba8f97, type: 3}
-  - {fileID: 21300000, guid: fae20a05dcaff2248b6874527553bff9, type: 3}
-  - {fileID: 21300000, guid: 549d673f4e7266b4f8aa15c4118db5bc, type: 3}
-  - {fileID: 21300000, guid: 34258ecc8aaac954ab775fe61b72eb15, type: 3}
+  - {fileID: 21300000, guid: 67433abc18cc78f45b9fd43c0f3142c1, type: 3}
+  - {fileID: 21300000, guid: 1bb36b12b6d8dbe408f0742f06869485, type: 3}
+  - {fileID: 21300000, guid: a716747cf16e6a04e9cb68b335dd5ada, type: 3}
+  - {fileID: 21300000, guid: 8acb3dd6aeb5a49409580df310076413, type: 3}
 --- !u!114 &804077868
 MonoBehaviour:
   m_ObjectHideFlags: 0

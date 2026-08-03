@@ -205,7 +205,9 @@ public class Circle2DVisual : MonoBehaviour
             return;
         }
 
-        float targetDiameter = radius * 2.7f;
+        Shikimanager shiki = GetComponent<Shikimanager>();
+        float diameterMultiplier = shiki == null ? 2f : 2.7f;
+        float targetDiameter = radius * diameterMultiplier;
         float scale = targetDiameter / largestSide;
         spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
     }

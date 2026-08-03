@@ -6,7 +6,9 @@ public enum BuffType
     Speed,
     DamageOverTime,
     HealOverTime,
-    Stun
+    Stun,
+    SpeedUp,
+    SpeedDown
 }
 
 [CreateAssetMenu(fileName = "NewBuff", menuName = "YYS/Buff Data")]

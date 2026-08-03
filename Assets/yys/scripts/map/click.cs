@@ -5,17 +5,16 @@ public class click : MonoBehaviour
 {
     public StageData stageData;
 
-    // 地图按钮点击后先进入过场场景，过场结束后再进入战斗场景。
     public void Onclick()
     {
         if (stageData == null)
         {
-            Debug.LogWarning(gameObject.name + " 没有绑定 StageData，无法进入战斗。");
+            Debug.LogWarning(gameObject.name + " has no StageData, cannot enter battle.");
             return;
         }
 
         BattleStageContext.Select(stageData);
-        curvalue.nextSceneName = "basic_scenes";
+        curvalue.nextSceneName = "team_select_scenes";
         SceneManager.LoadScene("qiehuan_scenes");
     }
 }

@@ -152,7 +152,8 @@ public class Battle2DSceneSetup : MonoBehaviour
             visual = turnIndicator.AddComponent<Circle2DVisual>();
         }
 
-        visual.radius = 0.65f;
+        visual.radius = 0.22f;
+        visual.highlightColor = new Color(1f, 0.9f, 0.25f, 0.45f);
     }
 
     string GetCurrentTurnText()

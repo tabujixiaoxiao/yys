@@ -15,12 +15,12 @@ MonoBehaviour:
   stageId: 1
   stageName: 
   enemies:
+  - shikigami: {fileID: 11400000, guid: 664c09f8a1c6dda458c9bdf4170211db, type: 2}
+    maxHP: 150
+    speed: 240
+  - shikigami: {fileID: 11400000, guid: 4ae59cb8e59670d41bf525a9c562685a, type: 2}
+    maxHP: 150
+    speed: 180
   - shikigami: {fileID: 11400000, guid: 20c70ab6504ea9d419dec2b9d4ac4a3d, type: 2}
-    maxHP: 150
-    speed: 40
-  - shikigami: {fileID: 11400000, guid: 0cc499fda197d464dbb2d5cfc1441dac, type: 2}
-    maxHP: 150
-    speed: 20
-  - shikigami: {fileID: 11400000, guid: 9a2469d10efd86c40bb0ee1f32937971, type: 2}
     maxHP: 300
-    speed: 10
+    speed: 128

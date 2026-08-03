@@ -1,13 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// 把玩家存档里的队伍数据写入战斗场景里的我方 Shikimanager。
 public static class BattleTeamLoader
 {
-    const int HpPerLevel = 10; // 每升 1 级增加的生命值。
-    const int SpeedPerTenLevels = 1; // 每 10 级增加的速度值。
+    const int HpPerLevel = 10;
+    const int SpeedPerTenLevels = 1;
 
-    // 从玩家存档读取队伍，并按顺序填进 battleUnits 中的我方槽位。
     public static void LoadPlayerTeamIntoBattle(GameObject[] battleUnits)
     {
         if (battleUnits == null || battleUnits.Length == 0)
@@ -15,24 +13,25 @@ public static class BattleTeamLoader
             return;
         }
 
-        PlayerSaveData saveData = PlayerSaveManager.Load(); // 当前玩家存档。
-        List<OwnedShikiData> teamShikis = PlayerSaveManager.GetTeamShikis(saveData); // 当前上阵队伍。
-        int teamIndex = 0; // 当前要写入的队伍成员下标。
+        PlayerSaveData saveData = PlayerSaveManager.Load();
+        List<OwnedShikiData> teamShikis = PlayerSaveManager.GetTeamShikis(saveData);
+        List<Shikimanager> allySlots = GetAllySlots(battleUnits);
+        int teamIndex = 0;
 
-        for (int i = 0; i < battleUnits.Length && teamIndex < teamShikis.Count; i++)
+        for (int i = 0; i < allySlots.Count; i++)
         {
-            Shikimanager manager = battleUnits[i] == null ? null : battleUnits[i].GetComponent<Shikimanager>(); // 当前战斗单位。
-            if (manager == null || !IsAllySlot(manager, battleUnits[i]))
+            if (teamIndex < teamShikis.Count)
             {
-                continue;
+                ApplyOwnedShikiToSlot(allySlots[i], teamShikis[teamIndex], saveData);
+                teamIndex++;
             }
-
-            ApplyOwnedShikiToSlot(manager, teamShikis[teamIndex], saveData);
-            teamIndex++;
+            else
+            {
+                ClearAllySlot(allySlots[i]);
+            }
         }
     }
 
-    // 把地图选择关卡中的三个敌人依次写入 oppo0、oppo1、oppo2。
     public static void LoadSelectedStageEnemies(GameObject[] battleUnits)
     {
         StageData stageData = BattleStageContext.SelectedStage;
@@ -63,6 +62,28 @@ public static class BattleTeamLoader
             stageData.TryGetEnemy(i, out StageEnemyConfig enemy);
             ApplyStageEnemyToSlot(enemySlots[i], enemy);
         }
+    }
+
+    static List<Shikimanager> GetAllySlots(GameObject[] battleUnits)
+    {
+        List<Shikimanager> result = new List<Shikimanager>();
+        if (battleUnits == null)
+        {
+            return result;
+        }
+
+        for (int i = 0; i < battleUnits.Length; i++)
+        {
+            GameObject unit = battleUnits[i];
+            Shikimanager manager = unit == null ? null : unit.GetComponent<Shikimanager>();
+            if (manager != null && IsAllySlot(manager, unit))
+            {
+                result.Add(manager);
+            }
+        }
+
+        result.Sort((left, right) => string.CompareOrdinal(left.gameObject.name, right.gameObject.name));
+        return result;
     }
 
     static List<Shikimanager> GetEnemySlots(GameObject[] battleUnits)
@@ -111,7 +132,6 @@ public static class BattleTeamLoader
         }
     }
 
-    // 判断一个战斗单位是不是我方槽位，兼容 friend、battleSide 和 mycube 命名。
     static bool IsAllySlot(Shikimanager manager, GameObject unitObject)
     {
         if (manager.friend || manager.battleSide == BattleSide.Ally)
@@ -122,7 +142,6 @@ public static class BattleTeamLoader
         return unitObject != null && unitObject.name.StartsWith("mycube");
     }
 
-    // 把玩家拥有的某只式神数据，应用到场景里的一个 Shikimanager 槽位上。
     static void ApplyOwnedShikiToSlot(Shikimanager manager, OwnedShikiData ownedShiki, PlayerSaveData saveData)
     {
         if (manager == null || ownedShiki == null)
@@ -130,17 +149,17 @@ public static class BattleTeamLoader
             return;
         }
 
-        shikigamiDatas shikiData = ShikiDataRepository.GetById(ownedShiki.shikigamiId); // 固定式神配置。
+        shikigamiDatas shikiData = ShikiDataRepository.GetById(ownedShiki.shikigamiId);
         if (shikiData == null)
         {
             Debug.LogWarning("Missing shikigami data: " + ownedShiki.shikigamiId);
+            ClearAllySlot(manager);
             return;
         }
 
-        int level = Mathf.Max(1, ownedShiki.level); // 玩家这只式神的等级，最低为 1。
-        int equipmentHp = GetEquipmentStat(saveData, ownedShiki, "hp"); // 装备提供的生命加成。
-        int equipmentSpeed = GetEquipmentStat(saveData, ownedShiki, "speed"); // 装备提供的速度加成。
-
+        int level = Mathf.Max(1, ownedShiki.level);
+        int equipmentHp = GetEquipmentStat(saveData, ownedShiki, "hp");
+        int equipmentSpeed = GetEquipmentStat(saveData, ownedShiki, "speed");
         manager.curshiki = shikiData;
         manager.friend = true;
         manager.battleSide = BattleSide.Ally;
@@ -149,14 +168,89 @@ public static class BattleTeamLoader
         manager.maxHP = Mathf.Max(1, shikiData.maxHP + (level - 1) * HpPerLevel + equipmentHp);
         manager.SetHp(manager.maxHP);
 
+        BuffController buffController = manager.GetComponent<BuffController>();
+        if (buffController != null)
+        {
+            buffController.activeBuffs.Clear();
+        }
+
         Circle2DVisual visual = manager.GetComponent<Circle2DVisual>();
         if (visual != null)
         {
             visual.RefreshFromShikiData();
+            visual.SetVisible(true);
+        }
+
+        SetSlotPresentationEnabled(manager, true);
+    }
+
+    static void ClearAllySlot(Shikimanager manager)
+    {
+        if (manager == null)
+        {
+            return;
+        }
+
+        manager.curshiki = null;
+        manager.friend = true;
+        manager.battleSide = BattleSide.Ally;
+        manager.stspeed = 1;
+        manager.maxHP = 1;
+        manager.HP = 0;
+        manager.isDead = true;
+
+        BuffController buffController = manager.GetComponent<BuffController>();
+        if (buffController != null)
+        {
+            buffController.activeBuffs.Clear();
+        }
+
+        SetSlotPresentationEnabled(manager, false);
+    }
+
+    static void SetSlotPresentationEnabled(Shikimanager manager, bool enabled)
+    {
+        Circle2DVisual visual = manager.GetComponent<Circle2DVisual>();
+        if (visual != null)
+        {
+            visual.SetHighlighted(false);
+            visual.SetVisible(enabled);
+        }
+
+        SpriteRenderer[] spriteRenderers = manager.GetComponentsInChildren<SpriteRenderer>(true);
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            spriteRenderers[i].enabled = enabled;
+        }
+
+        MeshRenderer[] meshRenderers = manager.GetComponentsInChildren<MeshRenderer>(true);
+        for (int i = 0; i < meshRenderers.Length; i++)
+        {
+            meshRenderers[i].enabled = enabled;
+        }
+
+        Collider2D[] colliders2D = manager.GetComponentsInChildren<Collider2D>(true);
+        for (int i = 0; i < colliders2D.Length; i++)
+        {
+            colliders2D[i].enabled = enabled;
+        }
+
+        Collider[] colliders3D = manager.GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders3D.Length; i++)
+        {
+            colliders3D[i].enabled = enabled;
+        }
+
+        if (manager.curhp != null)
+        {
+            manager.curhp.gameObject.SetActive(enabled);
+            if (!enabled)
+            {
+                manager.curhp.value = 0;
+            }
         }
     }
 
-    // 统计某只式神已装备物品提供的某个属性总加成。
     static int GetEquipmentStat(PlayerSaveData saveData, OwnedShikiData ownedShiki, string statName)
     {
         if (ownedShiki.equippedItemInstanceIds == null || string.IsNullOrEmpty(statName))
@@ -164,10 +258,10 @@ public static class BattleTeamLoader
             return 0;
         }
 
-        int total = 0; // 累加出来的装备属性总值。
+        int total = 0;
         for (int i = 0; i < ownedShiki.equippedItemInstanceIds.Count; i++)
         {
-            OwnedEquipmentData equipment = PlayerSaveManager.FindEquipment(saveData, ownedShiki.equippedItemInstanceIds[i]); // 当前装备。
+            OwnedEquipmentData equipment = PlayerSaveManager.FindEquipment(saveData, ownedShiki.equippedItemInstanceIds[i]);
             if (equipment == null)
             {
                 continue;
@@ -188,7 +282,6 @@ public static class BattleTeamLoader
         return total;
     }
 
-    // 把装备属性名字和等级换算成具体数值；第一版只支持 hp 和 speed。
     static int GetStatValue(string stat, string wantedStat, int level)
     {
         if (string.IsNullOrEmpty(stat) || stat.ToLowerInvariant() != wantedStat)

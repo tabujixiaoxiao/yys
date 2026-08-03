@@ -95,6 +95,7 @@ public class skills_active : MonoBehaviour
 
         ChooseTargets(actor, targetManager.gameObject);
         SettleSkill(actor);
+        SpendSkillCost(actor);
         ClearHighlights();
         FlashTargets();
         if (!battleEnded)
@@ -138,6 +139,15 @@ public class skills_active : MonoBehaviour
             return;
         }
 
+        int skillCost = GetEffectiveSkillCost(selectedSkill, index);
+        if (actorManager.friend && !firrturn_man.CanSpend(skillCost))
+        {
+            statusText = "技能 " + (index + 1) + "：鬼火不足（需要 " + skillCost +
+                "，当前 " + firrturn_man.CurrentFire + "/" + firrturn_man.MaxFire + "）";
+            BattleLogUI.Log(statusText);
+            return;
+        }
+
         curind = index;
         activeTargets.Clear();
 
@@ -146,6 +156,7 @@ public class skills_active : MonoBehaviour
         {
             activeTargets.Add(actor);
             SettleSkill(actor);
+            SpendSkillCost(actor);
             ClearHighlights();
             FlashTargets();
             statusText = "技能 " + (curind + 1) + "：已对自身释放";
@@ -625,8 +636,46 @@ public class skills_active : MonoBehaviour
     void CompleteAction(GameObject actor)
     {
         Shikimanager actorManager = actor == null ? null : actor.GetComponent<Shikimanager>();
+        firrturn_man.NotifyActionCompleted(actorManager);
         completedActorId = actorManager == null ? -1 : actorManager.Id;
         nowactskill = true;
+    }
+
+    void SpendSkillCost(GameObject actor)
+    {
+        Shikimanager actorManager = actor == null ? null : actor.GetComponent<Shikimanager>();
+        if (actorManager == null || !actorManager.friend || actorManager.curshiki == null || actorManager.curshiki.shikskill == null)
+        {
+            return;
+        }
+
+        if (curind < 0 || curind >= actorManager.curshiki.shikskill.Length)
+        {
+            return;
+        }
+
+        SkillData selectedSkill = actorManager.curshiki.shikskill[curind];
+        int skillCost = GetEffectiveSkillCost(selectedSkill, curind);
+        if (skillCost <= 0)
+        {
+            return;
+        }
+
+        if (firrturn_man.Spend(skillCost))
+        {
+            BattleLogUI.Log(GetUnitDisplayName(actorManager) + " 消耗鬼火 " + skillCost +
+                "，剩余 " + firrturn_man.CurrentFire + "/" + firrturn_man.MaxFire);
+        }
+    }
+
+    int GetEffectiveSkillCost(SkillData skill, int skillIndex)
+    {
+        if (skill == null || skillIndex <= 0)
+        {
+            return 0;
+        }
+
+        return Mathf.Max(0, skill.cost);
     }
 
     bool IsSelectableUnit(GameObject target)

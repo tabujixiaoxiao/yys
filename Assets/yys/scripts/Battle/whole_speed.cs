@@ -95,7 +95,6 @@ public class whole_speed : MonoBehaviour
             return;
         }
 
-        float minSpeed = GetMinAliveSpeed();
         List<Cur_Turn_Id> generatedTurns = new List<Cur_Turn_Id>(maxsize_queue * arrobjes.Length);
         for (int i = 0; i < arrobjes.Length; i++)
         {
@@ -111,12 +110,11 @@ public class whole_speed : MonoBehaviour
             }
 
             float speed = Mathf.Max(1f, shikiManager.EffectiveSpeed);
-            float turnInterval = speed / minSpeed;
-            shikiManager.percent_turn = turnInterval + 40f;
+            shikiManager.percent_turn = speed;
 
-            for (int turnIndex = 0; turnIndex < maxsize_queue; turnIndex++)
+            for (int turnIndex = 1; turnIndex <= maxsize_queue; turnIndex++)
             {
-                generatedTurns.Add(new Cur_Turn_Id(shikiManager.Id, shikiManager.percent_turn - turnIndex));
+                generatedTurns.Add(new Cur_Turn_Id(shikiManager.Id, -(turnIndex / speed)));
             }
         }
 
@@ -317,6 +315,7 @@ public class whole_speed : MonoBehaviour
         {
             skills_active.statusText = actor.GetDisplayName() + " 被控制，跳过行动";
             skills_active.completedActorId = actor.Id;
+            firrturn_man.NotifyActionCompleted(actor);
             skills_active.nowactskill = true;
         }
     }

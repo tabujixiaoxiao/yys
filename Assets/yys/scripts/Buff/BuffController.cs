@@ -62,9 +62,20 @@ public class BuffController : MonoBehaviour
         for (int i = 0; i < activeBuffs.Count; i++)
         {
             ActiveBuff buff = activeBuffs[i];
-            if (buff != null && buff.data != null && buff.data.buffType == BuffType.Speed)
+            if (buff != null && buff.data != null)
             {
-                modifier += buff.value;
+                if (buff.data.buffType == BuffType.Speed)
+                {
+                    modifier += buff.value;
+                }
+                else if (buff.data.buffType == BuffType.SpeedUp)
+                {
+                    modifier += Mathf.Abs(buff.value);
+                }
+                else if (buff.data.buffType == BuffType.SpeedDown)
+                {
+                    modifier -= Mathf.Abs(buff.value);
+                }
             }
         }
 
@@ -185,10 +196,17 @@ public class BuffController : MonoBehaviour
 
     void RequestQueueRebuildIfSpeed(BuffData data)
     {
-        if (data != null && data.buffType == BuffType.Speed)
+        if (data != null && IsSpeedBuff(data.buffType))
         {
             whole_speed.RequestTurnQueueRebuild();
         }
+    }
+
+    bool IsSpeedBuff(BuffType buffType)
+    {
+        return buffType == BuffType.Speed ||
+            buffType == BuffType.SpeedUp ||
+            buffType == BuffType.SpeedDown;
     }
 
     void CheckBattleResult()

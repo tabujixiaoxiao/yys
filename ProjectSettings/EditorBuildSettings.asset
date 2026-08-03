@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/yys/scenes/qiehuan_scenes.unity
     guid: 872f8773e316e6f4e93cc104f8e6fa7b
   - enabled: 1
+    path: Assets/yys/scenes/team_select_scenes.unity
+    guid: 2f995f68065e4daeb06f22ca92f50f57
+  - enabled: 1
     path: Assets/yys/scenes/Shikis.unity
     guid: 49473caf8969f1a48b38e91785111794
   m_configObjects:
