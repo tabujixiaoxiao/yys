@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5539634999276004006
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed22b55a0d34f4249ae92627ea90a1a4, type: 3}
+  m_Name: name16_skill3_TurnProgress2
+  m_EditorClassIdentifier: 
+  executionOrder: 20
+  targetMode: 0
+  progressDelta: -0.12
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name16_skill3
+  m_EditorClassIdentifier: 
+  skillId: name16_skill3
+  skillName: "\u591C\u9E26\u7981\u5377"
+  skillDescription: "\u653B\u51FB\u5168\u4F53\u654C\u4EBA\uFF0C\u65BD\u52A0\u4E2D\u6BD2\u5E76\u51FB\u9000\u884C\u52A8\u6761\u3002"
+  icon: {fileID: 21300000, guid: 022612394b78f274da5487fe89adbbbd, type: 3}
+  counts: 3
+  cost: 3
+  targetType: 0
+  effectRange: 1
+  range: Enemy
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: 8186956274813827449}
+  - {fileID: 1090498682603820651}
+  - {fileID: -5539634999276004006}
+  allowLegacyEffects: 0
+--- !u!114 &1090498682603820651
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40559417182cf274c94cab7f1a384b2e, type: 3}
+  m_Name: name16_skill3_ApplyBuff1
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 0
+  buff: {fileID: 11400000, guid: fa4c89c8140b7dd4187c524292cd935e, type: 2}
+  hitRate: 1
+--- !u!114 &8186956274813827449
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c75e111fbaa5ec1429576189f0888368, type: 3}
+  m_Name: name16_skill3_Damage0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  amount: 38
+  multiplier: 1

@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using Yys.Battle.Core;
+
+public class BattleRuntimeDebugger : EditorWindow
+{
+    bool autoRefresh = true;
+    BattleEventType eventFilter;
+    bool filterEvents;
+    Vector2 scroll;
+
+    [MenuItem("YYS/Battle Data/Runtime Debugger")]
+    static void Open()
+    {
+        GetWindow<BattleRuntimeDebugger>("Battle Runtime");
+    }
+
+    void OnEnable()
+    {
+        EditorApplication.update += HandleEditorUpdate;
+    }
+
+    void OnDisable()
+    {
+        EditorApplication.update -= HandleEditorUpdate;
+    }
+
+    void HandleEditorUpdate()
+    {
+        if (autoRefresh && EditorApplication.isPlaying)
+        {
+            Repaint();
+        }
+    }
+
+    void OnGUI()
+    {
+        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+        autoRefresh = GUILayout.Toggle(autoRefresh, "Auto Refresh", EditorStyles.toolbarButton);
+        filterEvents = GUILayout.Toggle(filterEvents, "Filter Events", EditorStyles.toolbarButton);
+        eventFilter = (BattleEventType)EditorGUILayout.EnumPopup(eventFilter, EditorStyles.toolbarPopup, GUILayout.Width(130f));
+        if (GUILayout.Button("Copy Snapshot JSON", EditorStyles.toolbarButton, GUILayout.Width(130f)))
+        {
+            EditorGUIUtility.systemCopyBuffer = BuildSnapshotJson();
+        }
+        if (GUILayout.Button("Export Replay", EditorStyles.toolbarButton, GUILayout.Width(95f)))
+        {
+            string path = BattleReplayService.ExportLastReplay();
+            if (!string.IsNullOrEmpty(path)) Debug.Log("Replay exported to " + path);
+        }
+        if (GUILayout.Button("Replay Last", EditorStyles.toolbarButton, GUILayout.Width(85f)))
+        {
+            BattleReplayService.ReplayLastBattle();
+        }
+        EditorGUILayout.EndHorizontal();
+
+        if (!EditorApplication.isPlaying)
+        {
+            EditorGUILayout.HelpBox("Enter Play Mode to inspect the battle runtime.", MessageType.Info);
+            return;
+        }
+
+        BattleRuntimeContext context = BattleRuntimeContext.Current;
+        if (context == null)
+        {
+            EditorGUILayout.HelpBox("No active BattleRuntimeContext.", MessageType.Warning);
+            return;
+        }
+
+        scroll = EditorGUILayout.BeginScrollView(scroll);
+        EditorGUILayout.LabelField("State", BattleStateMachine.CurrentState.ToString());
+        EditorGUILayout.LabelField("Actor", BattleStateMachine.CurrentActor == null ? "None" : BattleStateMachine.CurrentActor.GetDisplayName());
+        EditorGUILayout.LabelField("Fire", context.Fire.CurrentFire + "/" + context.Fire.MaxFire + "  Turn " + context.Fire.TurnProgress + "/" + context.Fire.TurnProgressMax);
+        EditorGUILayout.LabelField("Enemy Fire", context.EnemyFire.CurrentFire + "/" + context.EnemyFire.MaxFire +
+            "  Turn " + context.EnemyFire.TurnProgress + "/" + context.EnemyFire.TurnProgressMax);
+        EditorGUILayout.LabelField("Replay", BattleReplayService.IsReplaying ? "Replaying seed " + BattleRandom.Seed : "Recording seed " + BattleRandom.Seed);
+        EditorGUILayout.LabelField("Pools", FloatingCombatTextController.PoolStatistics + " | " +
+            BuffStatusUIManager.PoolStatistics + " | " + BattleFeedbackController.PoolStatistics);
+        EditorGUILayout.LabelField("Pending Reactions", BattleTriggerDispatcher.PendingCount.ToString());
+        EditorGUILayout.LabelField("Current Effect", BattleEffectResolver.CurrentEffect == null
+            ? "None"
+            : BattleEffectResolver.CurrentEffect.EffectType.ToString());
+        BattleEffectResult lastEffect = BattleEffectResolver.LastResult;
+        if (lastEffect != null)
+        {
+            EditorGUILayout.LabelField("Last Effect", lastEffect.Effect.EffectType +
+                "  requested " + lastEffect.RequestedValue +
+                "  applied " + lastEffect.AppliedValue +
+                "  absorbed " + lastEffect.AbsorbedValue);
+        }
+        if (BattleEffectResolver.LastAfterDamage != null)
+        {
+            BeforeDamageEvent before = BattleEffectResolver.LastBeforeDamage;
+            AfterDamageEvent after = BattleEffectResolver.LastAfterDamage;
+            EditorGUILayout.LabelField("Last Damage Event",
+                (before == null ? after.RequestedDamage : before.OriginalValue) + " -> " +
+                (before == null ? after.RequestedDamage : before.Value) + " -> " + after.FinalDamage +
+                "  shield " + after.ShieldAbsorbed);
+        }
+        EditorGUILayout.LabelField("Damage Subscribers",
+            BattleEventBus.GetSubscriberCount<AfterDamageEvent>().ToString());
+        BattleAIDecisionSnapshot decision = BattleEnemyAI.LastDecision;
+        if (decision != null)
+            EditorGUILayout.LabelField("Last AI", decision.Behavior + " / " + decision.SkillName +
+                " -> " + decision.TargetNames + " / " + decision.Score.ToString("F1") + " / " + decision.Reason);
+
+        Shikimanager actor = BattleStateMachine.CurrentActor;
+        if (actor != null && !actor.friend)
+        {
+            EditorGUILayout.Space(8f);
+            EditorGUILayout.LabelField("Current AI Candidates", EditorStyles.boldLabel);
+            IReadOnlyList<BattleAICandidateScore> candidates = BattleEnemyAI.EvaluateActions(actor);
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                BattleAICandidateScore candidate = candidates[i];
+                string score = candidate.Selectable ? candidate.Score.ToString("F1") : "blocked";
+                EditorGUILayout.LabelField(
+                    (candidate.SkillIndex + 1) + ". " + candidate.SkillName + " [" + candidate.Behavior + "]",
+                    score + " -> " + candidate.TargetNames + " | " + candidate.Reason);
+            }
+        }
+
+        EditorGUILayout.Space(8f);
+        EditorGUILayout.LabelField("Turn Queue", EditorStyles.boldLabel);
+        for (int i = 0; i < context.TurnQueue.Entries.Count; i++)
+        {
+            TurnEntry entry = context.TurnQueue.Entries[i];
+            Shikimanager unit = context.GetUnit(entry.UnitId);
+            EditorGUILayout.LabelField(i + ". " + (unit == null ? entry.UnitId.ToString() : unit.GetDisplayName()), "Progress " + entry.Progress.ToString("0.000"));
+        }
+
+        EditorGUILayout.Space(8f);
+        EditorGUILayout.LabelField("Units", EditorStyles.boldLabel);
+        foreach (Shikimanager unit in context.Units.Values)
+        {
+            if (unit == null) continue;
+            BuffController buffs = unit.GetComponent<BuffController>();
+            EditorGUILayout.LabelField(unit.GetDisplayName(), "HP " + unit.HP + "/" + unit.maxHP + "  Speed " + unit.EffectiveSpeed + "  Buffs " + (buffs == null ? 0 : buffs.ActiveBuffs.Count));
+        }
+
+        EditorGUILayout.Space(8f);
+        EditorGUILayout.LabelField("Recent Events", EditorStyles.boldLabel);
+        IReadOnlyList<BattleEventRecord> records = BattleEventLog.Records;
+        int start = Mathf.Max(0, records.Count - 30);
+        for (int i = start; i < records.Count; i++)
+        {
+            BattleEventRecord record = records[i];
+            if (filterEvents && record.eventType != eventFilter) continue;
+            EditorGUILayout.LabelField("#" + record.sequence + " T" + record.turnNumber + " " + record.eventType, record.actorName + " -> " + record.targetName + "  " + record.value + " " + record.details);
+        }
+        EditorGUILayout.EndScrollView();
+    }
+
+    static string BuildSnapshotJson()
+    {
+        BattleRuntimeContext context = BattleRuntimeContext.Current;
+        StringBuilder json = new StringBuilder();
+        json.Append("{\n  \"state\": \"").Append(BattleStateMachine.CurrentState).Append("\",");
+        json.Append("\n  \"actor\": \"").Append(Escape(BattleStateMachine.CurrentActor == null ? string.Empty : BattleStateMachine.CurrentActor.GetDisplayName())).Append("\",");
+        json.Append("\n  \"pendingReactions\": ").Append(BattleTriggerDispatcher.PendingCount).Append(',');
+        json.Append("\n  \"units\": [");
+        if (context != null)
+        {
+            bool first = true;
+            foreach (Shikimanager unit in context.Units.Values)
+            {
+                if (unit == null) continue;
+                if (!first) json.Append(',');
+                first = false;
+                json.Append("\n    {\"id\": ").Append(unit.Id)
+                    .Append(", \"name\": \"").Append(Escape(unit.GetDisplayName()))
+                    .Append("\", \"hp\": ").Append(unit.HP)
+                    .Append(", \"maxHp\": ").Append(unit.maxHP)
+                    .Append(", \"speed\": ").Append(unit.EffectiveSpeed).Append('}');
+            }
+        }
+        json.Append("\n  ],\n  \"events\": [");
+        IReadOnlyList<BattleEventRecord> records = BattleEventLog.Records;
+        int start = Mathf.Max(0, records.Count - 30);
+        for (int i = start; i < records.Count; i++)
+        {
+            if (i > start) json.Append(',');
+            BattleEventRecord record = records[i];
+            json.Append("\n    {\"sequence\": ").Append(record.sequence)
+                .Append(", \"type\": \"").Append(record.eventType)
+                .Append("\", \"actor\": \"").Append(Escape(record.actorName))
+                .Append("\", \"target\": \"").Append(Escape(record.targetName))
+                .Append("\", \"value\": ").Append(record.value).Append('}');
+        }
+        json.Append("\n  ]\n}");
+        return json.ToString();
+    }
+
+    static string Escape(string value)
+    {
+        return (value ?? string.Empty).Replace("\\", "\\\\").Replace("\"", "\\\"");
+    }
+}

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7909706535558275225
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8364137bfec2414caabae1d6883184e, type: 3}
+  m_Name: name13_skill2_Shield0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  shieldBuff: {fileID: 11400000, guid: 403cf1fb560bbb048a4083fb513ab4f8, type: 2}
+  shieldAmount: 45
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name13_skill2
+  m_EditorClassIdentifier: 
+  skillId: name13_skill2
+  skillName: "\u98CE\u955C\u5B88"
+  skillDescription: "\u4E3A\u4E00\u540D\u53CB\u65B9\u63D0\u4F9B 45 \u70B9\u62A4\u76FE\uFF0C\u5E76\u9A71\u6563\u4E00\u4E2A\u51CF\u76CA\u3002"
+  icon: {fileID: 21300000, guid: 4b0613dee23f2794b9d4ae56c76d684f, type: 3}
+  counts: 1
+  cost: 2
+  targetType: 1
+  effectRange: 2
+  range: Friendly
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: -7909706535558275225}
+  - {fileID: 2243169513794135635}
+  allowLegacyEffects: 0
+--- !u!114 &2243169513794135635
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd7fb82b97dd9944be23f2e9738abfe, type: 3}
+  m_Name: name13_skill2_Dispel1
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 0
+  removeDebuffs: 1
+  maxCount: 1

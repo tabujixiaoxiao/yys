@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name11_skill3
+  m_EditorClassIdentifier: 
+  skillId: name11_skill3
+  skillName: "\u9B3C\u738B\u5F52\u70EC"
+  skillDescription: "\u9B3C\u738B\u5F52\u70EC"
+  icon: {fileID: 21300000, guid: 1c76b7e9eea00c74eac37dca9bfb950f, type: 3}
+  counts: 3
+  cost: 3
+  targetType: 1
+  effectRange: 2
+  range: 
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0.4
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: 1416194391335503024}
+  - {fileID: 2605579944405983076}
+  - {fileID: 7041683959343143465}
+  allowLegacyEffects: 0
+--- !u!114 &1416194391335503024
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed22b55a0d34f4249ae92627ea90a1a4, type: 3}
+  m_Name: name11_skill3_TurnProgress
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  progressDelta: -0.4
+--- !u!114 &2605579944405983076
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd7fb82b97dd9944be23f2e9738abfe, type: 3}
+  m_Name: name11_skill3_Dispel
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 0
+  removeDebuffs: 1
+  maxCount: 2
+--- !u!114 &7041683959343143465
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82033a9fdd9721c428ab8ab584c8f87d, type: 3}
+  m_Name: name11_skill3_Revive
+  m_EditorClassIdentifier: 
+  executionOrder: 20
+  targetMode: 0
+  maxHpRatio: 0.3

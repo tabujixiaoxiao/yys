@@ -1,0 +1,46 @@
+{
+    "generatedUtc": "2026-08-27T07:35:06.3258982Z",
+    "success": true,
+    "cases": [
+        {
+            "name": "Kill opportunity",
+            "passed": true,
+            "details": "Attack, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Emergency heal",
+            "passed": true,
+            "details": "Heal, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Control priority",
+            "passed": true,
+            "details": "Control, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Dispel valuable buff",
+            "passed": true,
+            "details": "Support, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Focus fire persistence",
+            "passed": true,
+            "details": "Attack, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Insufficient fire fallback",
+            "passed": true,
+            "details": "Attack, fire 0, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "Protect low-health ally",
+            "passed": true,
+            "details": "Support, fire 4, allies 2, enemies 2, cost 0"
+        },
+        {
+            "name": "No legal target",
+            "passed": true,
+            "details": "No action expected."
+        }
+    ]
+}

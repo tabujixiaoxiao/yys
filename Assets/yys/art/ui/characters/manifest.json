@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "internalId": "name12",
+      "shikiId": 15,
+      "displayName": "紫霆鼓姬",
+      "gender": "female",
+      "portrait": "name12/portrait.png",
+      "avatar": "name12/avatar_round.png",
+      "skills": ["雷引", "叠鼓惊雷", "万鼓天鸣"],
+      "skillIcons": ["name12/skills/name12_skill1.png", "name12/skills/name12_skill2.png", "name12/skills/name12_skill3.png"]
+    },
+    {
+      "internalId": "name13",
+      "shikiId": 16,
+      "displayName": "青岚镜姬",
+      "gender": "female",
+      "portrait": "name13/portrait.png",
+      "avatar": "name13/avatar_round.png",
+      "skills": ["镜光", "风镜守", "青岚回响"],
+      "skillIcons": ["name13/skills/name13_skill1.png", "name13/skills/name13_skill2.png", "name13/skills/name13_skill3.png"]
+    },
+    {
+      "internalId": "name14",
+      "shikiId": 17,
+      "displayName": "赤枫剑侍",
+      "gender": "male",
+      "portrait": "name14/portrait.png",
+      "avatar": "name14/avatar_round.png",
+      "skills": ["枫切", "连叶斩", "一闪红莲"],
+      "skillIcons": ["name14/skills/name14_skill1.png", "name14/skills/name14_skill2.png", "name14/skills/name14_skill3.png"]
+    },
+    {
+      "internalId": "name15",
+      "shikiId": 18,
+      "displayName": "月潮祝司",
+      "gender": "female",
+      "portrait": "name15/portrait.png",
+      "avatar": "name15/avatar_round.png",
+      "skills": ["潮汐击", "潮生祈", "月满祝祭"],
+      "skillIcons": ["name15/skills/name15_skill1.png", "name15/skills/name15_skill2.png", "name15/skills/name15_skill3.png"]
+    },
+    {
+      "internalId": "name16",
+      "shikiId": 19,
+      "displayName": "墨羽咒师",
+      "gender": "female",
+      "portrait": "name16/portrait.png",
+      "avatar": "name16/avatar_round.png",
+      "skills": ["墨羽", "破印", "夜鸦禁卷"],
+      "skillIcons": ["name16/skills/name16_skill1.png", "name16/skills/name16_skill2.png", "name16/skills/name16_skill3.png"]
+    }
+  ]
+}

@@ -4,12 +4,26 @@ using UnityEngine.SceneManagement;
 public class SceneLoadButton : MonoBehaviour
 {
     public string sceneName = "Shikis";
+    public bool useTransitionScene;
+    public string transitionSceneName = "qiehuan_scenes";
 
     public void LoadConfiguredScene()
     {
         if (string.IsNullOrEmpty(sceneName))
         {
             Debug.LogWarning("SceneLoadButton sceneName is empty.");
+            return;
+        }
+
+        if (sceneName == "lingyin_scenes")
+        {
+            LingyinSceneContext.OpenFromMain();
+        }
+
+        if (useTransitionScene)
+        {
+            curvalue.nextSceneName = sceneName;
+            SceneManager.LoadScene(transitionSceneName);
             return;
         }
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea880f5576055040a24c64914ae9fae, type: 3}
+  m_Name: name12_thunder_robe
+  m_EditorClassIdentifier: 
+  passiveId: name12_thunder_robe
+  passiveName: "\u96F7\u8863"
+  triggerType: 1
+  chance: 0.5
+  hpThreshold: 0.3
+  targetMode: 1
+  reactionSkill: {fileID: 0}
+  effects:
+  - {fileID: 5137585769861857899}
+--- !u!114 &5137585769861857899
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed22b55a0d34f4249ae92627ea90a1a4, type: 3}
+  m_Name: name12_thunder_robe_TurnProgress0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 1
+  progressDelta: 0.1

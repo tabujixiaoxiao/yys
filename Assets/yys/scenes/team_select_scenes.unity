@@ -166,6 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3da23262d6fb47b6b341a22e5feebe55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  backgroundSprite: {fileID: 21300000, guid: a032a090f34c4c24c9b99b65bb412d88, type: 3}
 --- !u!1 &100100
 GameObject:
   m_ObjectHideFlags: 0

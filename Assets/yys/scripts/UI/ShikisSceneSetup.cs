@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
 public class ShikisSceneSetup : MonoBehaviour
@@ -15,6 +16,8 @@ public class ShikisSceneSetup : MonoBehaviour
     public Transform avatarListParent;
     public Button avatarButtonTemplate;
     public Image selectedPortraitImage;
+
+    shikigamiDatas selectedShikiData;
 
     void Awake()
     {
@@ -167,10 +170,13 @@ public class ShikisSceneSetup : MonoBehaviour
 
     void SelectShiki(shikigamiDatas shikiData)
     {
-        if (selectedPortraitImage == null || shikiData == null)
+        if (shikiData == null)
         {
             return;
         }
+
+        selectedShikiData = shikiData;
+        if (selectedPortraitImage == null) return;
 
         Sprite portrait = shikiData.lihui != null ? shikiData.lihui : shikiData.icon;
         selectedPortraitImage.sprite = portrait;
@@ -204,6 +210,7 @@ public class ShikisSceneSetup : MonoBehaviour
 
     void ClearPortrait()
     {
+        selectedShikiData = null;
         if (selectedPortraitImage != null)
         {
             selectedPortraitImage.sprite = null;
@@ -250,18 +257,25 @@ public class ShikisSceneSetup : MonoBehaviour
 
     public void ShowWeaponPanel()
     {
-        if (weaponPanel == null)
+        if (selectedShikiData == null)
         {
-            Debug.LogWarning("ShikisSceneSetup: weaponPanel is not assigned.");
+            Debug.LogWarning("ShikisSceneSetup: select a shiki before opening Lingyin setup.");
             return;
         }
 
-        weaponPanel.SetActive(true);
-        weaponPanel.transform.SetAsLastSibling();
-        if (openWeaponPanelButton != null)
+        PlayerSaveData saveData = PlayerSaveManager.Load();
+        OwnedShikiData ownedShiki = PlayerSaveManager.FindFirstOwnedShikiByShikigamiId(
+            saveData,
+            selectedShikiData.shikigamiId);
+        if (ownedShiki == null)
         {
-            openWeaponPanelButton.gameObject.SetActive(false);
+            Debug.LogWarning("ShikisSceneSetup: the selected shiki is not owned: " + selectedShikiData.shikigamiId);
+            return;
         }
+
+        LingyinSceneContext.OpenFromShikis(ownedShiki.instanceId);
+        curvalue.nextSceneName = "lingyin_scenes";
+        SceneManager.LoadScene("qiehuan_scenes");
     }
 
     public void HideWeaponPanel()

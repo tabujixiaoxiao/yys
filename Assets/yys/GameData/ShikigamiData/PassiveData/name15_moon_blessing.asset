@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2387778615797009935
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bad21ed9712724d9a43dc52326a6df, type: 3}
+  m_Name: name15_moon_blessing_Heal0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 4
+  amount: 12
+  multiplier: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea880f5576055040a24c64914ae9fae, type: 3}
+  m_Name: name15_moon_blessing
+  m_EditorClassIdentifier: 
+  passiveId: name15_moon_blessing
+  passiveName: "\u6708\u4F51"
+  triggerType: 5
+  chance: 1
+  hpThreshold: 0.3
+  targetMode: 4
+  reactionSkill: {fileID: 0}
+  effects:
+  - {fileID: -2387778615797009935}

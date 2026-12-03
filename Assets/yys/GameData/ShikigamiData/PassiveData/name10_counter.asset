@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea880f5576055040a24c64914ae9fae, type: 3}
+  m_Name: name10_counter
+  m_EditorClassIdentifier: 
+  passiveId: name10_counter
+  passiveName: "\u53D7\u51FB\u53CD\u51FB"
+  triggerType: 1
+  chance: 1
+  hpThreshold: 0.3
+  targetMode: 2
+  reactionSkill: {fileID: 11400000, guid: 745cbba77bf1aa34b933be38a0acc9d9, type: 2}
+  effects: []

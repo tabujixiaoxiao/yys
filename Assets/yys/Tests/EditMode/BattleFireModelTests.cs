@@ -1,0 +1,58 @@
+using NUnit.Framework;
+using Yys.Battle.Core;
+
+namespace Yys.Battle.Core.Tests
+{
+    public class BattleFireModelTests
+    {
+        [Test]
+        public void StartsAtFourOfEight()
+        {
+            BattleFireModel model = new BattleFireModel();
+
+            Assert.That(model.CurrentFire, Is.EqualTo(4));
+            Assert.That(model.MaxFire, Is.EqualTo(8));
+            Assert.That(model.TurnProgress, Is.Zero);
+        }
+
+        [Test]
+        public void SpendingRejectsInsufficientFire()
+        {
+            BattleFireModel model = new BattleFireModel();
+
+            Assert.That(model.TrySpend(3), Is.True);
+            Assert.That(model.CurrentFire, Is.EqualTo(1));
+            Assert.That(model.TrySpend(2), Is.False);
+            Assert.That(model.CurrentFire, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void FiveAllyTurnsRecoverThreeFire()
+        {
+            BattleFireModel model = new BattleFireModel();
+            model.TrySpend(4);
+
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(model.CompleteAllyTurn(), Is.Zero);
+            }
+
+            Assert.That(model.CompleteAllyTurn(), Is.EqualTo(3));
+            Assert.That(model.CurrentFire, Is.EqualTo(3));
+            Assert.That(model.TurnProgress, Is.Zero);
+        }
+
+        [Test]
+        public void RecoveryDoesNotExceedMaximum()
+        {
+            BattleFireModel model = new BattleFireModel();
+
+            for (int i = 0; i < 10; i++)
+            {
+                model.CompleteAllyTurn();
+            }
+
+            Assert.That(model.CurrentFire, Is.EqualTo(8));
+        }
+    }
+}

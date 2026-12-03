@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6701163024986107741
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8364137bfec2414caabae1d6883184e, type: 3}
+  m_Name: name13_mirror_return_Shield0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 1
+  shieldBuff: {fileID: 11400000, guid: 403cf1fb560bbb048a4083fb513ab4f8, type: 2}
+  shieldAmount: 35
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea880f5576055040a24c64914ae9fae, type: 3}
+  m_Name: name13_mirror_return
+  m_EditorClassIdentifier: 
+  passiveId: name13_mirror_return
+  passiveName: "\u955C\u8FD4"
+  triggerType: 2
+  chance: 1
+  hpThreshold: 0.35
+  targetMode: 1
+  reactionSkill: {fileID: 0}
+  effects:
+  - {fileID: -6701163024986107741}

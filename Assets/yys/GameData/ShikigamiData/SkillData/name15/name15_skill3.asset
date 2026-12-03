@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1828395729189766164
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bad21ed9712724d9a43dc52326a6df, type: 3}
+  m_Name: name15_skill3_Heal0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  amount: 40
+  multiplier: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name15_skill3
+  m_EditorClassIdentifier: 
+  skillId: name15_skill3
+  skillName: "\u6708\u6EE1\u795D\u796D"
+  skillDescription: "\u6CBB\u7597\u5168\u4F53\u53CB\u65B9 40 \u70B9\uFF0C\u5E76\u6062\u590D
+    1 \u70B9\u9B3C\u706B\u3002"
+  icon: {fileID: 21300000, guid: d93142532febba94e9df34af3b2d1ede, type: 3}
+  counts: 3
+  cost: 3
+  targetType: 1
+  effectRange: 2
+  range: Friendly
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: -1828395729189766164}
+  - {fileID: 8651642069445830402}
+  allowLegacyEffects: 0
+--- !u!114 &8651642069445830402
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0993e06e6994de94d8871d07c134db99, type: 3}
+  m_Name: name15_skill3_ModifyFire1
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 1
+  fireDelta: 1

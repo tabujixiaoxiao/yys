@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Yys.Battle.Core;
+
+public static class BattleSkillRules
+{
+    public static int GetEffectiveCost(SkillData skill, int skillIndex)
+    {
+        if (skill == null || skillIndex <= 0)
+        {
+            return 0;
+        }
+
+        return Mathf.Max(0, skill.cost);
+    }
+
+    public static BattleFireModel GetFireModel(Shikimanager actor)
+    {
+        return BattleRuntimeContext.Current?.GetFireModel(actor);
+    }
+
+    public static bool CanPayCost(Shikimanager actor, SkillData skill, int skillIndex)
+    {
+        int cost = GetEffectiveCost(skill, skillIndex);
+        BattleFireModel fire = GetFireModel(actor);
+        return cost <= 0 || (fire != null && fire.CanSpend(cost));
+    }
+
+    public static List<Shikimanager> GetEligibleTargets(Shikimanager actor, SkillData skill)
+    {
+        List<Shikimanager> result = new List<Shikimanager>();
+        BattleRuntimeContext context = BattleRuntimeContext.Current;
+        if (actor == null || skill == null || context == null)
+        {
+            return result;
+        }
+
+        string range = skill.GetRangeKey();
+        if (range == "Self")
+        {
+            if (actor.IsAlive)
+            {
+                result.Add(actor);
+            }
+            return result;
+        }
+
+        bool canTargetDefeated = HasEffect<ReviveEffectData>(skill);
+        IEnumerable<Shikimanager> units = canTargetDefeated
+            ? context.Units.Values
+            : context.GetLivingUnits();
+        foreach (Shikimanager target in units)
+        {
+            if (target == null || (!target.IsAlive && !canTargetDefeated))
+            {
+                continue;
+            }
+            if (range == "All" ||
+                (range == "Enemy" && target.friend != actor.friend) ||
+                (range == "Friendly" && target.friend == actor.friend))
+            {
+                result.Add(target);
+            }
+        }
+
+        return result;
+    }
+
+    static bool HasEffect<T>(SkillData skill) where T : SkillEffectData
+    {
+        if (skill == null || skill.effects == null) return false;
+        for (int i = 0; i < skill.effects.Count; i++)
+        {
+            if (skill.effects[i] is T) return true;
+        }
+        return false;
+    }
+
+    public static bool Validate(BattleSkillRequest request, out string error)
+    {
+        if (request == null || request.actor == null || !request.actor.IsAlive)
+        {
+            error = "行动单位无效";
+            return false;
+        }
+
+        if (request.skill == null)
+        {
+            error = "技能数据缺失";
+            return false;
+        }
+
+        if (!request.skill.HasEffectPipeline && !request.skill.allowLegacyEffects)
+        {
+            error = "技能未配置 Effects：" + request.skill.DisplayName;
+            return false;
+        }
+
+        List<Shikimanager> eligible = GetEligibleTargets(request.actor, request.skill);
+        if (request.targets.Count == 0)
+        {
+            error = "没有可用目标";
+            return false;
+        }
+
+        for (int i = 0; i < request.targets.Count; i++)
+        {
+            if (!eligible.Contains(request.targets[i]))
+            {
+                error = "目标不符合技能范围";
+                return false;
+            }
+        }
+
+        int cost = GetEffectiveCost(request.skill, request.skillIndex);
+        BattleFireModel fire = GetFireModel(request.actor);
+        if (cost > 0 && (fire == null || !fire.CanSpend(cost)))
+        {
+            error = "鬼火不足，需要 " + cost + "，当前 " + (fire == null ? 0 : fire.CurrentFire);
+            return false;
+        }
+
+        error = null;
+        return true;
+    }
+}

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4166526962593521595
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40559417182cf274c94cab7f1a384b2e, type: 3}
+  m_Name: name12_skill2_ApplyBuff1
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 0
+  buff: {fileID: 11400000, guid: 7762f1db266342508fca4fe14f611e98, type: 2}
+  hitRate: 0.7
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name12_skill2
+  m_EditorClassIdentifier: 
+  skillId: name12_skill2
+  skillName: "\u53E0\u9F13\u60CA\u96F7"
+  skillDescription: "\u4E09\u6B21\u9F13\u51FB\u9020\u6210\u603B\u8BA1 72 \u70B9\u4F24\u5BB3\uFF0C\u5E76\u6709\u6982\u7387\u65BD\u52A0\u51CF\u901F\u3002"
+  icon: {fileID: 21300000, guid: 456cc58271812994696d625b7b32eb5e, type: 3}
+  counts: 1
+  cost: 2
+  targetType: 0
+  effectRange: 1
+  range: Enemy
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: 5811556308076342087}
+  - {fileID: -4166526962593521595}
+  allowLegacyEffects: 0
+--- !u!114 &5811556308076342087
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55de76ac274f5a14187f2953b701f90d, type: 3}
+  m_Name: name12_skill2_MultiHitDamage0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  totalDamage: 72
+  hitCount: 3

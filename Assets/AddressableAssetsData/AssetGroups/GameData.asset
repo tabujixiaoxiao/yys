@@ -1,0 +1,541 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: GameData
+  m_EditorClassIdentifier: 
+  m_GroupName: GameData
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 464d4e012c48d0149a6ac72aab86339a
+  m_SerializeEntries:
+  - m_GUID: 755cbf2a36f65a744a04c48c23a18ea0
+    m_Address: FireData/loc1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30f84bdfac5251a48bc4f9f8010919ad
+    m_Address: levels/stage1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9af0d90b18c477b44ae7c1797c19e058
+    m_Address: levels/stage2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3012d32d26646244db5dad97682ec877
+    m_Address: ShikigamiData/buffdata/dizzy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fceed213638e854f85fea4ef61882a5
+    m_Address: ShikigamiData/buffdata/heal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa4c89c8140b7dd4187c524292cd935e
+    m_Address: ShikigamiData/buffdata/poison
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 403cf1fb560bbb048a4083fb513ab4f8
+    m_Address: ShikigamiData/buffdata/shield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7762f1db266342508fca4fe14f611e98
+    m_Address: ShikigamiData/buffdata/speed_down
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f036563121054158a5ff6d5adea8a6a6
+    m_Address: ShikigamiData/buffdata/speed_up
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bdf2602b79fdec49abcd9294cd96858
+    m_Address: ShikigamiData/PassiveData/name10_counter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44101986a54b1464c91a679541c6ef29
+    m_Address: ShikigamiData/Shikis/name1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4ae59cb8e59670d41bf525a9c562685a
+    m_Address: ShikigamiData/Shikis/name2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20c70ab6504ea9d419dec2b9d4ac4a3d
+    m_Address: ShikigamiData/Shikis/name3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d4ffd35c23467042960d88e1a0d2754
+    m_Address: ShikigamiData/Shikis/name4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a2469d10efd86c40bb0ee1f32937971
+    m_Address: ShikigamiData/Shikis/name5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 677519f3e1de01c4f86042aee2748ec9
+    m_Address: ShikigamiData/Shikis/name6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0cc499fda197d464dbb2d5cfc1441dac
+    m_Address: ShikigamiData/Shikis/name7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 890fafb87322a5e4baf10ef76e73d9e7
+    m_Address: ShikigamiData/Shikis/name8
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3dda17c16f5715f4d821226f78788238
+    m_Address: ShikigamiData/Shikis/name9
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 755b4a7f6ff50ef47a9c421f933c4052
+    m_Address: ShikigamiData/Shikis/name10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 664c09f8a1c6dda458c9bdf4170211db
+    m_Address: ShikigamiData/Shikis/name11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b9e84d1e25db7f468366e24dc1195f7
+    m_Address: ShikigamiData/SkillData/name1/name1_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3313dbb90f724d043b095e431493ed90
+    m_Address: ShikigamiData/SkillData/name1/name1_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cf011e9789c0984c9331a3af10b0b2d
+    m_Address: ShikigamiData/SkillData/name1/name1_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8a8f6b11a8dd724896eea1d60603e14
+    m_Address: ShikigamiData/SkillData/name2/name2_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a0188a6b1588224faabd30f2cdf1053
+    m_Address: ShikigamiData/SkillData/name2/name2_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f25a38a5d0711c04f92716324de248ee
+    m_Address: ShikigamiData/SkillData/name2/name2_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 736008220e8602d4db383b42f6857858
+    m_Address: ShikigamiData/SkillData/name3/name3_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b063b07735d8a464f9d08ae892347bfd
+    m_Address: ShikigamiData/SkillData/name3/name3_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e307eb3c4d6146d4fa4fb594f693342a
+    m_Address: ShikigamiData/SkillData/name3/name3_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40a612f5d5e46f0489336831f5fe32dc
+    m_Address: ShikigamiData/SkillData/name4/name4_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa0ae604639f660489f8bd87d4036d27
+    m_Address: ShikigamiData/SkillData/name4/name4_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ff8513eba3bef84d8efb68b2f2157bd
+    m_Address: ShikigamiData/SkillData/name4/name4_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bb08db75cae616488390891ba98fe57
+    m_Address: ShikigamiData/SkillData/name5/name5_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 675d2b43cfd816147a143cb5b21b78d3
+    m_Address: ShikigamiData/SkillData/name5/name5_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74e87aaec67a9e447856c88afa8a7d90
+    m_Address: ShikigamiData/SkillData/name5/name5_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 553f97ec9b4119746b876b5db67594a5
+    m_Address: ShikigamiData/SkillData/name6/name6_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50279ddc3640e2f41b4890a7e379d0cb
+    m_Address: ShikigamiData/SkillData/name6/name6_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4e6c59f75f701741accdf7dc5837bb6
+    m_Address: ShikigamiData/SkillData/name6/name6_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd32a1416984e4d4ba48e7b1d3ae896e
+    m_Address: ShikigamiData/SkillData/name7/name7_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2725c285ac670ca40b114263657575a0
+    m_Address: ShikigamiData/SkillData/name7/name7_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f168740d35709a64899ece955e4fe46b
+    m_Address: ShikigamiData/SkillData/name7/name7_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2fc9e7a3acd1564285b1cc3408db26f
+    m_Address: ShikigamiData/SkillData/name8/name8_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa9707555cd14624dbef3818095d4bcf
+    m_Address: ShikigamiData/SkillData/name8/name8_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c77f484306aea54a866187e835bcff4
+    m_Address: ShikigamiData/SkillData/name8/name8_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80f16cc84b65d1549bf5c266ac036fbb
+    m_Address: ShikigamiData/SkillData/name9/name9_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3d3d218cc828ef43906e816507e1ea1
+    m_Address: ShikigamiData/SkillData/name9/name9_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1fb79b47c970b943b6497f07a829173
+    m_Address: ShikigamiData/SkillData/name9/name9_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 745cbba77bf1aa34b933be38a0acc9d9
+    m_Address: ShikigamiData/SkillData/name10/name10_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8654f53a83e7c7b4b9d330b4b4508abb
+    m_Address: ShikigamiData/SkillData/name10/name10_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34db5684438371c4b9db712e924ec5e1
+    m_Address: ShikigamiData/SkillData/name10/name10_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fccc4148f5e4c1649b48856a2be5be13
+    m_Address: ShikigamiData/SkillData/name11/name11_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e1e94000ce45a144c95d00c1630cfe4b
+    m_Address: ShikigamiData/SkillData/name11/name11_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63b6ecf27ae6088419fe1388b37b8c6a
+    m_Address: ShikigamiData/SkillData/name11/name11_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2c34d50f78b49a8882c7daa68c11b1c
+    m_Address: EquipmentData/azure_mirror
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41a7ea0eb0ee4c32af107938e6462e30
+    m_Address: EquipmentData/crimson_feather
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34e1bf0abaf247519e1f34c078e18554
+    m_Address: EquipmentData/moon_ward
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5f094f527df42b59f1b5e1896f0a2da
+    m_Address: EquipmentData/mountain_guard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 129aa699c3ca44a9a9e3772249629f31
+    m_Address: EquipmentData/wind_bell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6c5043e275548348f1dd5be39a951e8
+    m_Address: EquipmentData/wisteria_venom
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70c795e8f33698f4d849684299e3c7a5
+    m_Address: ShikigamiData/buffdata/moon_tide_hot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7048b050bc760040a70e5b7c521b5c6
+    m_Address: ShikigamiData/PassiveData/name12_thunder_robe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bf4cc49eeb90044ba4e16c9cfb6716a
+    m_Address: ShikigamiData/PassiveData/name13_mirror_return
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 077ae22c540ee454ab2b303b1aa3eb3b
+    m_Address: ShikigamiData/PassiveData/name14_shadow_step
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0206f1c3ce279c4c9013b1bdca5d954
+    m_Address: ShikigamiData/PassiveData/name15_moon_blessing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccf96cbf403d4334bb20da94dacdfd57
+    m_Address: ShikigamiData/PassiveData/name16_curse_return
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 186a7ec9c29b2bf49863ce6e6c4027a0
+    m_Address: ShikigamiData/Shikis/name12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 49757e630c8ff8a408281818e41e3abe
+    m_Address: ShikigamiData/Shikis/name13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe49be92d54f8b64f8f1ad31bfb727cb
+    m_Address: ShikigamiData/Shikis/name14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6b354da9308c0049bbe71b93673a608
+    m_Address: ShikigamiData/Shikis/name15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5826cb067b2234f4183cdb665f5d6871
+    m_Address: ShikigamiData/Shikis/name16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50d77d3bb49e8114bb6dfbb278013348
+    m_Address: ShikigamiData/SkillData/name12/name12_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbe532ced62be714791a83b20136fa18
+    m_Address: ShikigamiData/SkillData/name12/name12_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b42169b9f1354d44fa712a82945df544
+    m_Address: ShikigamiData/SkillData/name12/name12_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5037f801b84974149886e5670fe79544
+    m_Address: ShikigamiData/SkillData/name13/name13_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1042524308505a644877b6d0fa26253a
+    m_Address: ShikigamiData/SkillData/name13/name13_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fba9ccf60ff00af43a9586292a5b497d
+    m_Address: ShikigamiData/SkillData/name13/name13_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10f4138df13c83c44b97b24d39daab75
+    m_Address: ShikigamiData/SkillData/name14/name14_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 818e856168760204e9a9817fadeb466b
+    m_Address: ShikigamiData/SkillData/name14/name14_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30a0a381cb38f6f48a89548ee68e9ccf
+    m_Address: ShikigamiData/SkillData/name14/name14_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a33217fe724838479cec687c0fe7a8a
+    m_Address: ShikigamiData/SkillData/name15/name15_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c38b46c3ac4988c449d133ebdc0193f1
+    m_Address: ShikigamiData/SkillData/name15/name15_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1309320112183bf4091e1fb2acfe491f
+    m_Address: ShikigamiData/SkillData/name15/name15_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8483efae3d7b47c4cb47b1a098eb279c
+    m_Address: ShikigamiData/SkillData/name16/name16_skill1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d12c2228835dc3743a99f8f0b952a93a
+    m_Address: ShikigamiData/SkillData/name16/name16_skill2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a33a46c5d2899ad418dc453f29d57991
+    m_Address: ShikigamiData/SkillData/name16/name16_skill3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-data
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a21396a79c6f9494fb4713ec611e4ede, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c1952098db76cfc4ca2db9151158a309, type: 2}
+    - {fileID: 11400000, guid: de3e234da1c179a4fa328d6e8ec34ecd, type: 2}

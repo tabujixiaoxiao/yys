@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4736515630673718725
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55de76ac274f5a14187f2953b701f90d, type: 3}
+  m_Name: name14_skill2_MultiHitDamage0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  totalDamage: 78
+  hitCount: 3
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name14_skill2
+  m_EditorClassIdentifier: 
+  skillId: name14_skill2
+  skillName: "\u8FDE\u53F6\u65A9"
+  skillDescription: "\u8FDE\u7EED\u4E09\u65A9\u9020\u6210\u603B\u8BA1 78 \u70B9\u4F24\u5BB3\u3002"
+  icon: {fileID: 21300000, guid: 8045ed6f99831bc44b3a73ab1e054568, type: 3}
+  counts: 1
+  cost: 2
+  targetType: 0
+  effectRange: 1
+  range: Enemy
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: -4736515630673718725}
+  allowLegacyEffects: 0

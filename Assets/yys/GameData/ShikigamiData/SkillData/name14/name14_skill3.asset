@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3967105741880362630
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c75e111fbaa5ec1429576189f0888368, type: 3}
+  m_Name: name14_skill3_Damage0
+  m_EditorClassIdentifier: 
+  executionOrder: 0
+  targetMode: 0
+  amount: 105
+  multiplier: 1
+--- !u!114 &-2768521244997589183
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed22b55a0d34f4249ae92627ea90a1a4, type: 3}
+  m_Name: name14_skill3_TurnProgress1
+  m_EditorClassIdentifier: 
+  executionOrder: 10
+  targetMode: 1
+  progressDelta: 0.25
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342fc4520a96a1e4184002ac2f6f3126, type: 3}
+  m_Name: name14_skill3
+  m_EditorClassIdentifier: 
+  skillId: name14_skill3
+  skillName: "\u4E00\u95EA\u7EA2\u83B2"
+  skillDescription: "\u9020\u6210 105 \u70B9\u4F24\u5BB3\uFF0C\u5E76\u4F7F\u81EA\u8EAB\u884C\u52A8\u6761\u524D\u8FDB
+    25%\u3002"
+  icon: {fileID: 21300000, guid: caf3731bd4e20894eaa99d41d70f4fb0, type: 3}
+  counts: 1
+  cost: 3
+  targetType: 0
+  effectRange: 1
+  range: Enemy
+  damage: 0
+  damageMultiplier: 1
+  heal: 0
+  healMultiplier: 1
+  pullBarPercent: 0
+  pushBarPercent: 0
+  speedBuffValue: 0
+  buffsToApply: []
+  buffHitRate: 1
+  effects:
+  - {fileID: -3967105741880362630}
+  - {fileID: -2768521244997589183}
+  allowLegacyEffects: 0
