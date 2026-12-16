@@ -1,3 +1,4 @@
+// 组织自动化对战，比较固定种子下的事件并输出集成测试报告。
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -41,6 +42,7 @@ public static class BattleIntegrationValidation
         }
     }
 
+    // 主要调用：SceneManager.GetActiveScene()。
     [MenuItem("YYS/Validation/Run Full 3v3 PlayMode Suite %&i")]
     public static void Run()
     {
@@ -86,6 +88,7 @@ public static class BattleIntegrationValidation
         }
     }
 
+    // 主要调用：BattleScenarioRunner.RunAsync()、BattleReplayComparer.Compare()。
     static async void RunSuiteInPlayMode()
     {
         running = true;

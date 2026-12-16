@@ -1,3 +1,4 @@
+// 定义关卡信息和敌方各位置的出战配置。
 using System;
 using UnityEngine;
 

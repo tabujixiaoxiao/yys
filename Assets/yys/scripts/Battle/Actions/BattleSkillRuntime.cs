@@ -1,3 +1,4 @@
+// 定义 BattleSkillRequest，记录谁用哪个技能、来自哪种输入以及选中了谁。
 using System.Collections.Generic;
 
 public enum BattleActionSource

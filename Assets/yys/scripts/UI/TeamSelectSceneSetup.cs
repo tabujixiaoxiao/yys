@@ -1,3 +1,4 @@
+// 生成可选式神列表，管理出战顺序和数量，将确认后的编队带入战斗。
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -28,6 +29,8 @@ public class TeamSelectSceneSetup : MonoBehaviour
     Button startButton;
     PlayerSaveData saveData;
 
+    // 读取玩家拥有的式神，准备编队界面与初始选择。
+    // 涉及的调用：PlayerSaveManager.Load()。
     void Awake()
     {
         EnsureEventSystem();
@@ -38,6 +41,7 @@ public class TeamSelectSceneSetup : MonoBehaviour
         RefreshUi();
     }
 
+    // 主要调用：ShikiDataRepository.GetById()。
     void BuildOwnedShikiList()
     {
         ownedShikis.Clear();
@@ -196,6 +200,7 @@ public class TeamSelectSceneSetup : MonoBehaviour
         startButton.onClick.AddListener(StartBattle);
     }
 
+    // 主要调用：ShikiDataRepository.GetById()、EquipmentStatCalculator.GetTotal()。
     void CreateShikiButton(RectTransform parent, OwnedShikiData ownedShiki)
     {
         shikigamiDatas shikiData = ShikiDataRepository.GetById(ownedShiki.shikigamiId);
@@ -269,6 +274,7 @@ public class TeamSelectSceneSetup : MonoBehaviour
         }
     }
 
+    // 已选角色再次点击时移除，否则在未满三人时加入队伍。
     void ToggleSelection(string instanceId)
     {
         if (selectedInstanceIds.Contains(instanceId))
@@ -358,6 +364,8 @@ public class TeamSelectSceneSetup : MonoBehaviour
         }
     }
 
+    // 队伍非空时保存出战实例编号，再把 basic_scenes 设为过场目标。
+    // 涉及的调用：PlayerSaveManager.SetTeam()、SceneManager.LoadScene()。
     void StartBattle()
     {
         if (selectedInstanceIds.Count == 0)
@@ -371,6 +379,7 @@ public class TeamSelectSceneSetup : MonoBehaviour
         SceneManager.LoadScene("qiehuan_scenes");
     }
 
+    // 主要调用：BattleStageContext.Clear()、SceneManager.LoadScene()。
     void ReturnToMap()
     {
         BattleStageContext.Clear();
@@ -478,6 +487,7 @@ public class TeamSelectSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：YysUiThemeSettings.cs 中的 YysUiTheme.ApplyButton()。
     Button CreateButton(string name, RectTransform parent, string text, Color color)
     {
         GameObject gameObject = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));

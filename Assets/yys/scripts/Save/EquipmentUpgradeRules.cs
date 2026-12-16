@@ -1,3 +1,4 @@
+// 限制灵印等级并计算强化后的主属性和副属性。
 using System;
 using UnityEngine;
 

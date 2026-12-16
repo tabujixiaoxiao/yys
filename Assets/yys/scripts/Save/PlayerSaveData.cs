@@ -1,3 +1,4 @@
+// 定义存档中的式神实例、灵印实例、出战名单和资源数据。
 using System;
 using System.Collections.Generic;
 

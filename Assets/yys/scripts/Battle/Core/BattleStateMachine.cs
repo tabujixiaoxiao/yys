@@ -1,3 +1,4 @@
+// 控制战斗阶段，决定何时等待玩家、执行技能、处理反应和检查胜负。
 using System;
 using UnityEngine;
 using Yys.Battle.Core;
@@ -56,6 +57,7 @@ public class BattleStateMachine : MonoBehaviour
         instance = this;
     }
 
+    // 主要调用：BattleTriggerDispatcher.EndChain()。
     void OnDestroy()
     {
         if (instance == this)
@@ -65,6 +67,7 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    // 找到或创建战斗状态机，把本局上下文交给 Initialize。
     public static BattleStateMachine EnsureExists(BattleRuntimeContext runtimeContext)
     {
         if (instance == null)
@@ -75,6 +78,7 @@ public class BattleStateMachine : MonoBehaviour
         return instance;
     }
 
+    // 主要调用：BattleTriggerDispatcher.EndChain()、BattleEventLog.Reset()。
     public static void ResetBattleState()
     {
         if (instance != null)
@@ -99,6 +103,8 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    // 接收玩家请求，校验成功后保存到 pendingRequest，再进入技能执行阶段。
+    // 涉及的调用：BattleSkillRules.Validate()。
     public static bool SubmitPlayerAction(BattleSkillRequest request, out string error)
     {
         if (!CanAcceptPlayerInput)
@@ -121,6 +127,8 @@ public class BattleStateMachine : MonoBehaviour
         return true;
     }
 
+    // 重置本局状态并启动重放记录，后续阶段由 Update 推进。
+    // 涉及的调用：BattleTriggerDispatcher.EndChain()、BattleEventLog.Reset()。
     void Initialize(BattleRuntimeContext runtimeContext)
     {
         context = runtimeContext;
@@ -138,6 +146,7 @@ public class BattleStateMachine : MonoBehaviour
         TransitionTo(BattleState.BattleStart);
     }
 
+    // 每帧只处理当前阶段；等待选择目标时由外部点击提交请求，不能在这里自动跳过。
     void Update()
     {
         if (!initialized || context == null || currentState == BattleState.BattleEnd)
@@ -159,6 +168,8 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    // 从队首取得行动者，发布回合开始事件；先处理事件引出的反应，再判断能否出手。
+    // 涉及的调用：BattleRuntimeContext.GetCurrentActor()、BattleRuntimeContext.RefreshTurnQueue()。
     void StartTurn()
     {
         turnEndTriggerQueued = false;
@@ -182,6 +193,7 @@ public class BattleStateMachine : MonoBehaviour
         BeginReactionResolution(BattleState.BuffResolve);
     }
 
+    // 读取回合开始事件的 CanAct；受控时跳过行动，否则按阵营转入玩家输入或敌方决策。
     void ResolveTurnStartBuffs()
     {
         if (currentActor == null || !currentActor.IsAlive)
@@ -212,6 +224,8 @@ public class BattleStateMachine : MonoBehaviour
         BeginReactionResolution(next);
     }
 
+    // 等待展示间隔，重放时读取已有操作，正常战斗时向 AI 请求行动。
+    // 涉及的调用：BattleReplayService.TryGetNextAction()、BattleEnemyAI.ChooseAction()。
     void DecideEnemyAction()
     {
         if (Time.time - stateEnteredAt < enemyDecisionDelay)
@@ -237,6 +251,8 @@ public class BattleStateMachine : MonoBehaviour
         TransitionTo(BattleState.SkillExecute);
     }
 
+    // 普通游玩时等待玩家点击；回放时从记录中读取要提交的请求。
+    // 涉及的调用：BattleReplayService.TryGetNextAction()。
     void SubmitReplayPlayerAction()
     {
         if (!BattleReplayService.IsReplaying || currentActor == null) return;
@@ -254,6 +270,8 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    // 用 skillResolved 区分首次结算和后续等待展示的帧，防止一次技能反复扣血。
+    // 调用 SkillEffectResolver.Resolve() 执行当前请求，展示结束后再处理反应。
     void ExecutePendingSkill()
     {
         if (pendingRequest == null)
@@ -283,6 +301,8 @@ public class BattleStateMachine : MonoBehaviour
         BeginReactionResolution(BattleState.TurnEnd);
     }
 
+    // 逐次处理待执行动作，反应结束后回到 reactionContinuation 记录的阶段。
+    // 涉及的调用：BattleTriggerDispatcher.ResolveNext()、BattleTriggerDispatcher.EndChain()。
     void ResolveReaction()
     {
         if (Time.time - stateEnteredAt < reactionDisplayDuration)
@@ -302,6 +322,8 @@ public class BattleStateMachine : MonoBehaviour
         TransitionTo(reactionContinuation);
     }
 
+    // 记录处理完被动后要返回的阶段，队列为空则直接继续。
+    // 涉及的调用：BattleTriggerDispatcher.EndChain()。
     void BeginReactionResolution(BattleState continuation)
     {
         if (BattleTriggerDispatcher.HasPending)
@@ -316,6 +338,8 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    // 先处理回合结束触发，再结算资源并推进队列，最后检查胜负。
+    // 涉及的调用：BattleTriggerDispatcher.BeginChain()、BattleEventBus.Publish()。
     void EndTurn()
     {
         if (!turnEndTriggerQueued && currentActor != null)
@@ -342,6 +366,8 @@ public class BattleStateMachine : MonoBehaviour
         TransitionTo(BattleState.CheckResult);
     }
 
+    // 检查双方存活状态，已分胜负时结束重放记录，否则开启下一回合。
+    // 涉及的调用：BattleResultController.CheckBattleResult()、BattleReplayService.CompleteBattle()。
     void CheckBattleResult()
     {
         if (BattleResultController.CheckBattleResult(out bool allyVictory))
@@ -357,6 +383,7 @@ public class BattleStateMachine : MonoBehaviour
         TransitionTo(BattleState.TurnStart);
     }
 
+    // 更新当前阶段与进入时间，并通知监听状态变化的对象。
     void TransitionTo(BattleState nextState)
     {
         currentState = nextState;

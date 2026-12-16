@@ -1,3 +1,4 @@
+// 保留旧版鬼火按钮配置与可用状态，兼容已有场景引用。
 using UnityEngine;
 using UnityEngine.UI;
 

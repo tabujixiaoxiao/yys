@@ -1,3 +1,4 @@
+// 在编辑器创建或更新式神、技能、被动与相关界面资源。
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -40,6 +41,7 @@ public static class YysRosterContentInstaller
         new[] { "魔焰爪", "焚狱障", "鬼王归烬" }
     };
 
+    // 主要调用：AddressablesProjectSetup.Configure()。
     [MenuItem("YYS/Content/Install UI Theme And Shikis 12-16")]
     public static void Install()
     {

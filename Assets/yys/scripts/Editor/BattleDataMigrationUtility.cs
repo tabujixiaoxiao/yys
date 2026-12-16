@@ -1,3 +1,4 @@
+// 预览或迁移旧技能配置，将旧字段转换为效果子资源。
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -95,6 +96,7 @@ public static class BattleDataMigrationUtility
         return migrated;
     }
 
+    // 将旧技能字段迁入显式效果列表，保留空技能原有的行为。
     public static bool MigrateSkill(SkillData skill)
     {
         if (skill == null || skill.HasEffectPipeline)
@@ -146,8 +148,7 @@ public static class BattleDataMigrationUtility
             }
         }
 
-        // Preserve the behavior of historically empty skills while making the
-        // explicit effect pipeline authoritative. Demo skills are configured below.
+        // 没有可迁移效果的普通空技能使用零伤害占位，避免改变结算结果。
         if (!changed && skill.name != "name10_skill2" && skill.name != "name10_skill3")
         {
             DamageEffectData effect = AddEffect<DamageEffectData>(skill, "Damage");
@@ -245,6 +246,7 @@ public static class BattleDataMigrationUtility
         MigrateAll(true);
     }
 
+    // 主要调用：skilldata.cs 中的 SkillData.GetDamageValue()。
     static void ConfigureDemoContent()
     {
         SkillData name10Skill1 = FindByName<SkillData>("name10_skill1");

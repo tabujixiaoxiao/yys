@@ -1,3 +1,4 @@
+// 根据当前行动者刷新技能按钮显示。
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ public class button_manager : MonoBehaviour
         BattleStateMachine.CurrentActorChanged += Refresh;
     }
 
+    // 主要调用：BattleRuntimeContext.GetCurrentActor()。
     void Start()
     {
         Refresh(BattleStateMachine.CurrentActor ?? BattleRuntimeContext.Current?.GetCurrentActor());

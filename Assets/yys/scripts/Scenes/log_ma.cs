@@ -1,3 +1,4 @@
+// 处理登录页点击，记录主界面为目标并进入过场。
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +13,8 @@ public class log_ma : MonoBehaviour
         flag = false;
     }
 
-    // 当前场景先决定目标场景，再进入中转过场场景。
+    // 把 main_scenes 写入 curvalue.nextSceneName，再打开过场场景。
+    // 涉及的调用：SceneManager.LoadScene()。
     public void On_click()
     {
         flag = true;

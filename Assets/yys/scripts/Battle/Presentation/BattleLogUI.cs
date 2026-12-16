@@ -1,3 +1,4 @@
+// 收集并显示面向玩家的战斗文字消息。
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

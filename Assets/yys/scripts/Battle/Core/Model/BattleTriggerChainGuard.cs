@@ -1,3 +1,4 @@
+// 限制同一反应链的重复触发、嵌套深度和可执行动作数。
 using System;
 using System.Collections.Generic;
 

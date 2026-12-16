@@ -1,3 +1,4 @@
+// 监听战斗事件，把符合条件的被动和协战排队，逐个执行。
 using System.Collections.Generic;
 using UnityEngine;
 using Yys.Battle.Core;
@@ -63,6 +64,8 @@ public static class BattleTriggerDispatcher
     public static int PendingCount => pending.Count + pendingSystemActions.Count;
     public static bool ChainActive => chainActive;
 
+    // 注册回合、技能、状态和伤害等事件监听，事件发生后再执行对应回调。
+    // 涉及的调用：BattleEventBus.Subscribe()。
     public static void InitializeEventSubscriptions()
     {
         damageSubscription?.Dispose();
@@ -112,6 +115,8 @@ public static class BattleTriggerDispatcher
                 battleEvent.Source, battleEvent.Unit, battleEvent.Skill, battleEvent.FinalDamage));
     }
 
+    // 开始一轮新的触发统计，避免上一条链的次数干扰本轮。
+    // 涉及的调用：BattleTriggerChainGuard.Reset()。
     public static void BeginChain()
     {
         pending.Clear();
@@ -121,6 +126,8 @@ public static class BattleTriggerDispatcher
         chainActive = true;
     }
 
+    // 结束当前反应链并清理链内计数。
+    // 涉及的调用：BattleTriggerChainGuard.Reset()。
     public static void EndChain()
     {
         pending.Clear();
@@ -167,6 +174,8 @@ public static class BattleTriggerDispatcher
         Enqueue(new BattleTriggerEvent(BattleTriggerType.HpBelow, actor, target, skill, 0, beforeRatio, afterRatio));
     }
 
+    // 检查被动是否匹配当前事件，只有通过链路限制的动作才进入待处理队列。
+    // 涉及的调用：BattleTriggerChainGuard.TrySchedule()。
     public static void Enqueue(BattleTriggerEvent triggerEvent)
     {
         if (triggerEvent == null || BattleRuntimeContext.Current == null)
@@ -224,6 +233,8 @@ public static class BattleTriggerDispatcher
         }
     }
 
+    // 从反应队列处理一个动作；协战技能和被动效果走不同的执行入口。
+    // 涉及的调用：BattleTriggerChainGuard.TryConsumeAction()、SkillEffectResolver.Resolve()。
     public static bool ResolveNext(out string error)
     {
         error = null;
@@ -282,6 +293,8 @@ public static class BattleTriggerDispatcher
         return true;
     }
 
+    // 将协战等系统动作加入待执行队列。
+    // 涉及的调用：BattleTriggerChainGuard.TrySchedule()。
     public static bool EnqueueSystemAction(BattleSkillRequest request, string actionKey)
     {
         if (request == null || request.actor == null || !request.actor.IsAlive)
@@ -299,6 +312,7 @@ public static class BattleTriggerDispatcher
         return true;
     }
 
+    // 主要调用：BattleReplayService.cs 中的 BattleRandom.Range()。
     public static Shikimanager SelectRandomAssistant(Shikimanager source)
     {
         if (source == null || BattleRuntimeContext.Current == null) return null;
@@ -313,6 +327,7 @@ public static class BattleTriggerDispatcher
         return candidates.Count == 0 ? null : candidates[BattleRandom.Range(0, candidates.Count)];
     }
 
+    // 主要调用：BattleReplayService.cs 中的 BattleRandom.Range()。
     public static Shikimanager ResolveTarget(
         Shikimanager owner,
         EffectTargetMode targetMode,

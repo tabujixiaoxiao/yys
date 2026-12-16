@@ -1,3 +1,4 @@
+// 检查双方存活情况，显示结算界面并处理重开、返回与通关记录。
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -30,6 +31,7 @@ public class BattleResultController : MonoBehaviour
         }
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.ReleaseSprite()。
     void OnDestroy()
     {
         GameDataService.ReleaseSprite(victorySpritePath);
@@ -87,6 +89,7 @@ public class BattleResultController : MonoBehaviour
         return instance;
     }
 
+    // 根据双方是否还有存活单位决定是否显示结算页。
     bool CheckResultInternal(out bool allyVictory)
     {
         ResolveUnits();
@@ -111,6 +114,8 @@ public class BattleResultController : MonoBehaviour
         return false;
     }
 
+    // 根据胜负切换界面，胜利时记录已完成的关卡。
+    // 涉及的调用：PlayerSaveManager.MarkStageCompleted()。
     void ShowResult(bool victory)
     {
         if (victory && !victoryProgressSaved && BattleStageContext.SelectedStage != null)
@@ -337,6 +342,7 @@ public class BattleResultController : MonoBehaviour
         return root;
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.LoadSpriteAsync()。
     async void LoadResultSpriteAsync(string path, Image destination)
     {
         Sprite sprite = await GameDataService.LoadSpriteAsync(path);
@@ -368,6 +374,8 @@ public class BattleResultController : MonoBehaviour
         button.onClick.AddListener(action);
     }
 
+    // 清除旧的战斗状态后重新加载当前场景。
+    // 涉及的调用：skills_active.ResetBattleState()、whole_speed.ResetBattleState()。
     void RestartBattle()
     {
         skills_active.ResetBattleState();
@@ -375,6 +383,8 @@ public class BattleResultController : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    // 重置战斗状态，通过过场切回主菜单。
+    // 涉及的调用：skills_active.ResetBattleState()、whole_speed.ResetBattleState()。
     void ReturnToMainViaTransition()
     {
         skills_active.ResetBattleState();

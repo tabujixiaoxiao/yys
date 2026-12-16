@@ -1,3 +1,4 @@
+// 验证事件优先级、注销订阅和监听异常隔离。
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -12,18 +13,21 @@ namespace Yys.Battle.Core.Tests
             public int Value;
         }
 
+        // 主要调用：BattleEventBus.Reset()。
         [SetUp]
         public void SetUp()
         {
             BattleEventBus.Reset();
         }
 
+        // 主要调用：BattleEventBus.Reset()。
         [TearDown]
         public void TearDown()
         {
             BattleEventBus.Reset();
         }
 
+        // 主要调用：BattleEventBus.Subscribe()、BattleEventBus.Publish()。
         [Test]
         public void Publish_UsesPriorityThenRegistrationOrder()
         {
@@ -37,6 +41,7 @@ namespace Yys.Battle.Core.Tests
             CollectionAssert.AreEqual(new[] { 2, 3, 1 }, order);
         }
 
+        // 主要调用：BattleEventBus.Subscribe()、BattleEventBus.Publish()。
         [Test]
         public void DisposeAndReset_RemoveSubscriptions()
         {
@@ -52,6 +57,7 @@ namespace Yys.Battle.Core.Tests
             Assert.AreEqual(0, calls);
         }
 
+        // 主要调用：BattleEventBus.Subscribe()、BattleEventBus.Publish()。
         [Test]
         public void ListenerException_DoesNotStopLaterListeners()
         {

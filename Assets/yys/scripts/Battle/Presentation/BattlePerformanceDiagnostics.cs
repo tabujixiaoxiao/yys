@@ -1,3 +1,4 @@
+// 记录运行时性能信息，跟踪场景切换与退出。
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.SceneManagement;

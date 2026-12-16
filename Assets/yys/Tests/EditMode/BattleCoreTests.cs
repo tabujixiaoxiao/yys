@@ -1,3 +1,4 @@
+// 验证鬼火边界、队列移除和被动反应链限制。
 using NUnit.Framework;
 using Yys.Battle.Core;
 
@@ -5,6 +6,7 @@ namespace Yys.Battle.Core.Tests
 {
     public class BattleCoreTests
     {
+        // 主要调用：BattleFireModel.TrySpend()、BattleFireModel.CompleteAllyTurn()。
         [Test]
         public void FireModel_SpendsAndRecoversWithinBounds()
         {
@@ -17,6 +19,7 @@ namespace Yys.Battle.Core.Tests
             Assert.AreEqual(0, fire.TurnProgress);
         }
 
+        // 主要调用：BattleFireModel.Modify()。
         [Test]
         public void FireModel_ModifyClampsToZeroAndMaximum()
         {
@@ -27,6 +30,7 @@ namespace Yys.Battle.Core.Tests
             Assert.AreEqual(8, fire.CurrentFire);
         }
 
+        // 主要调用：BattleTurnQueue.Reset()、BattleTurnQueue.CompleteTurn()。
         [Test]
         public void TurnQueue_CompleteTurnRemovesExactlyOneEntry()
         {
@@ -42,6 +46,7 @@ namespace Yys.Battle.Core.Tests
             Assert.AreEqual(before - 1, Count(queue, actor));
         }
 
+        // 主要调用：BattleTurnQueue.Reset()、BattleTurnQueue.RemoveUnit()。
         [Test]
         public void TurnQueue_RemovesDefeatedUnitFromAllFutureEntries()
         {
@@ -55,6 +60,7 @@ namespace Yys.Battle.Core.Tests
             Assert.AreEqual(0, Count(queue, 1));
         }
 
+        // 主要调用：BattleTriggerChainGuard.TrySchedule()、BattleTriggerChainGuard.TryConsumeAction()。
         [Test]
         public void TriggerGuard_RejectsDuplicatesDepthAndOverflow()
         {

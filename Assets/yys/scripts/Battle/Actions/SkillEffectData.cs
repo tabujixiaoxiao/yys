@@ -1,3 +1,4 @@
+// 定义各类技能效果共用的目标模式、执行顺序和 Resolve 入口。
 using UnityEngine;
 
 public enum EffectTargetMode

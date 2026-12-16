@@ -1,3 +1,4 @@
+// 枚举可用技能和目标，比较候选分数并给出敌方行动及选择理由。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -87,6 +88,8 @@ public static class BattleEnemyAI
         LastDecision = null;
     }
 
+    // 从候选中选出本回合的行动，把选择理由写进事件记录。
+    // 涉及的调用：BattleSkillRules.GetFireModel()。
     public static BattleSkillRequest ChooseAction(Shikimanager actor)
     {
         IReadOnlyList<BattleAICandidateScore> candidates = EvaluateActions(actor);
@@ -121,6 +124,8 @@ public static class BattleEnemyAI
         return bestRequest;
     }
 
+    // 跳过付不起费用的技能，为剩余技能枚举合法目标并计算分数。
+    // 涉及的调用：BattleSkillRules.GetFireModel()、BattleSkillRules.CanPayCost()。
     public static IReadOnlyList<BattleAICandidateScore> EvaluateActions(Shikimanager actor)
     {
         List<BattleAICandidateScore> result = new List<BattleAICandidateScore>();
@@ -178,6 +183,8 @@ public static class BattleEnemyAI
         return eligible.GetRange(0, count);
     }
 
+    // 综合费用、技能效果和目标情况评估行动收益。
+    // 涉及的调用：BattleSkillRules.GetEffectiveCost()。
     static float ScoreSkill(Shikimanager actor, SkillData skill, int skillIndex, SkillProfile profile,
         List<Shikimanager> targets, int availableFire, out string reason)
     {
@@ -200,6 +207,7 @@ public static class BattleEnemyAI
         return score;
     }
 
+    // 根据目标状态估算这次行动的价值；此处只评分，不改变生命。
     static float ScoreTarget(Shikimanager actor, SkillProfile profile, Shikimanager target)
     {
         if (target == null) return float.MinValue;

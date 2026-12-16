@@ -1,3 +1,4 @@
+// 跨场景传递灵印页要展示的式神和返回位置。
 public readonly struct LingyinSceneRequest
 {
     public readonly string SelectedShikiInstanceId;

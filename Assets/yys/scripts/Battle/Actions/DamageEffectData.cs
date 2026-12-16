@@ -1,3 +1,4 @@
+// 将配置值乘以倍率并取整，生成一次伤害请求。
 using UnityEngine;
 
 public sealed class DamageEffectData : SkillEffectData
@@ -5,6 +6,7 @@ public sealed class DamageEffectData : SkillEffectData
     [Min(0)] public int amount;
     [Min(0f)] public float multiplier = 1f;
 
+    // 主要调用：BattleEffectResolver.Resolve()。
     public override void Resolve(BattleEffectContext context)
     {
         BattleEffectResolver.Resolve(new DamageBattleEffect(

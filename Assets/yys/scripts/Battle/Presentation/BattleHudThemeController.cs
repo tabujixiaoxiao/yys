@@ -1,3 +1,4 @@
+// 在战斗界面应用血条、技能按钮和行动队列的视觉样式。
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,6 +8,7 @@ public sealed class BattleHudThemeController : MonoBehaviour
 {
     const string BattleSceneName = "basic_scenes";
 
+    // 主要调用：SceneManager.GetActiveScene()。
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Install()
     {
@@ -59,6 +61,7 @@ public sealed class BattleHudThemeController : MonoBehaviour
         }
     }
 
+    // 主要调用：YysUiThemeSettings.cs 中的 YysUiTheme.ApplyButton()。
     static void ApplySkillButtons()
     {
         skills_active input = FindObjectOfType<skills_active>();

@@ -1,3 +1,4 @@
+// 执行一次技能：验证请求、支付鬼火，并按配置依次执行各效果。
 using System.Collections.Generic;
 using Unity.Profiling;
 using UnityEngine;
@@ -15,6 +16,8 @@ public static class SkillEffectResolver
         }
     }
 
+    // 先校验再尝试扣火；成功后记录行动，按 HasEffectPipeline 选择配置管线或旧版结算。
+    // 调用 BattleSkillRules.Validate() 检查请求，BattleFireModel.TrySpend() 扣火，BattleReplayService.RecordAction() 记录行动。
     static bool ResolveInternal(BattleSkillRequest request, out string error)
     {
         if (!BattleSkillRules.Validate(request, out error))
@@ -89,6 +92,8 @@ public static class SkillEffectResolver
         ResolvePipeline(request, passive.effects, triggerEvent, passive);
     }
 
+    // 按 executionOrder 从小到大遍历效果，为每个有效目标调用具体子类的 Resolve。
+    // 涉及的调用：SkillEffectData.Resolve()。
     static void ResolvePipeline(
         BattleSkillRequest request,
         List<SkillEffectData> sourceEffects,
@@ -123,6 +128,8 @@ public static class SkillEffectResolver
         }
     }
 
+    // 决定当前效果作用于手动选择的目标还是按规则重新选人。
+    // 涉及的调用：BattleTriggerDispatcher.ResolveTarget()。
     static List<Shikimanager> ResolveTargets(
         BattleSkillRequest request,
         EffectTargetMode targetMode,
@@ -148,6 +155,8 @@ public static class SkillEffectResolver
         return targets;
     }
 
+    // 仅在走旧技能分支时使用，读取旧字段计算伤害、治疗和特殊效果。
+    // 涉及的调用：Circle2DVisual.FlashHit()、skilldata.cs 中的 SkillData.GetDamageValue()。
     static void ResolveLegacy(BattleSkillRequest request, BattleRuntimeContext context)
     {
         for (int i = 0; i < request.targets.Count; i++)
@@ -182,6 +191,7 @@ public static class SkillEffectResolver
         }
     }
 
+    // 主要调用：BattleRuntimeContext.RequestTurnQueueRebuild()、BattleRuntimeContext.AdjustTurnProgress()。
     static void ApplyLegacySpecialEffects(
         Shikimanager actor,
         Shikimanager target,
@@ -204,6 +214,7 @@ public static class SkillEffectResolver
         }
     }
 
+    // 主要调用：BuffController.AddBuff()。
     static void ApplyLegacyBuffs(Shikimanager actor, Shikimanager target, SkillData skill)
     {
         if (skill.buffsToApply == null || skill.buffsToApply.Length == 0)

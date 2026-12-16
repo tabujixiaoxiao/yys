@@ -1,3 +1,4 @@
+// 管理战斗随机种子、操作记录、重放读取和结果校验。
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -72,6 +73,7 @@ public static class BattleReplayService
         nextBattleSeed = seed == 0 ? 1 : seed;
     }
 
+    // 确定本局使用的随机种子和录制或回放状态。
     public static void BeginBattle(BattleRuntimeContext context)
     {
         replayActionIndex = 0;
@@ -127,6 +129,8 @@ public static class BattleReplayService
         current.actions.Add(record);
     }
 
+    // 从记录中取出下一次行动，按编号找到当前战斗里的目标对象。
+    // 涉及的调用：BattleRuntimeContext.GetUnit()。
     public static bool TryGetNextAction(Shikimanager actor, out BattleSkillRequest request, out string error)
     {
         request = null;
@@ -165,6 +169,8 @@ public static class BattleReplayService
         return true;
     }
 
+    // 汇总本局事件；重放时与原记录对照，判断结果是否一致。
+    // 涉及的调用：BattleReplayComparer.Compare()。
     public static void CompleteBattle(bool allyVictory)
     {
         if (current == null) return;
@@ -198,6 +204,8 @@ public static class BattleReplayService
         }
     }
 
+    // 准备上一局记录，通过过场重新进入战斗。
+    // 涉及的调用：SceneManager.LoadScene()。
     public static bool ReplayLastBattle()
     {
         BattleReplayRecord replay = LastReplay ?? LoadLastReplay();
@@ -254,6 +262,7 @@ public static class BattleReplayService
         }
     }
 
+    // 主要调用：BattleReplayComparer.cs 中的 BattleReplayEventRecord.From()。
     static List<BattleReplayEventRecord> CaptureEvents()
     {
         List<BattleReplayEventRecord> result = new List<BattleReplayEventRecord>();

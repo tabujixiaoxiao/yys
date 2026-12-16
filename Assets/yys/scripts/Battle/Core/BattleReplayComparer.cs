@@ -1,3 +1,4 @@
+// 比较两份重放事件，定位首次出现差异的位置。
 using System;
 using System.Collections.Generic;
 

@@ -1,3 +1,4 @@
+// 汇总已装备灵印的属性，供编队预览和战斗装载使用。
 using System.Collections.Generic;
 
 public static class EquipmentStatCalculator
@@ -43,6 +44,7 @@ public static class EquipmentStatCalculator
         return total;
     }
 
+    // 主要调用：EquipmentUpgradeRules.GetMainStatValue()。
     public static int GetValue(string stat, string wantedStat, int level)
     {
         return SameStat(stat, wantedStat) ? EquipmentUpgradeRules.GetMainStatValue(stat, level) : 0;

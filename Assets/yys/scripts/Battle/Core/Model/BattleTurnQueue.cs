@@ -1,3 +1,4 @@
+// 按速度和已有进度推算行动顺序，处理插队、行动完成和阵亡移除。
 using System;
 using System.Collections.Generic;
 
@@ -54,6 +55,7 @@ namespace Yys.Battle.Core
             NotifyChanged();
         }
 
+        // 根据最新的存活单位和速度同步队列，按参数决定是否保留已有进度。
         public void SyncUnits(IEnumerable<BattleUnitSnapshot> snapshots, bool preserveProgress)
         {
             ReplaceUnits(snapshots);
@@ -70,6 +72,7 @@ namespace Yys.Battle.Core
             NotifyChanged();
         }
 
+        // 仅消费本次行动对应的条目，保留该单位未来的出手机会。
         public bool CompleteTurn(int unitId)
         {
             int index = unitId < 0 ? 0 : entries.FindIndex(entry => entry.UnitId == unitId);
@@ -86,6 +89,7 @@ namespace Yys.Battle.Core
             return true;
         }
 
+        // 清除该单位的全部后续出手条目，用于阵亡离场。
         public bool RemoveUnit(int unitId)
         {
             int removed = entries.RemoveAll(entry => entry.UnitId == unitId);

@@ -1,8 +1,8 @@
+// 处理玩家技能点击、目标高亮和请求提交，把结算交给状态机。
 using System.Collections.Generic;
 using UnityEngine;
 using Yys.Battle.Core;
 
-// Player input adapter. BattleStateMachine owns turn progression and skill settlement.
 public class skills_active : MonoBehaviour
 {
     public skill curskill;
@@ -108,6 +108,8 @@ public class skills_active : MonoBehaviour
         SubmitSelectedSkill(target);
     }
 
+    // 接收技能按钮传来的索引，检查费用和范围，决定直接提交还是等待选目标。
+    // 涉及的调用：BattleSkillRules.GetEffectiveCost()、BattleFireModel.CanSpend()。
     public void clickskill(int index)
     {
         if (battleEnded)
@@ -169,6 +171,7 @@ public class skills_active : MonoBehaviour
         BattleStateMachine.BeginTargetSelection();
     }
 
+    // 用当前行动者、技能和已选目标构造请求，转交 SubmitRequest。
     void SubmitSelectedSkill(Shikimanager clickedTarget)
     {
         Shikimanager actor = BattleStateMachine.CurrentActor;
@@ -203,6 +206,8 @@ public class skills_active : MonoBehaviour
         SubmitRequest(actor, selectedSkill);
     }
 
+    // 将玩家选择交给状态机校验；输入层不直接改目标生命。
+    // 涉及的调用：BattleStateMachine.SubmitPlayerAction()。
     void SubmitRequest(Shikimanager actor, SkillData selectedSkill)
     {
         BattleSkillRequest request = new BattleSkillRequest(
@@ -245,6 +250,8 @@ public class skills_active : MonoBehaviour
         return false;
     }
 
+    // 按当前技能的合法目标刷新战场高亮。
+    // 涉及的调用：BattleSkillRules.GetEligibleTargets()、Circle2DVisual.SetVisible()。
     void RefreshHighlights(Shikimanager actor, SkillData selectedSkill)
     {
         List<Shikimanager> targets = BattleSkillRules.GetEligibleTargets(actor, selectedSkill);
@@ -340,6 +347,7 @@ public class skills_active : MonoBehaviour
         BattleLogUI.Log(message);
     }
 
+    // 主要调用：Circle2DVisual.SetHighlighted()、Circle2DVisual.SetVisible()。
     static void ClearStaticHighlights()
     {
         for (int i = 0; i < highlightedTargets.Count; i++)

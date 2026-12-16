@@ -1,3 +1,4 @@
+// 定制技能资源的检查器，支持添加、移动和移除效果。
 using UnityEditor;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ public class SkillDataEditor : Editor
         effectsProperty = serializedObject.FindProperty("effects");
     }
 
+    // 主要调用：BattleDataMigrationUtility.MigrateSkill()、SkillEffectData.GetSummary()。
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
@@ -88,6 +90,7 @@ public class SkillDataEditor : Editor
         menu.ShowAsContext();
     }
 
+    // 主要调用：BattleDataMigrationUtility.AddEffect()。
     static void Add<T>(SkillData skill, string suffix) where T : SkillEffectData
     {
         BattleDataMigrationUtility.AddEffect<T>(skill, suffix);

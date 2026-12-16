@@ -1,3 +1,4 @@
+// 集中保存界面主题数据，为动态按钮应用统一样式。
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

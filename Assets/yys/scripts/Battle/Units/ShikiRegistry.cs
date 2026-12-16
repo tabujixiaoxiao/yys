@@ -1,3 +1,4 @@
+// 按编号登记战场单位，提供从编号到角色组件的映射。
 using System.Collections.Generic;
 using UnityEngine;
 

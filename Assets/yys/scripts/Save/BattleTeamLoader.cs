@@ -1,3 +1,4 @@
+// 把玩家存档、灵印加成和关卡敌人配置填入战斗场景的单位槽位。
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public static class BattleTeamLoader
     const int HpPerLevel = 10;
     const int SpeedPerTenLevels = 1;
 
+    // 按存档中的出战名单填充己方位置，并清理没有成员的槽。
+    // 涉及的调用：PlayerSaveManager.Load()、PlayerSaveManager.GetTeamShikis()。
     public static void LoadPlayerTeamIntoBattle(GameObject[] battleUnits)
     {
         if (battleUnits == null || battleUnits.Length == 0)
@@ -32,6 +35,8 @@ public static class BattleTeamLoader
         }
     }
 
+    // 从当前关卡读取敌方配置，依次填入战斗场景。
+    // 涉及的调用：StageData.TryGetEnemy()。
     public static void LoadSelectedStageEnemies(GameObject[] battleUnits)
     {
         StageData stageData = BattleStageContext.SelectedStage;
@@ -108,6 +113,7 @@ public static class BattleTeamLoader
         return result;
     }
 
+    // 主要调用：Shikimanager.SetHp()、Circle2DVisual.RefreshFromShikiData()。
     static void ApplyStageEnemyToSlot(Shikimanager manager, StageEnemyConfig enemy)
     {
         manager.curshiki = enemy.shikigami;
@@ -142,6 +148,8 @@ public static class BattleTeamLoader
         return unitObject != null && unitObject.name.StartsWith("mycube");
     }
 
+    // 读取式神模板和已装备灵印的加成，把计算后的属性写入场上单位。
+    // 涉及的调用：ShikiDataRepository.GetById()、EquipmentStatCalculator.GetTotal()。
     static void ApplyOwnedShikiToSlot(Shikimanager manager, OwnedShikiData ownedShiki, PlayerSaveData saveData)
     {
         if (manager == null || ownedShiki == null)
@@ -208,6 +216,7 @@ public static class BattleTeamLoader
         SetSlotPresentationEnabled(manager, false);
     }
 
+    // 主要调用：Circle2DVisual.SetHighlighted()、Circle2DVisual.SetVisible()。
     static void SetSlotPresentationEnabled(Shikimanager manager, bool enabled)
     {
         Circle2DVisual visual = manager.GetComponent<Circle2DVisual>();
@@ -251,6 +260,7 @@ public static class BattleTeamLoader
         }
     }
 
+    // 主要调用：PlayerSaveManager.FindEquipment()。
     static int GetEquipmentStat(PlayerSaveData saveData, OwnedShikiData ownedShiki, string statName)
     {
         if (ownedShiki.equippedItemInstanceIds == null || string.IsNullOrEmpty(statName))

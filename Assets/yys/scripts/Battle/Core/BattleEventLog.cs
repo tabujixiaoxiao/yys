@@ -1,3 +1,4 @@
+// 按回合记录战斗事件，为调试与重放对照提供依据。
 using System;
 using System.Collections.Generic;
 using UnityEngine;

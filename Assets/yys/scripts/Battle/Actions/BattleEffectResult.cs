@@ -1,3 +1,4 @@
+// 保存单次结算的成败以及请求值与实际生效值。
 public sealed class BattleEffectResult
 {
     public BattleEffect Effect { get; }

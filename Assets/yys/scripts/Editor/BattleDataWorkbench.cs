@@ -1,3 +1,4 @@
+// 提供战斗配置工作台，用于查找和查看不同类型的资源。
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -20,6 +21,7 @@ public class BattleDataWorkbench : EditorWindow
         GetWindow<BattleDataWorkbench>("Battle Data Workbench");
     }
 
+    // 主要调用：BattleDataValidator.ValidateAll()、BattleDataMigrationUtility.PreviewMigration()。
     void OnGUI()
     {
         tab = (Tab)GUILayout.Toolbar((int)tab, Enum.GetNames(typeof(Tab)));
@@ -40,6 +42,7 @@ public class BattleDataWorkbench : EditorWindow
         EditorGUILayout.EndHorizontal();
     }
 
+    // 主要调用：BattleDataValidator.cs 中的 BattleDataIssue.ToString()。
     void DrawList()
     {
         EditorGUILayout.BeginVertical(GUILayout.Width(Mathf.Max(220f, position.width * 0.32f)));
@@ -86,6 +89,7 @@ public class BattleDataWorkbench : EditorWindow
         EditorGUILayout.EndVertical();
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     IEnumerable<UnityEngine.Object> GetAssetsForTab()
     {
         if (tab == Tab.Shikigami) return BattleDataMigrationUtility.FindAssets<shikigamiDatas>();

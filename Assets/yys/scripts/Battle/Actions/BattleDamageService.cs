@@ -1,19 +1,24 @@
+// 结算伤害与治疗：处理伤害前事件、护盾和实际生命变化。
 using UnityEngine;
 using Yys.Battle.Core;
 
 public static class BattleDamageService
 {
-    // Compatibility entry points. New battle code submits BattleEffect directly.
+    // 兼容旧伤害入口，把参数封装成伤害效果后交给统一结算器。
+    // 涉及的调用：BattleEffectResolver.Resolve()。
     public static int DealDamage(Shikimanager source, Shikimanager target, SkillData skill, int amount)
     {
         return BattleEffectResolver.Resolve(new DamageBattleEffect(source, target, amount, skill)).AppliedValue;
     }
 
+    // 主要调用：BattleEffectResolver.Resolve()。
     public static int Heal(Shikimanager source, Shikimanager target, SkillData skill, int amount)
     {
         return BattleEffectResolver.Resolve(new HealBattleEffect(source, target, amount, skill)).AppliedValue;
     }
 
+    // 先发布伤害前事件，再让护盾抵扣；剩余伤害才会扣血，最后发布结果和死亡事件。
+    // 调用 BuffController.AbsorbDamage() 计算剩余伤害，再由 Shikimanager.ApplyHpChange() 修改生命。
     internal static BattleEffectResult ResolveDamage(DamageBattleEffect effect)
     {
         Shikimanager target = effect.Target;
@@ -50,6 +55,8 @@ public static class BattleDamageService
         return new BattleEffectResult(effect, true, requested, actualDamage, absorbed);
     }
 
+    // 以目标实际恢复的生命值记录治疗结果，溢出的部分不计入治疗量。
+    // 涉及的调用：Shikimanager.ApplyHpChange()、BattleEventBus.Publish()。
     internal static BattleEffectResult ResolveHeal(HealBattleEffect effect)
     {
         Shikimanager target = effect.Target;

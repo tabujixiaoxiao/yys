@@ -1,3 +1,4 @@
+// 描述被动效果的触发条件和触发后执行的效果。
 using System.Collections.Generic;
 using UnityEngine;
 

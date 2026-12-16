@@ -1,7 +1,7 @@
+// 配置单位和行动标记的二维精灵、碰撞体、高亮与受击闪烁。
 using UnityEngine;
 
 [ExecuteAlways]
-// Provides the 2D sprite/collider layer used by units and the current-turn marker.
 public class Circle2DVisual : MonoBehaviour
 {
     const string VisualChildName = "UnitCircleVisual";
@@ -80,7 +80,7 @@ public class Circle2DVisual : MonoBehaviour
         }
     }
 
-    // curshiki 被存档加载器替换后，重新读取该式神的头像并刷新战场显示。
+    // 出战槽位换成新式神后，重新读取它的头像并刷新画面。
     public void RefreshFromShikiData()
     {
         RefreshVisual(true);
@@ -190,7 +190,7 @@ public class Circle2DVisual : MonoBehaviour
         spriteRenderer.color = highlighted ? highlightColor : normalColor;
     }
 
-    // 不同头像的像素尺寸和 Pixels Per Unit 可能不同，统一缩放到战斗圆圈直径。
+    // 根据精灵实际尺寸缩放，使不同头像适配同一个战斗圆圈。
     void NormalizeSpriteSize()
     {
         if (spriteRenderer == null || spriteRenderer.sprite == null)
@@ -225,7 +225,7 @@ public class Circle2DVisual : MonoBehaviour
             return circleSpriteAsset;
         }
 
-        // 行动光环没有 Shikimanager，保留场景中绑定的环形图片，不能替换成单位头像。
+        // 没有绑定式神的行动光环使用场景原有的环形精灵。
         if (shiki == null && spriteRenderer != null && spriteRenderer.sprite != null)
         {
             return spriteRenderer.sprite;

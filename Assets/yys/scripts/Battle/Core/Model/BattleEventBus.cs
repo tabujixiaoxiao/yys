@@ -1,3 +1,4 @@
+// 按事件类型维护订阅，发布时按优先级和注册顺序通知监听者。
 using System;
 using System.Collections.Generic;
 
@@ -17,6 +18,7 @@ namespace Yys.Battle.Core
                 this.registrationOrder = registrationOrder;
             }
 
+            // 释放本次订阅，避免对象离开后仍收到通知。
             public void Dispose()
             {
                 if (disposed) return;
@@ -37,6 +39,7 @@ namespace Yys.Battle.Core
 
         public static Action<Exception> ExceptionSink { get; set; }
 
+        // 注册监听者，返回可用 Dispose 取消的订阅凭据。
         public static IDisposable Subscribe<T>(Action<T> handler, int priority = 0)
         {
             if (handler == null) throw new ArgumentNullException(nameof(handler));
@@ -64,6 +67,7 @@ namespace Yys.Battle.Core
             return new Subscription(type, entry.RegistrationOrder);
         }
 
+        // 同步通知同类型事件的监听者；真正执行反击的时机由状态机控制。
         public static void Publish<T>(T battleEvent)
         {
             if (!handlers.TryGetValue(typeof(T), out List<HandlerEntry> entries)) return;

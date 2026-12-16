@@ -1,3 +1,4 @@
+// 维护技能索引，提供技能加载、查找和重载入口。
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,6 +38,7 @@ public class SkillManager : MonoBehaviour
         }
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.EnsureInitializedSync()、GameDataProvider.cs 中的 GameDataService.GetAllShikis()。
     public void LoadAllSkills()
     {
         skillDict.Clear();

@@ -1,3 +1,4 @@
+// 从编辑器菜单打开灵印配置场景。
 using UnityEditor;
 using UnityEditor.SceneManagement;
 

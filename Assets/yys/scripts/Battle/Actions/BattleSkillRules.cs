@@ -1,3 +1,4 @@
+// 校验技能请求，计算实际消耗并筛选允许选择的目标。
 using System.Collections.Generic;
 using UnityEngine;
 using Yys.Battle.Core;
@@ -14,11 +15,13 @@ public static class BattleSkillRules
         return Mathf.Max(0, skill.cost);
     }
 
+    // 主要调用：BattleRuntimeContext.GetFireModel()。
     public static BattleFireModel GetFireModel(Shikimanager actor)
     {
         return BattleRuntimeContext.Current?.GetFireModel(actor);
     }
 
+    // 主要调用：BattleFireModel.CanSpend()。
     public static bool CanPayCost(Shikimanager actor, SkillData skill, int skillIndex)
     {
         int cost = GetEffectiveCost(skill, skillIndex);
@@ -26,6 +29,8 @@ public static class BattleSkillRules
         return cost <= 0 || (fire != null && fire.CanSpend(cost));
     }
 
+    // 先按技能范围和阵营构造候选列表，玩家高亮与敌方决策共用这套规则。
+    // 涉及的调用：skilldata.cs 中的 SkillData.GetRangeKey()、BattleRuntimeContext.GetLivingUnits()。
     public static List<Shikimanager> GetEligibleTargets(Shikimanager actor, SkillData skill)
     {
         List<Shikimanager> result = new List<Shikimanager>();
@@ -76,6 +81,8 @@ public static class BattleSkillRules
         return false;
     }
 
+    // 逐项检查行动请求是否合法，失败原因返回给提交方。
+    // 涉及的调用：BattleFireModel.CanSpend()。
     public static bool Validate(BattleSkillRequest request, out string error)
     {
         if (request == null || request.actor == null || !request.actor.IsAlive)

@@ -1,3 +1,4 @@
+// 负责 JSON 存档读写、备份、迁移，以及编队和灵印操作。
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -39,6 +40,7 @@ public static class PlayerSaveManager
         }
     }
 
+    // 首次启动创建存档；已有文件读取失败时保留损坏文件并尝试恢复备份。
     public static PlayerSaveData Load()
     {
         string savePath = SavePath;
@@ -85,6 +87,7 @@ public static class PlayerSaveManager
         return saveData;
     }
 
+    // 先把 JSON 写入临时文件，再替换主文件并保留备份。
     public static void Save(PlayerSaveData saveData)
     {
         if (saveData == null)
@@ -119,6 +122,7 @@ public static class PlayerSaveManager
         }
     }
 
+    // 构造首次进入游戏使用的存档与初始出战队伍。
     public static PlayerSaveData CreateDefaultSave()
     {
         PlayerSaveData saveData = new PlayerSaveData();
@@ -140,6 +144,7 @@ public static class PlayerSaveManager
         return saveData;
     }
 
+    // 主要调用：ShikiDataRepository.GetById()。
     public static OwnedShikiData AddOwnedShiki(string shikigamiId, int level)
     {
         if (string.IsNullOrEmpty(shikigamiId) || ShikiDataRepository.GetById(shikigamiId) == null)
@@ -160,6 +165,7 @@ public static class PlayerSaveManager
         return AddEquipment(equipmentDataId, 1, level, mainStat, subStats);
     }
 
+    // 主要调用：EquipmentUpgradeRules.ClampLevel()。
     public static OwnedEquipmentData AddEquipment(string equipmentDataId, int slotIndex, int level, string mainStat, List<string> subStats = null)
     {
         if (string.IsNullOrEmpty(equipmentDataId))
@@ -182,6 +188,7 @@ public static class PlayerSaveManager
         return equipment;
     }
 
+    // 更新灵印所属的角色和槽位，并持久化装备变更。
     public static bool EquipItem(string shikiInstanceId, string equipmentInstanceId)
     {
         PlayerSaveData saveData = Load();
@@ -236,6 +243,8 @@ public static class PlayerSaveManager
         return removed;
     }
 
+    // 检查强化条件，通过后更新灵印等级与存档。
+    // 涉及的调用：EquipmentUpgradeRules.IsMaxLevel()、EquipmentUpgradeRules.ClampLevel()。
     public static bool TryUpgradeEquipment(string equipmentInstanceId)
     {
         PlayerSaveData saveData = Load();
@@ -250,6 +259,7 @@ public static class PlayerSaveManager
         return true;
     }
 
+    // 校验出战实例编号并保存名单，供下一次战斗装载。
     public static void SetTeam(List<string> shikiInstanceIds)
     {
         PlayerSaveData saveData = Load();
@@ -344,6 +354,7 @@ public static class PlayerSaveManager
         return true;
     }
 
+    // 用编队中的实例编号查找玩家持有的式神。
     public static List<OwnedShikiData> GetTeamShikis(PlayerSaveData saveData)
     {
         EnsureLists(saveData);
@@ -440,6 +451,7 @@ public static class PlayerSaveManager
         return equippedItems;
     }
 
+    // 主要调用：ShikiDataRepository.GetAll()。
     static bool EnsureAllSkillReadyShikisOwned(PlayerSaveData saveData)
     {
         EnsureLists(saveData);
@@ -674,6 +686,7 @@ public static class PlayerSaveManager
         }
     }
 
+    // 主要调用：EquipmentUpgradeRules.ClampLevel()。
     static bool NormalizeEquipmentLevels(PlayerSaveData saveData)
     {
         if (saveData == null || saveData.ownedEquipments == null) return false;

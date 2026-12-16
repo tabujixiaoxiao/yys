@@ -1,3 +1,4 @@
+// 通过 GameDataService 统一加载式神、灵印和图片，缓存数据并释放 Addressables 句柄。
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -17,7 +18,9 @@ public interface IGameDataProvider
     EquipmentData GetEquipment(string id);
     IReadOnlyList<EquipmentData> GetAllEquipments();
     Sprite GetSprite(string addressOrName);
+    // 根据资源地址异步获取图片。
     Task<Sprite> LoadSpriteAsync(string address);
+    // 释放指定图片对应的加载引用。
     void ReleaseSprite(string address);
     void Release();
 }
@@ -100,6 +103,8 @@ public sealed class AddressableGameDataProvider : IGameDataProvider
         return sprite;
     }
 
+    // 根据资源地址异步获取图片。
+    // 涉及的调用：Addressables.LoadAssetAsync()、Addressables.Release()。
     public async Task<Sprite> LoadSpriteAsync(string address)
     {
         string key = NormalizeAddress(address);
@@ -130,6 +135,8 @@ public sealed class AddressableGameDataProvider : IGameDataProvider
         }
     }
 
+    // 释放指定图片对应的加载引用。
+    // 涉及的调用：Addressables.Release()。
     public void ReleaseSprite(string address)
     {
         string key = NormalizeAddress(address);
@@ -147,6 +154,7 @@ public sealed class AddressableGameDataProvider : IGameDataProvider
         spriteHandles.Remove(key);
     }
 
+    // 主要调用：Addressables.Release()。
     public void Release()
     {
         if (hasShikiHandle && shikiHandle.IsValid()) Addressables.Release(shikiHandle);
@@ -180,6 +188,8 @@ public sealed class AddressableGameDataProvider : IGameDataProvider
         }
     }
 
+    // 启动批量资源加载，后续按编号构建查询缓存。
+    // 涉及的调用：Addressables.LoadAssetsAsync()。
     void StartOperations()
     {
         if (!hasShikiHandle)
@@ -194,6 +204,7 @@ public sealed class AddressableGameDataProvider : IGameDataProvider
         }
     }
 
+    // 将加载完成的模板按编号建索引，减少后续重复查找。
     void BuildCaches(IList<shikigamiDatas> loadedShikis, IList<EquipmentData> loadedEquipments)
     {
         shikis.Clear();
@@ -251,7 +262,9 @@ public static class GameDataService
     public static EquipmentData GetEquipment(string id) => provider.GetEquipment(id);
     public static IReadOnlyList<EquipmentData> GetAllEquipments() => provider.GetAllEquipments();
     public static Sprite GetSprite(string addressOrName) => provider.GetSprite(addressOrName);
+    // 根据资源地址异步获取图片。
     public static Task<Sprite> LoadSpriteAsync(string address) => provider.LoadSpriteAsync(address);
+    // 释放指定图片对应的加载引用。
     public static void ReleaseSprite(string address) => provider.ReleaseSprite(address);
     public static void Release() => provider.Release();
 

@@ -1,6 +1,6 @@
+// 定义状态类型和配置字段，供运行时状态实例引用。
 using UnityEngine;
 
-// Buff 的效果类型。第一版只覆盖战斗闭环最需要的几类状态。
 public enum BuffType
 {
     Speed,

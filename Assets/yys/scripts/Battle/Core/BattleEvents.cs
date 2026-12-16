@@ -1,3 +1,4 @@
+// 定义事件载荷，包括回合开始、伤害前后和单位死亡等信息。
 public sealed class BeforeDamageEvent
 {
     public DamageBattleEffect Effect { get; }

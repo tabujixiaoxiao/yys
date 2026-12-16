@@ -1,3 +1,4 @@
+// 保存灵印模板的名称、图标和套装加成配置。
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewEquipment", menuName = "YYS/Equipment Data")]

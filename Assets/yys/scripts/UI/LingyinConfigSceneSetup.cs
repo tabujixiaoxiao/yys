@@ -1,3 +1,4 @@
+// 创建灵印界面，处理式神选择、六个槽位、穿脱、强化及属性对比。
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -76,6 +77,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         public readonly List<int> SubValues = new List<int>();
     }
 
+    // 主要调用：LingyinSceneContext.Consume()、PlayerSaveManager.Load()。
     void Awake()
     {
         uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -131,6 +133,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         BuildCharacterButtons();
     }
 
+    // 主要调用：ShikiDataRepository.GetById()。
     void BuildCharacterButtons()
     {
         characterButtons.Clear();
@@ -340,6 +343,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         upgradePage.gameObject.SetActive(false);
     }
 
+    // 主要调用：PlayerSaveManager.FindOwnedShikiByInstanceId()。
     void SelectInitialCharacter()
     {
         string initialId = request.SelectedShikiInstanceId;
@@ -362,6 +366,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         selectedEquipment = FindEquippedInSlot(selectedSlot);
     }
 
+    // 主要调用：PlayerSaveManager.FindOwnedShikiByInstanceId()。
     void SelectCharacter(string instanceId)
     {
         if (request.LockCharacter) return;
@@ -382,6 +387,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         OpenInventoryDrawer();
     }
 
+    // 主要调用：PlayerSaveManager.FindEquipment()。
     void SelectEquipment(string instanceId)
     {
         selectedEquipment = PlayerSaveManager.FindEquipment(saveData, instanceId);
@@ -433,6 +439,8 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         else EquipSelected();
     }
 
+    // 将选中的灵印装到当前式神，再刷新选择和属性。
+    // 涉及的调用：PlayerSaveManager.EquipItem()。
     void EquipSelected()
     {
         if (selectedShiki == null || selectedEquipment == null) return;
@@ -446,6 +454,8 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         ReturnToLoadoutAfterAction("已装备到 " + selectedSlot + " 号位");
     }
 
+    // 卸下当前角色的灵印并刷新显示。
+    // 涉及的调用：PlayerSaveManager.UnequipItem()。
     void UnequipSelected()
     {
         if (selectedShiki == null || selectedEquipment == null) return;
@@ -489,6 +499,8 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         ReturnToLoadoutAfterAction("");
     }
 
+    // 记录强化前的属性，尝试升级并展示前后差值。
+    // 涉及的调用：PlayerSaveManager.TryUpgradeEquipment()、PlayerSaveManager.Load()。
     void UpgradeSelected()
     {
         if (selectedEquipment == null || isUpgradeAnimating) return;
@@ -569,6 +581,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         RefreshDetail();
     }
 
+    // 主要调用：EquipmentUpgradeRules.ClampLevel()、EquipmentUpgradeRules.GetMainStatValue()。
     EquipmentUpgradeSnapshot CaptureUpgradeSnapshot(OwnedEquipmentData equipment)
     {
         var snapshot = new EquipmentUpgradeSnapshot
@@ -588,6 +601,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return snapshot;
     }
 
+    // 主要调用：EquipmentStatCalculator.GetLocalizedStat()。
     string BuildSnapshotStats(EquipmentUpgradeSnapshot snapshot)
     {
         var builder = new StringBuilder();
@@ -612,6 +626,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return builder.ToString();
     }
 
+    // 主要调用：EquipmentStatCalculator.GetLocalizedStat()。
     static void AppendComparisonLine(StringBuilder builder, string label, string stat, int oldValue, int newValue, float progress)
     {
         builder.Append(label).Append("  ").Append(EquipmentStatCalculator.GetLocalizedStat(stat)).Append(" +");
@@ -647,6 +662,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         ResetUpgradeAnimationVisuals();
     }
 
+    // 主要调用：PlayerSaveManager.Load()、PlayerSaveManager.FindOwnedShikiByInstanceId()。
     void ReloadSelection()
     {
         string shikiId = selectedShiki == null ? "" : selectedShiki.instanceId;
@@ -675,6 +691,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：ShikiDataRepository.GetById()、EquipmentStatCalculator.GetTotal()。
     void RefreshCharacterSummary()
     {
         if (selectedShiki == null)
@@ -703,6 +720,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         setSummaryText.text = BuildSetSummary(equipped);
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()。
     void RefreshSlots()
     {
         for (int slot = 1; slot <= SlotCount; slot++)
@@ -717,6 +735,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()。
     void RefreshInventory()
     {
         if (inventoryContent == null) return;
@@ -749,6 +768,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()。
     void RefreshDetail()
     {
         if (selectedEquipment == null)
@@ -771,6 +791,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         selectEquipmentButton.GetComponentInChildren<Text>().text = "选择 / 更换灵印";
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()、EquipmentUpgradeRules.IsMaxLevel()。
     void RefreshEquipmentActionDialog()
     {
         if (selectedEquipment == null || selectedShiki == null) return;
@@ -818,6 +839,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         actionUpgradeLabel.text = maxLevel ? "已满级" : "强化";
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()、EquipmentUpgradeRules.ClampLevel()。
     void RefreshUpgradePage()
     {
         if (selectedEquipment == null)
@@ -841,6 +863,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         upgradeActionLabel.text = max ? "已满级" : "强化 +1（免费）";
     }
 
+    // 主要调用：EquipmentStatCalculator.GetLocalizedStat()、EquipmentUpgradeRules.GetMainStatValue()。
     string BuildDetailedStats(OwnedEquipmentData equipment, int level)
     {
         var builder = new StringBuilder();
@@ -857,11 +880,13 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return builder.ToString();
     }
 
+    // 主要调用：EquipmentStatCalculator.GetLocalizedStat()、EquipmentUpgradeRules.GetMainStatValue()。
     string BuildShortStat(OwnedEquipmentData equipment)
     {
         return EquipmentStatCalculator.GetLocalizedStat(equipment.mainStat) + " +" + EquipmentUpgradeRules.GetMainStatValue(equipment.mainStat, equipment.level);
     }
 
+    // 主要调用：EquipmentDataRepository.GetById()。
     string BuildSetSummary(List<OwnedEquipmentData> equipped)
     {
         var counts = new Dictionary<string, int>();
@@ -887,6 +912,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return builder.ToString();
     }
 
+    // 主要调用：PlayerSaveManager.GetEquippedItems()。
     OwnedEquipmentData FindEquippedInSlot(int slot)
     {
         if (selectedShiki == null) return null;
@@ -912,6 +938,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return false;
     }
 
+    // 主要调用：ShikiDataRepository.GetById()。
     string GetEquipmentOwnerName(string equipmentId)
     {
         if (saveData == null || saveData.ownedShikis == null) return "未装备";
@@ -936,6 +963,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         if (statusText != null) statusText.text = message;
     }
 
+    // 主要调用：SceneManager.LoadScene()。
     void ReturnToPreviousScene()
     {
         curvalue.nextSceneName = string.IsNullOrEmpty(request.ReturnSceneName) ? "main_scenes" : request.ReturnSceneName;
@@ -1008,6 +1036,7 @@ public class LingyinConfigSceneSetup : MonoBehaviour
         return text;
     }
 
+    // 主要调用：YysUiThemeSettings.cs 中的 YysUiTheme.ApplyButton()。
     Button CreateButton(string name, Transform parent, string label, Color color, int fontSize = 18)
     {
         GameObject obj = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));

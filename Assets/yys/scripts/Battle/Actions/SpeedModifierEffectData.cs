@@ -1,9 +1,11 @@
+// 根据配置生成速度修正请求，影响后续出手顺序。
 using UnityEngine;
 
 public sealed class SpeedModifierEffectData : SkillEffectData
 {
     public int speedDelta;
 
+    // 主要调用：BattleEffectResolver.Resolve()。
     public override void Resolve(BattleEffectContext context)
     {
         if (context.Target == null || speedDelta == 0) return;

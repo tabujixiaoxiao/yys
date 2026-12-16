@@ -1,3 +1,4 @@
+// 读取按钮绑定的场景名，选择直接进入或经由过场加载。
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,7 @@ public class SceneLoadButton : MonoBehaviour
     public bool useTransitionScene;
     public string transitionSceneName = "qiehuan_scenes";
 
+    // 主要调用：LingyinSceneContext.OpenFromMain()、SceneManager.LoadScene()。
     public void LoadConfiguredScene()
     {
         if (string.IsNullOrEmpty(sceneName))

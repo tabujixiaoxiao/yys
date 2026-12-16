@@ -1,3 +1,4 @@
+// 按场景配置创建测试双方，驱动真实状态机并收集验证结果。
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -69,6 +70,8 @@ public sealed class BattleScenarioRunner : MonoBehaviour
         return await runner.RunInternalAsync(scenario);
     }
 
+    // 建立测试场景，循环提交模拟行动，结束时清理临时对象和运行状态。
+    // 涉及的调用：Shikimanager.SetHp()、BattleReplayService.SetNextBattleSeed()。
     async Task<BattleValidationReport> RunInternalAsync(BattleScenario scenario)
     {
         BattleValidationReport report = new BattleValidationReport
@@ -216,6 +219,7 @@ public sealed class BattleScenarioRunner : MonoBehaviour
         return report;
     }
 
+    // 主要调用：BattleResultController.CheckBattleResult()、BattleReplayComparer.cs 中的 BattleReplayEventRecord.From()。
     static void CaptureReport(BattleValidationReport report, BattleScenario scenario)
     {
         report.turns = BattleEventLog.TurnNumber;

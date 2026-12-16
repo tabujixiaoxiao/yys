@@ -1,3 +1,4 @@
+// 维护可复用组件的空闲集合，记录获取、归还与创建统计。
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +28,7 @@ public sealed class ComponentPool<T> where T : Component
         }
     }
 
+    // 优先取出已归还的组件，空闲不足时再创建。
     public T Get(Transform parent = null)
     {
         bool reused = available.Count > 0;
@@ -40,6 +42,7 @@ public sealed class ComponentPool<T> where T : Component
         return item;
     }
 
+    // 归还已使用的组件，供后续显示复用。
     public void Release(T item)
     {
         if (item == null) return;

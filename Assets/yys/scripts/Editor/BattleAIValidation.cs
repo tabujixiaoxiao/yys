@@ -1,3 +1,4 @@
+// 构造八种 AI 决策情境，检查候选动作是否符合预期。
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -49,6 +50,7 @@ public static class BattleAIValidation
         return report;
     }
 
+    // 主要调用：Shikimanager.SetHp()、BattleEnemyAI.ChooseAction()。
     static void TestKillOpportunity(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Execute", 30, SkillRange.Enemy);
@@ -59,6 +61,7 @@ public static class BattleAIValidation
         Require(choice?.skill == attack, "Expected lethal attack, got " + choice?.skill?.DisplayName + ".");
     }
 
+    // 主要调用：Shikimanager.SetHp()、BattleEnemyAI.ChooseAction()。
     static void TestEmergencyHeal(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Attack", 12, SkillRange.Enemy);
@@ -69,6 +72,7 @@ public static class BattleAIValidation
         Require(choice?.skill == heal && choice.targets.Contains(world.teammate), "Expected emergency heal on low-health ally.");
     }
 
+    // 主要调用：BattleEnemyAI.ChooseAction()。
     static void TestControlPriority(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Light Attack", 1, SkillRange.Enemy);
@@ -78,6 +82,7 @@ public static class BattleAIValidation
         Require(choice?.skill == control, "Expected control skill against imminent target.");
     }
 
+    // 主要调用：BuffController.AddBuff()、BattleEnemyAI.ChooseAction()。
     static void TestDispel(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Light Attack", 1, SkillRange.Enemy);
@@ -88,6 +93,7 @@ public static class BattleAIValidation
         Require(choice?.skill == dispel, "Expected dispel against a positive buff.");
     }
 
+    // 主要调用：Shikimanager.SetHp()、BattleEnemyAI.ChooseAction()。
     static void TestFocusFire(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Attack", 10, SkillRange.Enemy);
@@ -102,6 +108,7 @@ public static class BattleAIValidation
         Require(second != null && second.targets[0] == world.targetA, "Expected focus target to persist after health equalized.");
     }
 
+    // 主要调用：BattleFireModel.TrySpend()、BattleEnemyAI.EvaluateActions()。
     static void TestInsufficientFire(TestWorld world)
     {
         SkillData free = world.DamageSkill("Free Attack", 8, SkillRange.Enemy);
@@ -114,6 +121,7 @@ public static class BattleAIValidation
         Require(candidates.Count == 2 && !candidates[1].Affordable, "Expensive candidate was not marked unaffordable.");
     }
 
+    // 主要调用：Shikimanager.SetHp()、BattleEnemyAI.ChooseAction()。
     static void TestLowHealthProtection(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Light Attack", 1, SkillRange.Enemy);
@@ -124,6 +132,7 @@ public static class BattleAIValidation
         Require(choice?.skill == shield && choice.targets.Contains(world.teammate), "Expected shield on low-health ally.");
     }
 
+    // 主要调用：BattleRuntimeContext.RefreshTurnQueue()、BattleEnemyAI.EvaluateActions()。
     static void TestNoLegalTarget(TestWorld world)
     {
         SkillData attack = world.DamageSkill("Attack", 10, SkillRange.Enemy);
@@ -275,6 +284,7 @@ public static class BattleAIValidation
             return skill;
         }
 
+        // 主要调用：Shikimanager.SetHp()。
         Shikimanager Unit(int id, bool ally, int hp, int speed)
         {
             GameObject unitObject = new GameObject("Unit_" + id);
@@ -300,6 +310,7 @@ public static class BattleAIValidation
             return asset;
         }
 
+        // 主要调用：BattleRuntimeContext.ResetCurrent()、BattleEnemyAI.Reset()。
         public void Dispose()
         {
             BattleRuntimeContext.ResetCurrent();

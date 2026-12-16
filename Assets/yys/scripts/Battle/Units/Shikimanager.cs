@@ -1,3 +1,4 @@
+// 管理战斗单位的生命、速度、死亡、复活与场景显示。
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,13 +30,14 @@ public class Shikimanager : MonoBehaviour
     {
         get
         {
-            // 行动排序统一读取这里，基础速度 + 速度 Buff 修正，最低为 1。
+            // 行动排序使用基础速度加上状态修正，最低速度为 1。
             BuffController buffController = GetComponent<BuffController>();
             int speedModifier = buffController == null ? 0 : buffController.GetSpeedModifier();
             return Mathf.Max(1, stspeed + speedModifier);
         }
     }
 
+    // 写入生命值，并检查是否需要触发阵亡处理。
     public void SetHp(int hp)
     {
         HP = Mathf.Clamp(hp, 0, maxHP);
@@ -48,7 +50,8 @@ public class Shikimanager : MonoBehaviour
         ApplyDeathIfNeeded();
     }
 
-    // 修改战斗中的生命值并触发飘字。负数表示伤害，正数表示治疗，返回实际变化量。
+    // 负数扣血、正数治疗；以实际变化量驱动飘字并返回给结算器。
+    // 涉及的调用：FloatingCombatTextController.Show()。
     public int ApplyHpChange(int amount)
     {
         if (amount == 0 || isDead)
@@ -67,6 +70,8 @@ public class Shikimanager : MonoBehaviour
         return actualChange;
     }
 
+    // 首次阵亡时隐藏单位表现、移除后续出手并记录死亡。
+    // 涉及的调用：BattleRuntimeContext.RemoveUnit()、whole_speed.RemoveUnitFromTurnQueue()。
     public bool ApplyDeathIfNeeded()
     {
         if (isDead || HP > 0)
@@ -93,6 +98,8 @@ public class Shikimanager : MonoBehaviour
         return true;
     }
 
+    // 恢复阵亡单位的生命值与战场显示。
+    // 涉及的调用：FloatingCombatTextController.Show()。
     public bool Revive(int hp)
     {
         if (!isDead || maxHP <= 0)
@@ -122,6 +129,7 @@ public class Shikimanager : MonoBehaviour
         return gameObject.name;
     }
 
+    // 主要调用：Circle2DVisual.SetHighlighted()、Circle2DVisual.SetVisible()。
     void HideBattlePresentation()
     {
         Circle2DVisual visual = GetComponent<Circle2DVisual>();
@@ -183,6 +191,7 @@ public class Shikimanager : MonoBehaviour
         }
     }
 
+    // 主要调用：Circle2DVisual.SetVisible()。
     void RestoreBattlePresentation()
     {
         Circle2DVisual visual = GetComponent<Circle2DVisual>();

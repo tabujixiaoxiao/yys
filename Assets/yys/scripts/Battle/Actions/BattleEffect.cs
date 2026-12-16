@@ -1,3 +1,4 @@
+// 定义一次战斗效果携带的数据，例如来源、目标、伤害或治疗量。
 using UnityEngine;
 
 public enum BattleEffectType

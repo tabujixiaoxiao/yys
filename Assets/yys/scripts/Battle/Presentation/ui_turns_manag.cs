@@ -1,3 +1,4 @@
+// 订阅行动队列的变更通知，将单位编号转换为界面中的出手顺序。
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,6 +29,7 @@ public class ui_turns_manag : MonoBehaviour
         }
     }
 
+    // 将行动条界面绑定到本局队列，队列变化时再刷新。
     void BindContext(BattleRuntimeContext context)
     {
         if (boundContext != null)
@@ -44,6 +46,7 @@ public class ui_turns_manag : MonoBehaviour
         Refresh();
     }
 
+    // 主要调用：BattleRuntimeContext.GetUnit()。
     void Refresh()
     {
         if (btns == null)

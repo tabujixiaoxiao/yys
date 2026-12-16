@@ -1,3 +1,4 @@
+// 验证初始鬼火、消耗不足、回合恢复和上限。
 using NUnit.Framework;
 using Yys.Battle.Core;
 
@@ -15,6 +16,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(model.TurnProgress, Is.Zero);
         }
 
+        // 主要调用：BattleFireModel.TrySpend()。
         [Test]
         public void SpendingRejectsInsufficientFire()
         {
@@ -26,6 +28,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(model.CurrentFire, Is.EqualTo(1));
         }
 
+        // 主要调用：BattleFireModel.TrySpend()、BattleFireModel.CompleteAllyTurn()。
         [Test]
         public void FiveAllyTurnsRecoverThreeFire()
         {
@@ -42,6 +45,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(model.TurnProgress, Is.Zero);
         }
 
+        // 主要调用：BattleFireModel.CompleteAllyTurn()。
         [Test]
         public void RecoveryDoesNotExceedMaximum()
         {

@@ -1,3 +1,4 @@
+// 提供核心测试、构建场景检查、效果冒烟验证和 Windows 验证包入口。
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -26,6 +27,7 @@ public static class BattleAutomatedValidation
         }));
     }
 
+    // 主要调用：SceneManager.GetActiveScene()、SceneManager.GetSceneByPath()。
     [MenuItem("YYS/Validation/Check Build Scenes")]
     public static void CheckBuildScenes()
     {
@@ -67,6 +69,7 @@ public static class BattleAutomatedValidation
             Debug.LogError($"Build scene validation failed: {missingCount} Missing Scripts found.");
     }
 
+    // 主要调用：BattleRuntimeContext.Create()、BattleEventBus.Subscribe()。
     [MenuItem("YYS/Validation/Run Effect Smoke Validation %&e")]
     public static void RunEffectSmokeValidation()
     {

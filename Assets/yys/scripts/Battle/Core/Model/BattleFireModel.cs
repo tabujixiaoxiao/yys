@@ -1,3 +1,4 @@
+// 维护鬼火数量与回合恢复进度，并通过 Changed 事件通知显示层。
 using System;
 
 namespace Yys.Battle.Core
@@ -28,6 +29,7 @@ namespace Yys.Battle.Core
             return cost <= 0 || CurrentFire >= cost;
         }
 
+        // 先检查余额，再扣除鬼火；余额不足时保留原值。
         public bool TrySpend(int cost)
         {
             if (cost <= 0)
@@ -56,6 +58,7 @@ namespace Yys.Battle.Core
             return CurrentFire - before;
         }
 
+        // 累加己方行动进度，达到阈值后恢复鬼火并限制在上限内。
         public int CompleteAllyTurn()
         {
             TurnProgress++;

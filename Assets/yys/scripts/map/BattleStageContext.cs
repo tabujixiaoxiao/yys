@@ -1,4 +1,4 @@
-// 保存地图选择的关卡，让选择结果能经过过场场景传到战斗场景。
+// 暂存选中的 StageData，让关卡选择跨场景传到战斗加载器。
 public static class BattleStageContext
 {
     public static StageData SelectedStage { get; private set; }

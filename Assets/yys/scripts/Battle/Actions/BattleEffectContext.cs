@@ -1,3 +1,4 @@
+// 把本次执行所需的行动者、目标和技能交给具体效果。
 public sealed class BattleEffectContext
 {
     public BattleSkillRequest Request { get; }

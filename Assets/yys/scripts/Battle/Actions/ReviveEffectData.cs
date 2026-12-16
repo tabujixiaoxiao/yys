@@ -1,9 +1,11 @@
+// 根据复活配置生成让阵亡目标重新参战的请求。
 using UnityEngine;
 
 public sealed class ReviveEffectData : SkillEffectData
 {
     [Range(0.01f, 1f)] public float maxHpRatio = 0.3f;
 
+    // 主要调用：BattleEffectResolver.Resolve()。
     public override void Resolve(BattleEffectContext context)
     {
         BattleEffectResolver.Resolve(new ReviveBattleEffect(

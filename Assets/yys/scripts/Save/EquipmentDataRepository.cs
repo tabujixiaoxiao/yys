@@ -1,8 +1,10 @@
+// 封装灵印模板的按编号查找和批量读取。
 using System;
 using System.Collections.Generic;
 
 public static class EquipmentDataRepository
 {
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.GetEquipment()。
     public static EquipmentData GetById(string equipmentId)
     {
         if (string.IsNullOrEmpty(equipmentId)) return null;
@@ -10,6 +12,7 @@ public static class EquipmentDataRepository
         return GameDataService.GetEquipment(equipmentId);
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.GetAllEquipments()。
     public static List<EquipmentData> GetAll()
     {
         EnsureLoaded();
@@ -19,6 +22,7 @@ public static class EquipmentDataRepository
         return result;
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.EnsureInitializedSync()。
     static void EnsureLoaded()
     {
         if (!GameDataService.IsReady) GameDataService.EnsureInitializedSync();

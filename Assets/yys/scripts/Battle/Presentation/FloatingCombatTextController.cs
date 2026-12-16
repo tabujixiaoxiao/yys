@@ -1,3 +1,4 @@
+// 显示伤害和治疗飘字，更新位置并回收播放结束的文字组件。
 using System.Collections.Generic;
 using TMPro;
 using Unity.Profiling;
@@ -52,6 +53,8 @@ public class FloatingCombatTextController : MonoBehaviour
         if (instance == this) instance = null;
     }
 
+    // 每帧更新飘字，达到显示时长后归还对象池。
+    // 涉及的调用：ComponentPool.Release()。
     void Update()
     {
         using (UpdateMarker.Auto())
@@ -96,6 +99,8 @@ public class FloatingCombatTextController : MonoBehaviour
         instance.CreateText(target.transform.position, actualChange);
     }
 
+    // 从组件池取得用于显示本次数字的文字组件。
+    // 涉及的调用：ComponentPool.Get()。
     void CreateText(Vector3 targetPosition, int actualChange)
     {
         if (textLayer == null || textTemplate == null || pool == null) return;

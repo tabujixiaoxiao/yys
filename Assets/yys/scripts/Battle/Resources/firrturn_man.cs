@@ -1,3 +1,4 @@
+// 连接鬼火模型和界面，显示资源变化与回合恢复进度。
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -96,16 +97,19 @@ public class firrturn_man : MonoBehaviour
         RefreshAnimatedFireFrame();
     }
 
+    // 主要调用：BattleFireModel.CanSpend()。
     public static bool CanSpend(int cost)
     {
         return cost <= 0 || (instance?.model != null && instance.model.CanSpend(cost));
     }
 
+    // 主要调用：BattleFireModel.TrySpend()。
     public static bool Spend(int cost)
     {
         return cost <= 0 || (instance?.model != null && instance.model.TrySpend(cost));
     }
 
+    // 主要调用：BattleRuntimeContext.NotifyActionCompleted()。
     public static void NotifyActionCompleted(Shikimanager actor)
     {
         if (actor == null || !actor.friend)
@@ -134,6 +138,8 @@ public class firrturn_man : MonoBehaviour
         OnModelChanged();
     }
 
+    // 把界面持有的鬼火模型绑定到本局，使显示和付费读取同一份数据。
+    // 涉及的调用：BattleRuntimeContext.SetFireModel()。
     void BindModelToContext()
     {
         BattleRuntimeContext.Current?.SetFireModel(model);
@@ -151,6 +157,7 @@ public class firrturn_man : MonoBehaviour
         RefreshUi();
     }
 
+    // 主要调用：BattleFireModel.CompleteAllyTurn()。
     void AdvanceTurnFireFallback(Shikimanager actor)
     {
         if (model == null)

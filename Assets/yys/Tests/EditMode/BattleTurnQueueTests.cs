@@ -1,3 +1,4 @@
+// 验证行动先后、进度调整、阵亡移除和队首保持。
 using System.Collections.Generic;
 using NUnit.Framework;
 using Yys.Battle.Core;
@@ -14,6 +15,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(queue.CurrentUnitId, Is.EqualTo(2));
         }
 
+        // 主要调用：BattleTurnQueue.CompleteTurn()。
         [Test]
         public void CompleteTurnRemovesOnlyActorsCurrentEntry()
         {
@@ -24,6 +26,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(CountEntries(queue, 2), Is.EqualTo(before - 1));
         }
 
+        // 主要调用：BattleTurnQueue.RemoveUnit()。
         [Test]
         public void RemoveUnitClearsEveryFutureEntry()
         {
@@ -34,6 +37,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(queue.CurrentUnitId, Is.Not.EqualTo(2));
         }
 
+        // 主要调用：BattleTurnQueue.CompleteTurn()、BattleTurnQueue.SyncUnits()。
         [Test]
         public void SpeedSyncPreservesCurrentQueueHead()
         {
@@ -51,6 +55,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(queue.CurrentUnitId, Is.EqualTo(expectedNext));
         }
 
+        // 主要调用：BattleTurnQueue.AdjustProgress()。
         [Test]
         public void AdjustProgressCanMoveUnitForward()
         {
@@ -60,6 +65,7 @@ namespace Yys.Battle.Core.Tests
             Assert.That(queue.CurrentUnitId, Is.EqualTo(1));
         }
 
+        // 主要调用：BattleTurnQueue.Reset()。
         static BattleTurnQueue CreateQueue()
         {
             BattleTurnQueue queue = new BattleTurnQueue();

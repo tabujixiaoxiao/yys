@@ -1,6 +1,6 @@
+// 为未运行新状态机的场景保留旧回合推进逻辑。
 using UnityEngine;
 
-// Fallback for old scenes that run without BattleStateMachine.
 public sealed class LegacyTurnFlow
 {
     int processedTurnId = -1;

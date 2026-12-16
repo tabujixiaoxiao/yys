@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿// 定义 SkillData 技能配置，并提供伤害、治疗和目标范围的查询方法。
+using UnityEngine;
 
 using System.Collections.Generic;
 

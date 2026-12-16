@@ -1,3 +1,4 @@
+// 封装式神模板的按编号查询、排序与重新加载。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,12 +7,14 @@ public static class ShikiDataRepository
 {
     static bool missingDataWarningShown;
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.GetShiki()。
     public static shikigamiDatas GetById(string shikigamiId)
     {
         EnsureLoaded();
         return GameDataService.GetShiki(shikigamiId);
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.GetAllShikis()。
     public static List<shikigamiDatas> GetAll()
     {
         EnsureLoaded();
@@ -20,6 +23,7 @@ public static class ShikiDataRepository
         return allShikis;
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.Release()、GameDataProvider.cs 中的 GameDataService.EnsureInitializedSync()。
     public static void Reload()
     {
         GameDataService.Release();
@@ -27,6 +31,7 @@ public static class ShikiDataRepository
         missingDataWarningShown = false;
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.EnsureInitializedSync()。
     static void EnsureLoaded()
     {
         if (!GameDataService.IsReady && !GameDataService.EnsureInitializedSync() && !missingDataWarningShown)

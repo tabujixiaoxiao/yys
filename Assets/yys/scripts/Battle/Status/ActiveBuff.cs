@@ -1,3 +1,4 @@
+// 保存附着在单位身上的单个状态实例及剩余信息。
 using System;
 
 [Serializable]

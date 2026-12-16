@@ -1,3 +1,4 @@
+// 在编辑器配置 Addressables 分组、构建资源并验证资源生命周期。
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -100,6 +101,7 @@ public static class AddressablesProjectSetup
         EditorApplication.Exit(passed ? 0 : 1);
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.Release()、GameDataProvider.cs 中的 GameDataService.EnsureInitializedSync()。
     static bool ValidateLifecycleSynchronously()
     {
         GameDataService.Release();
@@ -135,6 +137,7 @@ public static class AddressablesProjectSetup
         }
     }
 
+    // 主要调用：GameDataProvider.cs 中的 GameDataService.Release()、GameDataProvider.cs 中的 GameDataService.InitializeAsync()。
     static async Task<bool> ValidateLifecycleInternal()
     {
         GameDataService.Release();
@@ -202,6 +205,7 @@ public static class AddressablesProjectSetup
         }
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void AddReferencedVisuals(AddressableAssetSettings settings, AddressableAssetGroup group)
     {
         HashSet<Object> visuals = new HashSet<Object>();

@@ -1,3 +1,4 @@
+// 根据出手角色和技能选择展示时长与表现编号。
 using UnityEngine;
 
 public static class BattleSkillPresentation

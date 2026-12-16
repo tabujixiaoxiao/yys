@@ -1,13 +1,12 @@
+// 控制当前行动单位脚下的旋转标记，战斗结束或单位阵亡时隐藏。
 using UnityEngine;
 
-// Moves and rotates the visible marker around the current acting unit.
 public class myturn0 : MonoBehaviour
 {
     public float speed = 120f;
     public bool flag = true;
     SpriteRenderer[] markerRenderers;
 
-    // Update is called once per frame
     void Update()
     {
         Shikimanager currentManager = BattleStateMachine.CurrentActor;

@@ -1,3 +1,4 @@
+// 创建式神头像列表，切换角色立绘并打开对应的灵印配置。
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -62,6 +63,7 @@ public class ShikisSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：ShikiDataRepository.GetAll()。
     void BuildAvatarButtons()
     {
         if (avatarListParent == null || avatarButtonTemplate == null)
@@ -188,7 +190,7 @@ public class ShikisSceneSetup : MonoBehaviour
         }
     }
 
-    // 保持立绘原始比例并覆盖整个右侧裁切区域，避免横向拉伸角色。
+    // 按原比例缩放立绘以覆盖裁切区域，超出部分由视口裁掉。
     void FitPortraitToViewport(Sprite portrait)
     {
         if (selectedPortraitImage == null)
@@ -255,6 +257,8 @@ public class ShikisSceneSetup : MonoBehaviour
         }
     }
 
+    // 将当前式神和返回信息传给灵印页。
+    // 涉及的调用：PlayerSaveManager.Load()、PlayerSaveManager.FindFirstOwnedShikiByShikigamiId()。
     public void ShowWeaponPanel()
     {
         if (selectedShikiData == null)

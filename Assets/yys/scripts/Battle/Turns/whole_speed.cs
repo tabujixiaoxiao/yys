@@ -1,8 +1,8 @@
+// 作为战斗场景入口装载阵容、初始化本局数据并同步旧版行动队列。
 using System.Collections.Generic;
 using UnityEngine;
 using Yys.Battle.Core;
 
-// Compatibility adapter for the serialized battle scene component.
 public class whole_speed : MonoBehaviour
 {
     static whole_speed instance;
@@ -36,6 +36,8 @@ public class whole_speed : MonoBehaviour
         return rightSpeed.CompareTo(leftSpeed);
     }
 
+    // 先填充双方槽位，再注册单位、创建上下文，最后交给状态机推进回合。
+    // 调用 BattleTeamLoader.LoadPlayerTeamIntoBattle() 和 LoadSelectedStageEnemies()；用 BattleRuntimeContext.Create() 创建本局数据，再调用 BattleStateMachine.EnsureExists()。
     void Awake()
     {
         instance = this;
@@ -67,6 +69,8 @@ public class whole_speed : MonoBehaviour
         BattleStateMachine.EnsureExists(context);
     }
 
+    // 只有新状态机未运行时才进入旧版回合处理。
+    // 涉及的调用：LegacyTurnFlow.Tick()。
     void Update()
     {
         if (!BattleStateMachine.IsRunning)
@@ -75,6 +79,7 @@ public class whole_speed : MonoBehaviour
         }
     }
 
+    // 主要调用：BattleRuntimeContext.ResetCurrent()。
     void OnDestroy()
     {
         if (context != null)
@@ -89,6 +94,7 @@ public class whole_speed : MonoBehaviour
         }
     }
 
+    // 主要调用：BattleStateMachine.ResetBattleState()、BattleRuntimeContext.ResetCurrent()。
     public static void ResetBattleState()
     {
         curturn = 0;
@@ -99,16 +105,19 @@ public class whole_speed : MonoBehaviour
         BattleRuntimeContext.ResetCurrent();
     }
 
+    // 主要调用：BattleRuntimeContext.RequestTurnQueueRebuild()。
     public static void RequestTurnQueueRebuild()
     {
         BattleRuntimeContext.Current?.RequestTurnQueueRebuild();
     }
 
+    // 主要调用：BattleRuntimeContext.GetCurrentActor()。
     public static Shikimanager GetCurrentActor()
     {
         return BattleRuntimeContext.Current?.GetCurrentActor();
     }
 
+    // 主要调用：BattleRuntimeContext.GetLivingUnits()。
     public static IReadOnlyList<Shikimanager> GetLivingUnits()
     {
         return BattleRuntimeContext.Current == null
@@ -116,21 +125,25 @@ public class whole_speed : MonoBehaviour
             : BattleRuntimeContext.Current.GetLivingUnits();
     }
 
+    // 主要调用：BattleRuntimeContext.CompleteTurn()。
     public static void CompleteTurn(int actorId)
     {
         BattleRuntimeContext.Current?.CompleteTurn(actorId);
     }
 
+    // 主要调用：BattleRuntimeContext.RefreshTurnQueue()。
     public static void RefreshTurnQueue()
     {
         BattleRuntimeContext.Current?.RefreshTurnQueue(true);
     }
 
+    // 主要调用：BattleRuntimeContext.RemoveUnit()。
     public static void RemoveUnitFromTurnQueue(int unitId)
     {
         BattleRuntimeContext.Current?.RemoveUnit(unitId);
     }
 
+    // 把新队列的结果同步给仍读取旧字段的界面。
     void SyncCompatibilityState()
     {
         cur_turns_ids.Clear();

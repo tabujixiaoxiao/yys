@@ -1,3 +1,4 @@
+// 根据目标场景准备或释放游戏数据，更新过场进度并切换场景。
 using System;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class curvalue : MonoBehaviour
     bool gameDataReady;
     string loadError;
 
+    // 根据目标场景决定是否等待游戏数据初始化；加载异常交给界面显示。
+    // 涉及的调用：GameDataProvider.cs 中的 GameDataService.InitializeAsync()、GameDataProvider.cs 中的 GameDataService.Release()。
     async void Start()
     {
         ApplyVisualTheme();
@@ -42,6 +45,8 @@ public class curvalue : MonoBehaviour
         }
     }
 
+    // 更新进度文字和滑条，数据就绪且进度满足条件后加载目标场景。
+    // 涉及的调用：SceneManager.LoadScene()。
     void Update()
     {
         if (slider == null || nowvalue == null) return;
@@ -114,6 +119,7 @@ public class curvalue : MonoBehaviour
         }
     }
 
+    // 编队、战斗、式神和灵印场景需要先准备游戏数据。
     static bool RequiresGameData(string sceneName)
     {
         return sceneName == "team_select_scenes" || sceneName == "basic_scenes" ||

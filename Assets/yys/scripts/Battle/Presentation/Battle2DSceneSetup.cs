@@ -1,7 +1,7 @@
-﻿using UnityEngine;
+﻿// 配置战斗场景的二维相机、单位外观和行动标记。
+using UnityEngine;
 
 [ExecuteAlways]
-// Keeps the battle scene in its current 2D layout without replacing battle logic.
 public class Battle2DSceneSetup : MonoBehaviour
 {
     public Camera battleCamera;
@@ -39,6 +39,7 @@ public class Battle2DSceneSetup : MonoBehaviour
         GUI.Box(new Rect(16f, 14f, 250f, 26f), GetCurrentTurnText(), turnLabelStyle);
     }
 
+    // 统一配置相机、地面、单位显示和行动标记。
     public void Apply()
     {
         ConfigureCamera();
@@ -85,6 +86,7 @@ public class Battle2DSceneSetup : MonoBehaviour
         }
     }
 
+    // 主要调用：Circle2DVisual.SetHighlighted()、Circle2DVisual.SetVisible()。
     void ConfigureUnits()
     {
         if (units == null)

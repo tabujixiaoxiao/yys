@@ -1,9 +1,11 @@
+// 把配置的鬼火增减量转换为资源变更请求。
 using UnityEngine;
 
 public sealed class ModifyFireEffectData : SkillEffectData
 {
     public int fireDelta;
 
+    // 主要调用：BattleEffectResolver.Resolve()。
     public override void Resolve(BattleEffectContext context)
     {
         BattleEffectResolver.Resolve(new ModifyFireBattleEffect(

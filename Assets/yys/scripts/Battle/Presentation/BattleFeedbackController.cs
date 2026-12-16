@@ -1,3 +1,4 @@
+// 把技能、伤害、状态与鬼火事件转换为闪烁、震屏或音效。
 using System.Collections;
 using UnityEngine;
 using Yys.Battle.Core;
@@ -31,6 +32,8 @@ public sealed class BattleFeedbackController : MonoBehaviour
         instance = new GameObject("BattleFeedbackController").AddComponent<BattleFeedbackController>();
     }
 
+    // 订阅战斗事件，数值层发布结果后再播放反馈。
+    // 涉及的调用：BattleEventBus.Subscribe()。
     public static void InitializeEventSubscriptions()
     {
         if (!Application.isPlaying) return;
@@ -74,6 +77,8 @@ public sealed class BattleFeedbackController : MonoBehaviour
         instance = null;
     }
 
+    // 根据伤害结果播放受击表现，不重新扣血。
+    // 涉及的调用：BattleSkillPresentation.IsShowcaseActor()、BattleSkillPresentation.GetShowcaseSkillIndex()。
     void OnAfterDamage(AfterDamageEvent battleEvent)
     {
         if (!Application.isPlaying) return;
@@ -98,6 +103,7 @@ public sealed class BattleFeedbackController : MonoBehaviour
         shakeRoutine = StartCoroutine(ShakeCamera(0.11f, 0.045f));
     }
 
+    // 主要调用：BattleSkillPresentation.IsShowcaseActor()、BattleSkillPresentation.GetShowcaseSkillIndex()。
     void OnSkillUsed(SkillUsedEvent battleEvent)
     {
         if (!Application.isPlaying) return;
@@ -147,6 +153,7 @@ public sealed class BattleFeedbackController : MonoBehaviour
         if (target != null) target.localScale = startScale;
     }
 
+    // 主要调用：Circle2DVisual.FlashHit()。
     IEnumerator PlayShowcaseHit(Shikimanager target, float delay)
     {
         if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
@@ -178,6 +185,7 @@ public sealed class BattleFeedbackController : MonoBehaviour
         shakeRoutine = null;
     }
 
+    // 主要调用：ComponentPool.Get()、ComponentPool.Release()。
     IEnumerator PlayImpact(Vector3 worldPosition)
     {
         if (impactPool == null) yield break;

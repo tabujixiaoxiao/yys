@@ -1,3 +1,4 @@
+// 监听状态变化，刷新每个单位对应的状态图标并回收旧图标。
 using System.Collections.Generic;
 using TMPro;
 using Unity.Profiling;
@@ -96,6 +97,8 @@ public class BuffStatusUIManager : MonoBehaviour
         RefreshController(controller);
     }
 
+    // 同步指定角色的状态图标，复用已有显示组件。
+    // 涉及的调用：ComponentPool.Get()。
     void RefreshController(BuffController controller)
     {
         using (RefreshMarker.Auto())
@@ -167,6 +170,7 @@ public class BuffStatusUIManager : MonoBehaviour
         return new BuffRow { root = rect };
     }
 
+    // 主要调用：ComponentPool.Release()。
     void ClearIcons(BuffRow row)
     {
         for (int i = 0; i < row.icons.Count; i++) iconPool.Release(row.icons[i]);

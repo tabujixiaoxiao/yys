@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿// 更新血条的屏幕位置和可见性，阵亡单位的血条会被隐藏。
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

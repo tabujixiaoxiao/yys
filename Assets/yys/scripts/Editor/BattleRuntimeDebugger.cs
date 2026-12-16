@@ -1,3 +1,4 @@
+// 在编辑器显示当前战斗数据，并可导出调试快照。
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -36,6 +37,7 @@ public class BattleRuntimeDebugger : EditorWindow
         }
     }
 
+    // 主要调用：BattleReplayService.ExportLastReplay()、BattleReplayService.ReplayLastBattle()。
     void OnGUI()
     {
         EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);

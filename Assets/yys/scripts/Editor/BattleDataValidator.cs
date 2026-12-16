@@ -1,3 +1,4 @@
+// 检查技能、式神、状态和被动配置，并在构建前执行校验。
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -52,6 +53,7 @@ public static class BattleDataValidator
         return issues;
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void ValidateSkills(List<BattleDataIssue> issues)
     {
         HashSet<string> ids = new HashSet<string>();
@@ -76,6 +78,7 @@ public static class BattleDataValidator
         }
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void ValidateShikis(List<BattleDataIssue> issues)
     {
         HashSet<string> ids = new HashSet<string>();
@@ -89,6 +92,7 @@ public static class BattleDataValidator
         }
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void ValidateBuffs(List<BattleDataIssue> issues)
     {
         HashSet<string> ids = new HashSet<string>();
@@ -101,6 +105,7 @@ public static class BattleDataValidator
         }
     }
 
+    // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void ValidatePassives(List<BattleDataIssue> issues)
     {
         HashSet<string> ids = new HashSet<string>();

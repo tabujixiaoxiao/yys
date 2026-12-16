@@ -1,3 +1,4 @@
+// 保存本局的单位、行动队列和鬼火模型，协调它们的更新。
 using System;
 using System.Collections.Generic;
 using Unity.Profiling;
@@ -37,6 +38,8 @@ public sealed class BattleRuntimeContext
         TurnQueue.Reset(BuildSnapshots());
     }
 
+    // 重置上一局的事件与结算状态，建立本局数据，再注册表现、状态和被动监听。
+    // 涉及的调用：BattleEffectResolver.Reset()、BattleEventBus.Reset()。
     public static BattleRuntimeContext Create(IEnumerable<Shikimanager> battleUnits, int maxQueueEntries = 80)
     {
         BattleEffectResolver.Reset();
@@ -51,6 +54,7 @@ public sealed class BattleRuntimeContext
         return current;
     }
 
+    // 主要调用：BattleEffectResolver.Reset()、BattleEventBus.Reset()。
     public static void ResetCurrent()
     {
         BattleEffectResolver.Reset();
@@ -97,6 +101,8 @@ public sealed class BattleRuntimeContext
         turnQueueRebuildRequested = true;
     }
 
+    // 让行动队列消费本次出手，再同步单位状态。
+    // 涉及的调用：BattleTurnQueue.CompleteTurn()、BattleTurnQueue.SyncUnits()。
     public void CompleteTurn(int actorId)
     {
         TurnQueue.CompleteTurn(actorId);
@@ -107,6 +113,8 @@ public sealed class BattleRuntimeContext
         }
     }
 
+    // 把现有单位转换为队列模型能读取的快照。
+    // 涉及的调用：BattleTurnQueue.SyncUnits()。
     public void RefreshTurnQueue(bool preserveProgress = true)
     {
         using (QueueRefreshMarker.Auto())
@@ -117,16 +125,21 @@ public sealed class BattleRuntimeContext
         }
     }
 
+    // 从行动队列删除指定单位，不负责销毁场景对象。
+    // 涉及的调用：BattleTurnQueue.RemoveUnit()。
     public void RemoveUnit(int unitId)
     {
         TurnQueue.RemoveUnit(unitId);
     }
 
+    // 主要调用：BattleTurnQueue.AdjustProgress()。
     public bool AdjustTurnProgress(int unitId, float delta)
     {
         return TurnQueue.AdjustProgress(unitId, delta);
     }
 
+    // 根据完成行动的单位处理鬼火恢复进度。
+    // 涉及的调用：BattleFireModel.CompleteAllyTurn()。
     public int NotifyActionCompleted(Shikimanager actor)
     {
         if (actor == null)

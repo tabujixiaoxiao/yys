@@ -1,3 +1,4 @@
+// 测量对象池操作的开销，供编辑器内对照测试使用。
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -11,6 +12,7 @@ public static class BattlePerformanceBenchmark
 {
     const int Iterations = 1000;
 
+    // 主要调用：ComponentPool.Get()、ComponentPool.Release()。
     [MenuItem("YYS/Validation/Run Pool Benchmark %&b")]
     public static void Run()
     {

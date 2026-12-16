@@ -1,3 +1,4 @@
+// 维护单位的状态列表，结算回合效果、护盾吸收、驱散与持续时间。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,12 +14,14 @@ public class BuffController : MonoBehaviour
     public IReadOnlyList<ActiveBuff> ActiveBuffs => activeBuffs;
     static IDisposable turnStartSubscription;
 
+    // 主要调用：BattleEventBus.Subscribe()。
     public static void InitializeEventSubscriptions()
     {
         turnStartSubscription?.Dispose();
         turnStartSubscription = BattleEventBus.Subscribe<TurnStartEvent>(OnTurnStart, 100);
     }
 
+    // 在回合开始事件中处理当前单位身上的状态。
     static void OnTurnStart(TurnStartEvent battleEvent)
     {
         if (battleEvent == null || battleEvent.Actor == null) return;
@@ -31,11 +34,14 @@ public class BuffController : MonoBehaviour
         EnsureOwner();
     }
 
+    // 尝试给单位添加状态，具体处理取决于状态配置。
     public void AddBuff(BuffData data, Shikimanager source)
     {
         AddBuff(data, source, 0);
     }
 
+    // 尝试给单位添加状态，具体处理取决于状态配置。
+    // 涉及的调用：BattleEventBus.Publish()。
     public void AddBuff(BuffData data, Shikimanager source, int valueOverride)
     {
         EnsureOwner();
@@ -95,6 +101,8 @@ public class BuffController : MonoBehaviour
         NotifyBuffsChanged();
     }
 
+    // 逐项抵扣护盾，返回仍需扣除的生命伤害。
+    // 涉及的调用：BattleEventBus.Publish()。
     public int AbsorbDamage(int incomingDamage)
     {
         int remaining = Mathf.Max(0, incomingDamage);
@@ -125,6 +133,7 @@ public class BuffController : MonoBehaviour
         return remaining;
     }
 
+    // 主要调用：BattleEventBus.Publish()。
     public int Dispel(bool removeDebuffs, int maxCount)
     {
         int removed = 0;
@@ -177,6 +186,8 @@ public class BuffController : MonoBehaviour
         return modifier;
     }
 
+    // 处理持续伤害、治疗或控制，并更新状态剩余回合。
+    // 涉及的调用：BattleEffectResolver.Resolve()。
     public bool HandleTurnStart()
     {
         EnsureOwner();
@@ -235,6 +246,8 @@ public class BuffController : MonoBehaviour
         return null;
     }
 
+    // 更新剩余回合并清理到期状态。
+    // 涉及的调用：BattleEventBus.Publish()。
     void TickDurations()
     {
         bool changed = false;
@@ -274,6 +287,7 @@ public class BuffController : MonoBehaviour
             buff.DisplayName + (buff.stackCount > 1 ? " x" + buff.stackCount : string.Empty));
     }
 
+    // 主要调用：BattleRuntimeContext.RequestTurnQueueRebuild()、whole_speed.RequestTurnQueueRebuild()。
     void RequestQueueRebuildIfSpeed(BuffData data)
     {
         if (data == null || (data.buffType != BuffType.Speed && data.buffType != BuffType.SpeedUp && data.buffType != BuffType.SpeedDown))

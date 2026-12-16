@@ -1,3 +1,4 @@
+// 按效果类型分发结算请求，统一处理伤害、状态、行动进度和鬼火。
 using Unity.Profiling;
 using UnityEngine;
 using Yys.Battle.Core;
@@ -24,6 +25,7 @@ public static class BattleEffectResolver
         LastAfterDamage = null;
     }
 
+    // 统一接收单个效果，用 ResolveInternal 分派到对应的结算分支。
     public static BattleEffectResult Resolve(BattleEffect effect)
     {
         using (ResolveMarker.Auto())
@@ -34,6 +36,8 @@ public static class BattleEffectResolver
         }
     }
 
+    // 根据实际效果类型选择处理函数；伤害和治疗由 BattleDamageService 计算。
+    // 涉及的调用：BattleDamageService.ResolveDamage()、BattleDamageService.ResolveHeal()。
     static BattleEffectResult ResolveInternal(BattleEffect effect)
     {
         if (effect == null) return BattleEffectResult.Failed(null, "Effect is null.");
@@ -51,6 +55,8 @@ public static class BattleEffectResolver
         return BattleEffectResult.Failed(effect, "Unsupported effect type: " + effect.EffectType);
     }
 
+    // 查找或创建目标的状态组件，尝试附加状态并通知监听者。
+    // 涉及的调用：BuffController.AddBuff()、BattleEventBus.Publish()。
     static BattleEffectResult ResolveApplyBuff(ApplyBuffBattleEffect effect)
     {
         if (effect.Target == null || !effect.Target.IsAlive || effect.Buff == null)
@@ -61,6 +67,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, appliedValue: 1);
     }
 
+    // 修正速度并请求重建后续行动顺序。
+    // 涉及的调用：BattleRuntimeContext.RequestTurnQueueRebuild()。
     static BattleEffectResult ResolveSpeed(SpeedModifierBattleEffect effect)
     {
         if (effect.Target == null || !effect.Target.IsAlive)
@@ -72,6 +80,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, Mathf.RoundToInt(effect.Value), applied);
     }
 
+    // 调整单位在行动条上的进度，发布变化事件。
+    // 涉及的调用：BattleRuntimeContext.AdjustTurnProgress()、BattleEventBus.Publish()。
     static BattleEffectResult ResolveTurnProgress(TurnProgressBattleEffect effect)
     {
         bool changed = effect.Target != null && BattleRuntimeContext.Current != null &&
@@ -80,6 +90,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, changed, appliedValue: changed ? 1 : 0);
     }
 
+    // 修改当前一方的鬼火并记录实际增减量。
+    // 涉及的调用：BattleRuntimeContext.GetFireModel()、BattleFireModel.Modify()。
     static BattleEffectResult ResolveFire(ModifyFireBattleEffect effect)
     {
         Yys.Battle.Core.BattleFireModel fire = BattleRuntimeContext.Current?.GetFireModel(effect.Source);
@@ -91,6 +103,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, Mathf.RoundToInt(effect.Value), after - before);
     }
 
+    // 把护盾作为状态附到目标，供后续伤害抵扣。
+    // 涉及的调用：BuffController.AddBuff()、BattleEventBus.Publish()。
     static BattleEffectResult ResolveShield(ShieldBattleEffect effect)
     {
         if (effect.Target == null || !effect.Target.IsAlive || effect.ShieldBuff == null)
@@ -102,6 +116,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, amount, amount);
     }
 
+    // 移除符合条件的状态并返回实际移除数。
+    // 涉及的调用：BuffController.Dispel()、BattleEventBus.Publish()。
     static BattleEffectResult ResolveDispel(DispelBattleEffect effect)
     {
         BuffController controller = effect.Target == null ? null : effect.Target.GetComponent<BuffController>();
@@ -110,6 +126,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, effect.MaxCount, removed);
     }
 
+    // 恢复阵亡角色的生命和显示，再更新行动队列。
+    // 涉及的调用：Shikimanager.Revive()、BattleRuntimeContext.RefreshTurnQueue()。
     static BattleEffectResult ResolveRevive(ReviveBattleEffect effect)
     {
         if (effect.Target == null || effect.Target.IsAlive)
@@ -122,6 +140,7 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, hp, hp);
     }
 
+    // 将多段效果拆为多次结算，逐段处理目标状态。
     static BattleEffectResult ResolveMultiHit(MultiHitDamageBattleEffect effect)
     {
         if (effect.Target == null || !effect.Target.IsAlive)
@@ -143,6 +162,8 @@ public static class BattleEffectResolver
         return new BattleEffectResult(effect, true, total, applied, absorbed);
     }
 
+    // 选出协战角色并把后续动作交给反应队列。
+    // 涉及的调用：BattleTriggerDispatcher.SelectRandomAssistant()、BattleSkillRules.GetEligibleTargets()。
     static BattleEffectResult ResolveAssist(AssistAttackBattleEffect effect)
     {
         if (effect.Source == null || effect.Target == null || !effect.Target.IsAlive)
