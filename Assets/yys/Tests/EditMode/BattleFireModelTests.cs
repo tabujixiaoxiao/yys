@@ -9,6 +9,7 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void StartsAtFourOfEight()
         {
+            // model：关联的数据模型或表现对象。
             BattleFireModel model = new BattleFireModel();
 
             Assert.That(model.CurrentFire, Is.EqualTo(4));
@@ -20,6 +21,7 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void SpendingRejectsInsufficientFire()
         {
+            // model：关联的数据模型或表现对象。
             BattleFireModel model = new BattleFireModel();
 
             Assert.That(model.TrySpend(3), Is.True);
@@ -32,9 +34,11 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void FiveAllyTurnsRecoverThreeFire()
         {
+            // model：关联的数据模型或表现对象。
             BattleFireModel model = new BattleFireModel();
             model.TrySpend(4);
 
+            // i：本轮遍历的下标。
             for (int i = 0; i < 4; i++)
             {
                 Assert.That(model.CompleteAllyTurn(), Is.Zero);
@@ -49,8 +53,10 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void RecoveryDoesNotExceedMaximum()
         {
+            // model：关联的数据模型或表现对象。
             BattleFireModel model = new BattleFireModel();
 
+            // i：本轮遍历的下标。
             for (int i = 0; i < 10; i++)
             {
                 model.CompleteAllyTurn();

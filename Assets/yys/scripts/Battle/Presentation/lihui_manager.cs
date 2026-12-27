@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class lihui_manager : MonoBehaviour
 {
+    // 绑定点击行为的按钮。
     public Button btn;
 
     void OnEnable()
@@ -29,6 +30,7 @@ public class lihui_manager : MonoBehaviour
             return;
         }
 
+        // image：当前操作的图片组件。
         Image image = btn.GetComponent<Image>();
         if (image != null)
         {

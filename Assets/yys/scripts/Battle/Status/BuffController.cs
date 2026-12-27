@@ -6,12 +6,17 @@ using Yys.Battle.Core;
 
 public class BuffController : MonoBehaviour
 {
+    // 事件 BuffsChanged：状态列表变化后通知界面更新。
     public static event Action<BuffController> BuffsChanged;
 
+    // 持有这项状态或被动的角色，可能与施加者不同。
     public Shikimanager owner;
+    // 角色身上尚未移除的状态实例。
     public List<ActiveBuff> activeBuffs = new List<ActiveBuff>();
 
+    // 角色身上尚未移除的状态实例。
     public IReadOnlyList<ActiveBuff> ActiveBuffs => activeBuffs;
+    // 回合开始事件的订阅句柄。
     static IDisposable turnStartSubscription;
 
     // 主要调用：BattleEventBus.Subscribe()。
@@ -25,7 +30,10 @@ public class BuffController : MonoBehaviour
     static void OnTurnStart(TurnStartEvent battleEvent)
     {
         if (battleEvent == null || battleEvent.Actor == null) return;
+        // controller：接收本次操作的控制组件。
         BuffController controller = battleEvent.Actor.GetComponent<BuffController>();
+        // 这个回调在 StartTurn 发布事件时执行。用 &= 保留之前的禁止行动结果，即使本次返回 true 也不能把已有的 false 改回 true。
+        // 状态机稍后在 ResolveTurnStartBuffs 读取同一事件的 CanAct，被控制的单位会跳过选技能，直接走回合收尾。
         if (controller != null) battleEvent.CanAct &= controller.HandleTurnStart();
     }
 
@@ -50,9 +58,11 @@ public class BuffController : MonoBehaviour
             return;
         }
 
+        // existing：已经存在、可检查或复用的项。
         ActiveBuff existing = FindBuff(data);
         if (existing == null)
         {
+            // created：本次新创建的对象。
             ActiveBuff created = new ActiveBuff(data, source, owner, valueOverride);
             activeBuffs.Add(created);
             LogApplied(created, false);
@@ -66,6 +76,7 @@ public class BuffController : MonoBehaviour
         existing.data = data;
         existing.source = source;
         existing.target = owner;
+        // incomingValue：新施加状态带来的数值。
         int incomingValue = valueOverride > 0 ? valueOverride : data.value;
         switch (data.stackPolicy)
         {
@@ -105,15 +116,19 @@ public class BuffController : MonoBehaviour
     // 涉及的调用：BattleEventBus.Publish()。
     public int AbsorbDamage(int incomingDamage)
     {
+        // remaining：经过本轮处理后还剩下的量。
         int remaining = Mathf.Max(0, incomingDamage);
+        // i：从后往前遍历时使用的下标。
         for (int i = activeBuffs.Count - 1; i >= 0 && remaining > 0; i--)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null || buff.data.buffType != BuffType.Shield || buff.shieldRemaining <= 0)
             {
                 continue;
             }
 
+            // absorbed：这次由护盾抵消的伤害。
             int absorbed = Mathf.Min(remaining, buff.shieldRemaining);
             remaining -= absorbed;
             buff.shieldRemaining -= absorbed;
@@ -136,9 +151,12 @@ public class BuffController : MonoBehaviour
     // 主要调用：BattleEventBus.Publish()。
     public int Dispel(bool removeDebuffs, int maxCount)
     {
+        // removed：本次移除的内容或数量。
         int removed = 0;
+        // i：从后往前遍历时使用的下标。
         for (int i = activeBuffs.Count - 1; i >= 0 && removed < Mathf.Max(1, maxCount); i--)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null || !buff.data.dispellable || buff.data.isDebuff != removeDebuffs)
             {
@@ -161,9 +179,12 @@ public class BuffController : MonoBehaviour
 
     public int GetSpeedModifier()
     {
+        // modifier：累计计算的属性修正。
         int modifier = 0;
+        // i：遍历 activeBuffs 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < activeBuffs.Count; i++)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null)
             {
@@ -196,9 +217,12 @@ public class BuffController : MonoBehaviour
             return false;
         }
 
+        // canAct：控制状态处理后角色是否还能行动。
         bool canAct = true;
+        // i：从后往前遍历时使用的下标。
         for (int i = activeBuffs.Count - 1; i >= 0; i--)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null)
             {
@@ -229,14 +253,17 @@ public class BuffController : MonoBehaviour
 
     ActiveBuff FindBuff(BuffData data)
     {
+        // i：遍历 activeBuffs 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < activeBuffs.Count; i++)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null)
             {
                 continue;
             }
 
+            // sameId：是否与已有配置的编号相同。
             bool sameId = !string.IsNullOrEmpty(data.buffId) && data.buffId == buff.data.buffId;
             if (sameId || (string.IsNullOrEmpty(data.buffId) && buff.data.buffType == data.buffType))
             {
@@ -250,9 +277,12 @@ public class BuffController : MonoBehaviour
     // 涉及的调用：BattleEventBus.Publish()。
     void TickDurations()
     {
+        // changed：记录变化或通知订阅者刷新。
         bool changed = false;
+        // i：从后往前遍历时使用的下标。
         for (int i = activeBuffs.Count - 1; i >= 0; i--)
         {
+            // buff：本次处理的状态或状态配置。
             ActiveBuff buff = activeBuffs[i];
             if (buff == null || buff.data == null)
             {
@@ -281,6 +311,7 @@ public class BuffController : MonoBehaviour
 
     void LogApplied(ActiveBuff buff, bool refreshed)
     {
+        // action：当前执行或读取的操作。
         string action = refreshed ? "刷新状态：" : "获得状态：";
         BattleLogUI.Log(owner.GetDisplayName() + " " + action + buff.DisplayName);
         BattleEventLog.Record(BattleEventType.BuffApplied, buff.source, owner, null, buff.value,

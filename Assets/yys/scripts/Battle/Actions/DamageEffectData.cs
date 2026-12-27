@@ -3,7 +3,9 @@ using UnityEngine;
 
 public sealed class DamageEffectData : SkillEffectData
 {
+    // 这项配置或操作使用的数量。
     [Min(0)] public int amount;
+    // 基础数值参与结算时使用的倍率。
     [Min(0f)] public float multiplier = 1f;
 
     // 主要调用：BattleEffectResolver.Resolve()。

@@ -6,18 +6,28 @@ using System.Collections.Generic;
 
 public class ShikisSceneSetup : MonoBehaviour
 {
+    // 头像按钮默认间距。
     const float DefaultAvatarSpacing = 120f;
 
+    // 承载当前界面控件的画布。
     [Header("Scene References")]
     public Canvas canvas;
+    // 角色页面的背景。
     public GameObject shikisBackground;
+    // 角色页面可展开的装备面板。
     public GameObject weaponPanel;
+    // 展开装备面板的按钮。
     public Button openWeaponPanelButton;
+    // 关闭装备面板的按钮。
     public Button closeWeaponPanelButton;
+    // 放置各个角色头像的父节点。
     public Transform avatarListParent;
+    // 复制生成头像按钮的模板。
     public Button avatarButtonTemplate;
+    // 显示选中角色立绘的组件。
     public Image selectedPortraitImage;
 
+    // 当前选中角色的基础配置。
     shikigamiDatas selectedShikiData;
 
     void Awake()
@@ -37,6 +47,7 @@ public class ShikisSceneSetup : MonoBehaviour
             return;
         }
 
+        // scaler：按屏幕分辨率缩放界面的组件。
         CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
         if (scaler == null)
         {
@@ -74,6 +85,7 @@ public class ShikisSceneSetup : MonoBehaviour
         ClearGeneratedAvatarButtons();
         avatarButtonTemplate.gameObject.SetActive(false);
 
+        // allShikis：可供查询的全部角色配置。
         List<shikigamiDatas> allShikis = ShikiDataRepository.GetAll();
         if (allShikis.Count == 0)
         {
@@ -82,16 +94,21 @@ public class ShikisSceneSetup : MonoBehaviour
             return;
         }
 
+        // selectedFirstValidShiki：是否已完成首次有效角色的默认选中。
         bool selectedFirstValidShiki = false;
+        // visibleIndex：跳过不可用项后的显示序号。
         int visibleIndex = 0;
+        // i：遍历 allShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < allShikis.Count; i++)
         {
+            // shikiData：角色的基础配置。
             shikigamiDatas shikiData = allShikis[i];
             if (shikiData == null)
             {
                 continue;
             }
 
+            // avatarButton：点击切换角色的头像按钮。
             Button avatarButton = CreateAvatarButton(shikiData, visibleIndex);
             if (avatarButton == null)
             {
@@ -115,8 +132,10 @@ public class ShikisSceneSetup : MonoBehaviour
 
     void ClearGeneratedAvatarButtons()
     {
+        // i：从后往前遍历时使用的下标。
         for (int i = avatarListParent.childCount - 1; i >= 0; i--)
         {
+            // child：当前遍历的子节点。
             Transform child = avatarListParent.GetChild(i);
             if (child == avatarButtonTemplate.transform)
             {
@@ -129,12 +148,14 @@ public class ShikisSceneSetup : MonoBehaviour
 
     Button CreateAvatarButton(shikigamiDatas shikiData, int visibleIndex)
     {
+        // avatarButton：点击切换角色的头像按钮。
         Button avatarButton = Instantiate(avatarButtonTemplate, avatarListParent);
         avatarButton.name = "AvatarButton_" + shikiData.shikigamiId;
         avatarButton.gameObject.SetActive(true);
         avatarButton.onClick.RemoveAllListeners();
         avatarButton.onClick.AddListener(() => SelectShiki(shikiData));
 
+        // avatarImage：头像按钮上的角色图标。
         Image avatarImage = avatarButton.GetComponent<Image>();
         if (avatarImage != null)
         {
@@ -158,6 +179,7 @@ public class ShikisSceneSetup : MonoBehaviour
             return;
         }
 
+        // rectTransform：用于设置锚点、尺寸和坐标的组件。
         RectTransform rectTransform = avatarButton.GetComponent<RectTransform>();
         if (rectTransform == null)
         {
@@ -180,6 +202,7 @@ public class ShikisSceneSetup : MonoBehaviour
         selectedShikiData = shikiData;
         if (selectedPortraitImage == null) return;
 
+        // portrait：选中角色的立绘。
         Sprite portrait = shikiData.lihui != null ? shikiData.lihui : shikiData.icon;
         selectedPortraitImage.sprite = portrait;
         FitPortraitToViewport(portrait);
@@ -198,6 +221,7 @@ public class ShikisSceneSetup : MonoBehaviour
             return;
         }
 
+        // fitter：让容器尺寸跟随内容变化的组件。
         AspectRatioFitter fitter = selectedPortraitImage.GetComponent<AspectRatioFitter>();
         if (fitter == null || portrait == null || portrait.rect.height <= 0f)
         {
@@ -267,7 +291,9 @@ public class ShikisSceneSetup : MonoBehaviour
             return;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = PlayerSaveManager.Load();
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = PlayerSaveManager.FindFirstOwnedShikiByShikigamiId(
             saveData,
             selectedShikiData.shikigamiId);

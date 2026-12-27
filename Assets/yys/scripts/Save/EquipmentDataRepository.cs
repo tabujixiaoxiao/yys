@@ -16,6 +16,7 @@ public static class EquipmentDataRepository
     public static List<EquipmentData> GetAll()
     {
         EnsureLoaded();
+        // result：当前方法要返回或进一步检查的结果。
         var result = new List<EquipmentData>(GameDataService.GetAllEquipments());
         result.Sort((left, right) => string.Compare(left == null ? "" : left.equipmentId,
             right == null ? "" : right.equipmentId, StringComparison.Ordinal));

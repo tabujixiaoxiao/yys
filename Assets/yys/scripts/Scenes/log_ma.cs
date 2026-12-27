@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class log_ma : MonoBehaviour
 {
+    // 控制当前流程是否继续的标记。
     public bool flag = false;
 
     void Start()
@@ -20,6 +21,7 @@ public class log_ma : MonoBehaviour
         flag = true;
         if (flag)
         {
+            // 【主线 1 · 登录】点击后先写入主界面场景名。下面加载的是过渡页，真正切到 main_scenes 的位置在 curvalue.cs。
             curvalue.nextSceneName = "main_scenes";
             SceneManager.LoadScene("qiehuan_scenes");
         }

@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class main_ui_man : MonoBehaviour
 {
     // 记录是否点击了地图入口。
+    // 控制当前流程是否继续的标记。
     public bool flag = false;
     void Start()
     {
@@ -20,6 +21,7 @@ public class main_ui_man : MonoBehaviour
         flag = true;
         if (flag)
         {
+            // 【主线 2 · 进入地图】沿着登录页相同的过渡流程进入 map_scenes。之后要等玩家点关卡，再看 StageSelectionService.EnterTeamSelection。
             curvalue.nextSceneName = "map_scenes";
             SceneManager.LoadScene("qiehuan_scenes");
         }

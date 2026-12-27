@@ -5,6 +5,7 @@ using UnityEngine;
 [CustomEditor(typeof(SkillData))]
 public class SkillDataEditor : Editor
 {
+    // 编辑器通过此序列化属性修改技能效果列表。
     SerializedProperty effectsProperty;
 
     void OnEnable()
@@ -19,6 +20,7 @@ public class SkillDataEditor : Editor
         DrawPropertiesExcluding(serializedObject, "m_Script", "effects");
         serializedObject.ApplyModifiedProperties();
 
+        // skill：本次使用的技能配置，决定消耗、目标和要执行的效果。
         SkillData skill = (SkillData)target;
         EditorGUILayout.Space(8f);
         EditorGUILayout.LabelField("Effect Pipeline", EditorStyles.boldLabel);
@@ -32,9 +34,12 @@ public class SkillDataEditor : Editor
             }
         }
 
+        // i：本轮遍历的下标。
         for (int i = 0; i < effectsProperty.arraySize; i++)
         {
+            // element：当前编辑的列表元素。
             SerializedProperty element = effectsProperty.GetArrayElementAtIndex(i);
+            // effect：当前要解析或记录的单项效果。
             SkillEffectData effect = element.objectReferenceValue as SkillEffectData;
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.BeginHorizontal();
@@ -55,6 +60,7 @@ public class SkillDataEditor : Editor
 
             if (effect != null)
             {
+                // effectEditor：绘制单项效果配置的编辑器。
                 Editor effectEditor = CreateEditor(effect);
                 effectEditor.OnInspectorGUI();
                 DestroyImmediate(effectEditor);
@@ -71,6 +77,7 @@ public class SkillDataEditor : Editor
     static void Move(SkillData skill, int from, int to)
     {
         Undo.RecordObject(skill, "Reorder Skill Effect");
+        // value：本次操作携带的数值，含义由所属事件或配置决定。
         SkillEffectData value = skill.effects[from];
         skill.effects.RemoveAt(from);
         skill.effects.Insert(to, value);
@@ -79,6 +86,7 @@ public class SkillDataEditor : Editor
 
     static void ShowAddMenu(SkillData skill)
     {
+        // menu：用于选择效果类型的菜单。
         GenericMenu menu = new GenericMenu();
         menu.AddItem(new GUIContent("Damage"), false, () => Add<DamageEffectData>(skill, "Damage"));
         menu.AddItem(new GUIContent("Heal"), false, () => Add<HealEffectData>(skill, "Heal"));

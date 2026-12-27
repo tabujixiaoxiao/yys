@@ -4,8 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoadButton : MonoBehaviour
 {
+    // 按钮准备打开的场景。
     public string sceneName = "Shikis";
+    // 切换前是否先进入过渡页。
     public bool useTransitionScene;
+    // 用于显示加载进度的场景。
     public string transitionSceneName = "qiehuan_scenes";
 
     // 主要调用：LingyinSceneContext.OpenFromMain()、SceneManager.LoadScene()。

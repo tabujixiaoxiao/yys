@@ -5,12 +5,19 @@ using System.Collections.Generic;
 [Serializable]
 public sealed class BattleReplayEventRecord
 {
+    // 用于区分事件类别，决定记录或分发方式。
     public BattleEventType eventType;
+    // 当前或记录发生时的回合编号。
     public int turnNumber;
+    // 行动者的单位 ID。
     public int actorId;
+    // 目标单位的 ID。
     public int targetId;
+    // 本次操作携带的数值，含义由所属事件或配置决定。
     public int value;
+    // 技能显示名。
     public string skillName;
+    // 日志或验证结果的补充说明。
     public string details;
 
     public static BattleReplayEventRecord From(BattleEventRecord source)
@@ -31,8 +38,11 @@ public sealed class BattleReplayEventRecord
 [Serializable]
 public sealed class BattleReplayComparisonResult
 {
+    // 回放结果与原记录是否一致。
     public bool matched;
+    // 首个不一致事件的下标。
     public int firstMismatchIndex = -1;
+    // 用于反馈结果或失败原因的文字。
     public string message;
 }
 
@@ -48,7 +58,9 @@ public static class BattleReplayComparer
             return Mismatch(-1, "Result mismatch: expected allyVictory=" + expected.allyVictory +
                 ", got " + actual.allyVictory + ".");
 
+        // left：参与比较的左侧对象。
         IReadOnlyList<BattleReplayEventRecord> left = expected.events ?? new List<BattleReplayEventRecord>();
+        // right：参与比较的右侧对象。
         IReadOnlyList<BattleReplayEventRecord> right = actual.events ?? new List<BattleReplayEventRecord>();
         if (expected.version < 2 || left.Count == 0)
         {
@@ -61,10 +73,14 @@ public static class BattleReplayComparer
                 message = "Legacy replay matched result and event hash. Event-by-event comparison requires replay v2."
             };
         }
+        // common：两组记录都具备、可逐项比较的长度。
         int common = Math.Min(left.Count, right.Count);
+        // i：本轮遍历的下标。
         for (int i = 0; i < common; i++)
         {
+            // a：原记录在当前位置的事件。
             BattleReplayEventRecord a = left[i];
+            // b：本次重放在相同位置产生的事件。
             BattleReplayEventRecord b = right[i];
             if (Same(a, b)) continue;
             return Mismatch(i, "Event mismatch at index " + i + ": expected " + Describe(a) +

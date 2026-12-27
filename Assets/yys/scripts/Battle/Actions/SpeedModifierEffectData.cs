@@ -3,6 +3,7 @@ using UnityEngine;
 
 public sealed class SpeedModifierEffectData : SkillEffectData
 {
+    // 本次速度的增减量。
     public int speedDelta;
 
     // 主要调用：BattleEffectResolver.Resolve()。

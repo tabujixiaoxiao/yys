@@ -3,6 +3,7 @@ using UnityEngine;
 
 public sealed class TurnProgressEffectData : SkillEffectData
 {
+    // 本次对行动进度施加的偏移。
     [Range(-1f, 1f)] public float progressDelta;
 
     // 主要调用：BattleEffectResolver.Resolve()。

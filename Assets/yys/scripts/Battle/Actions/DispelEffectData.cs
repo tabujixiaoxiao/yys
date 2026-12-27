@@ -3,7 +3,9 @@ using UnityEngine;
 
 public sealed class DispelEffectData : SkillEffectData
 {
+    // 控制驱散时是否移除减益。
     public bool removeDebuffs = true;
+    // 单次允许处理的数量上限。
     [Min(1)] public int maxCount = 1;
 
     // 主要调用：BattleEffectResolver.Resolve()。

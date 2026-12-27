@@ -3,6 +3,7 @@ using UnityEngine;
 
 public sealed class ReviveEffectData : SkillEffectData
 {
+    // 以最大生命为基准的比例。
     [Range(0.01f, 1f)] public float maxHpRatio = 0.3f;
 
     // 主要调用：BattleEffectResolver.Resolve()。

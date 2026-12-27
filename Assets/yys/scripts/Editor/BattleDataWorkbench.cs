@@ -8,11 +8,17 @@ public class BattleDataWorkbench : EditorWindow
 {
     enum Tab { Shikigami, Skills, Buffs, Passives, Validation }
 
+    // 工作台当前打开的页签。
     Tab tab;
+    // 过滤资产列表的关键词。
     string search = string.Empty;
+    // 列表区域的滚动位置。
     Vector2 listScroll;
+    // 详情区域的滚动位置。
     Vector2 detailScroll;
+    // 当前选中的项或选中状态。
     UnityEngine.Object selected;
+    // 校验发现的问题集合。
     List<BattleDataIssue> issues = new List<BattleDataIssue>();
 
     [MenuItem("YYS/Battle Data/Workbench")]
@@ -49,8 +55,10 @@ public class BattleDataWorkbench : EditorWindow
         listScroll = EditorGUILayout.BeginScrollView(listScroll);
         if (tab == Tab.Validation)
         {
+            // i：遍历 issues 时的下标，从当前位置取出本轮要处理的元素。
             for (int i = 0; i < issues.Count; i++)
             {
+                // issue：当前展示或处理的校验问题。
                 BattleDataIssue issue = issues[i];
                 if (!Matches(issue.Asset == null ? issue.Message : issue.Asset.name)) continue;
                 if (GUILayout.Button(issue.ToString(), EditorStyles.miniButton)) selected = issue.Asset;
@@ -58,6 +66,7 @@ public class BattleDataWorkbench : EditorWindow
         }
         else
         {
+            // asset：被检查的资源对象。
             foreach (UnityEngine.Object asset in GetAssetsForTab())
             {
                 if (asset != null && Matches(asset.name) && GUILayout.Button(asset.name, selected == asset ? EditorStyles.miniButtonMid : EditorStyles.miniButton))
@@ -81,6 +90,7 @@ public class BattleDataWorkbench : EditorWindow
         else
         {
             EditorGUILayout.ObjectField("Asset", selected, selected.GetType(), false);
+            // editor：为选中对象创建的编辑器。
             Editor editor = Editor.CreateEditor(selected);
             editor.OnInspectorGUI();
             DestroyImmediate(editor);

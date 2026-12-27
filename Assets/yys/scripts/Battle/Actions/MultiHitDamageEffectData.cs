@@ -3,7 +3,9 @@ using UnityEngine;
 
 public sealed class MultiHitDamageEffectData : SkillEffectData
 {
+    // 多段攻击要分配的总伤害。
     [Min(0)] public int totalDamage = 30;
+    // 一次技能要结算的命中段数。
     [Min(1)] public int hitCount = 3;
 
     // 主要调用：BattleEffectResolver.Resolve()。

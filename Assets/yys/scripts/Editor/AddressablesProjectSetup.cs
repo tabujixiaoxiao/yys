@@ -12,9 +12,13 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class AddressablesProjectSetup
 {
+    // Addressables 游戏数据分组名。
     const string GameDataGroupName = "GameData";
+    // 图片资源分组名。
     const string VisualGroupName = "BattleVisuals";
+    // 批量加载配置的标签。
     const string GameDataLabel = "game-data";
+    // 批量定位美术资源的标签。
     const string VisualLabel = "battle-visual";
 
     static AddressablesProjectSetup()
@@ -27,6 +31,7 @@ public static class AddressablesProjectSetup
     {
         if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) return;
 
+        // settings：当前 Addressables 项目的设置。
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
         if (settings == null)
         {
@@ -48,7 +53,9 @@ public static class AddressablesProjectSetup
 
         settings.AddLabel(GameDataLabel);
         settings.AddLabel(VisualLabel);
+        // gameDataGroup：存放游戏配置的资源组。
         AddressableAssetGroup gameDataGroup = GetOrCreateGroup(settings, GameDataGroupName);
+        // visualGroup：存放图片的资源组。
         AddressableAssetGroup visualGroup = GetOrCreateGroup(settings, VisualGroupName);
 
         AddFolderAssets(settings, gameDataGroup, "Assets/yys/GameData", GameDataLabel);
@@ -64,6 +71,7 @@ public static class AddressablesProjectSetup
     public static void BuildPlayerContent()
     {
         Configure();
+        // settings：当前 Addressables 项目的设置。
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
         if (settings == null)
         {
@@ -76,7 +84,9 @@ public static class AddressablesProjectSetup
             return;
         }
 
+        // input：接收输入的控件。
         var input = new AddressablesDataBuilderInput(settings);
+        // result：当前方法要返回或进一步检查的结果。
         AddressablesPlayerBuildResult result =
             settings.ActivePlayerDataBuilder.BuildData<AddressablesPlayerBuildResult>(input);
         if (!string.IsNullOrEmpty(result.Error))
@@ -97,6 +107,7 @@ public static class AddressablesProjectSetup
 
     public static void ValidateLifecycleBatch()
     {
+        // passed：当前检查是否通过。
         bool passed = ValidateLifecycleSynchronously();
         EditorApplication.Exit(passed ? 0 : 1);
     }
@@ -107,6 +118,7 @@ public static class AddressablesProjectSetup
         GameDataService.Release();
         try
         {
+            // i：本轮遍历的下标。
             for (int i = 0; i < 10; i++)
             {
                 if (!GameDataService.EnsureInitializedSync() ||
@@ -126,6 +138,7 @@ public static class AddressablesProjectSetup
             Debug.Log("Addressables batch lifecycle validation passed: 10 initialize/release cycles, 0 leaked handles.");
             return true;
         }
+        // exception：当前捕获的异常。
         catch (System.Exception exception)
         {
             Debug.LogError("Addressables batch lifecycle validation failed: " + exception);
@@ -143,6 +156,7 @@ public static class AddressablesProjectSetup
         GameDataService.Release();
         try
         {
+            // i：本轮遍历的下标。
             for (int i = 0; i < 10; i++)
             {
                 await GameDataService.InitializeAsync();
@@ -155,12 +169,14 @@ public static class AddressablesProjectSetup
             }
 
             await GameDataService.InitializeAsync();
+            // missing：待补齐或报告的缺失项。
             Sprite missing = await GameDataService.LoadSpriteAsync("BattleVisuals/DefinitelyMissingSprite");
             if (missing != null || GameDataService.ActiveHandleCount != 2)
                 throw new System.InvalidOperationException("Failed visual load leaked an Addressables handle.");
             Debug.Log("Addressables lifecycle validation passed: 10 initialize/release cycles, 0 leaked handles, failure fallback clean.");
             return true;
         }
+        // exception：当前捕获的异常。
         catch (System.Exception exception)
         {
             Debug.LogError("Addressables lifecycle validation failed: " + exception);
@@ -174,10 +190,12 @@ public static class AddressablesProjectSetup
 
     static AddressableAssetGroup GetOrCreateGroup(AddressableAssetSettings settings, string name)
     {
+        // group：当前要检查的资源分组。
         AddressableAssetGroup group = settings.FindGroup(name);
         if (group != null) return group;
         group = settings.CreateGroup(name, false, false, true, null,
             typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
+        // schema：控制资源打包方式的分组配置。
         BundledAssetGroupSchema schema = group.GetSchema<BundledAssetGroupSchema>();
         if (schema != null)
         {
@@ -194,11 +212,15 @@ public static class AddressablesProjectSetup
         string label)
     {
         if (!AssetDatabase.IsValidFolder(root)) return;
+        // guids：搜索得到的资源唯一标识集合。
         string[] guids = AssetDatabase.FindAssets(string.Empty, new[] { root });
+        // i：遍历 guids 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < guids.Length; i++)
         {
+            // path：读取或保存对象的位置。
             string path = AssetDatabase.GUIDToAssetPath(guids[i]);
             if (AssetDatabase.IsValidFolder(path)) continue;
+            // entry：当前遍历的条目。
             AddressableAssetEntry entry = settings.CreateOrMoveEntry(guids[i], group, false, false);
             entry.address = BuildAddress(path, root);
             entry.SetLabel(label, true, true, false);
@@ -208,23 +230,31 @@ public static class AddressablesProjectSetup
     // 主要调用：BattleDataMigrationUtility.FindAssets()。
     static void AddReferencedVisuals(AddressableAssetSettings settings, AddressableAssetGroup group)
     {
+        // visuals：美术资源集合。
         HashSet<Object> visuals = new HashSet<Object>();
+        // shiki：正在读取或显示的角色。
         foreach (shikigamiDatas shiki in BattleDataMigrationUtility.FindAssets<shikigamiDatas>())
         {
             if (shiki.icon != null) visuals.Add(shiki.icon);
             if (shiki.lihui != null) visuals.Add(shiki.lihui);
             if (shiki.shikskill == null) continue;
+            // i：遍历 shiki.shikskill 时的下标，从当前位置取出本轮要处理的元素。
             for (int i = 0; i < shiki.shikskill.Length; i++)
                 if (shiki.shikskill[i] != null && shiki.shikskill[i].icon != null) visuals.Add(shiki.shikskill[i].icon);
         }
+        // buff：本次处理的状态或状态配置。
         foreach (BuffData buff in BattleDataMigrationUtility.FindAssets<BuffData>())
             if (buff.icon != null) visuals.Add(buff.icon);
 
+        // visual：当前对象的显示组件。
         foreach (Object visual in visuals)
         {
+            // path：读取或保存对象的位置。
             string path = AssetDatabase.GetAssetPath(visual);
+            // guid：当前资源在 Unity 中的唯一标识。
             string guid = AssetDatabase.AssetPathToGUID(path);
             if (string.IsNullOrEmpty(guid)) continue;
+            // entry：当前遍历的条目。
             AddressableAssetEntry entry = settings.CreateOrMoveEntry(guid, group, false, false);
             entry.address = "Visual/" + guid;
             entry.SetLabel(VisualLabel, true, true, false);
@@ -233,7 +263,9 @@ public static class AddressablesProjectSetup
 
     static string BuildAddress(string path, string root)
     {
+        // relative：相对资源根目录的路径。
         string relative = path.Substring(root.Length).TrimStart('/');
+        // extension：用于判断文件类型的扩展名。
         string extension = Path.GetExtension(relative);
         return string.IsNullOrEmpty(extension) ? relative : relative.Substring(0, relative.Length - extension.Length);
     }

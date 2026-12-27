@@ -4,16 +4,26 @@ using UnityEngine;
 
 public sealed class ComponentPool<T> where T : Component
 {
+    // 创建新对象时复制的模板。
     readonly T template;
+    // 没有指定父节点时使用的容器。
     readonly Transform defaultParent;
+    // 已经归还、可再次取用的对象。
     readonly Stack<T> available;
 
+    // 实际创建过的对象总数。
     public int CreatedCount { get; private set; }
+    // 从池中请求对象的累计次数。
     public int GetCount { get; private set; }
+    // 其中直接使用已有对象的次数。
     public int ReuseCount { get; private set; }
+    // 对象归还到池中的累计次数。
     public int ReleaseCount { get; private set; }
+    // 目前借出的对象数。
     public int ActiveCount { get; private set; }
+    // 同时借出的对象数达到过的最大值。
     public int PeakActiveCount { get; private set; }
+    // 当前可直接复用的空闲对象数。
     public int AvailableCount => available.Count;
 
     public ComponentPool(T template, Transform defaultParent, int prewarmCount)
@@ -21,8 +31,10 @@ public sealed class ComponentPool<T> where T : Component
         this.template = template;
         this.defaultParent = defaultParent;
         available = new Stack<T>(Mathf.Max(1, prewarmCount));
+        // i：本轮遍历的下标。
         for (int i = 0; i < prewarmCount; i++)
         {
+            // item：当前循环或池操作处理的对象。
             T item = Create();
             Release(item);
         }
@@ -31,7 +43,9 @@ public sealed class ComponentPool<T> where T : Component
     // 优先取出已归还的组件，空闲不足时再创建。
     public T Get(Transform parent = null)
     {
+        // reused：是否从已有对象中复用。
         bool reused = available.Count > 0;
+        // item：当前循环或池操作处理的对象。
         T item = reused ? available.Pop() : Create();
         GetCount++;
         if (reused) ReuseCount++;
@@ -66,6 +80,7 @@ public sealed class ComponentPool<T> where T : Component
 
     T Create()
     {
+        // item：当前循环或池操作处理的对象。
         T item = Object.Instantiate(template, defaultParent);
         item.gameObject.name = template.gameObject.name + "_Pooled";
         item.gameObject.SetActive(false);

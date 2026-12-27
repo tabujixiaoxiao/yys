@@ -10,6 +10,7 @@ namespace Yys.Battle.Core.Tests
     {
         sealed class TestEvent
         {
+            // 本次操作携带的数值，含义由所属事件或配置决定。
             public int Value;
         }
 
@@ -31,6 +32,7 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void Publish_UsesPriorityThenRegistrationOrder()
         {
+            // order：记录监听者实际执行顺序，供断言比较。
             List<int> order = new List<int>();
             BattleEventBus.Subscribe<TestEvent>(_ => order.Add(1), 0);
             BattleEventBus.Subscribe<TestEvent>(_ => order.Add(2), 10);
@@ -45,7 +47,9 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void DisposeAndReset_RemoveSubscriptions()
         {
+            // calls：测试回调被执行的次数。
             int calls = 0;
+            // subscription：用于验证退订是否生效的句柄。
             IDisposable subscription = BattleEventBus.Subscribe<TestEvent>(_ => calls++);
             subscription.Dispose();
             BattleEventBus.Publish(new TestEvent());
@@ -61,7 +65,9 @@ namespace Yys.Battle.Core.Tests
         [Test]
         public void ListenerException_DoesNotStopLaterListeners()
         {
+            // reported：异常回调收集到的结果。
             int reported = 0;
+            // calls：测试回调被执行的次数。
             int calls = 0;
             BattleEventBus.ExceptionSink = _ => reported++;
             BattleEventBus.Subscribe<TestEvent>(_ => throw new InvalidOperationException());

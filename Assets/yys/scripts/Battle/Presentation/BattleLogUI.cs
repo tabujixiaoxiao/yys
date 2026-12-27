@@ -5,14 +5,21 @@ using UnityEngine.UI;
 
 public class BattleLogUI : MonoBehaviour
 {
+    // 供静态入口定位当前组件的引用，使用前注意场景切换可能使对象失效。
     static BattleLogUI instance;
+    // 界面就绪前暂存的战斗消息。
     static readonly Queue<string> pendingLogs = new Queue<string>();
 
+    // 战斗日志面板的根节点。
     public RectTransform logRoot;
+    // 显示战斗日志的文本组件。
     public Text logText;
+    // 日志窗口最多显示的行数。
     public int maxLines = 8;
+    // 日志面板的宽高。
     public Vector2 panelSize = new Vector2(440f, 190f);
 
+    // 当前保留的日志行。
     readonly Queue<string> lines = new Queue<string>();
 
     void Awake()
@@ -79,9 +86,11 @@ public class BattleLogUI : MonoBehaviour
             return;
         }
 
+        // canvas：承载当前界面控件的画布。
         Canvas canvas = FindObjectOfType<Canvas>();
         if (canvas == null)
         {
+            // canvasObject：承载画布组件的节点。
             GameObject canvasObject = new GameObject("BattleLogCanvas");
             canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -89,6 +98,7 @@ public class BattleLogUI : MonoBehaviour
             canvasObject.AddComponent<GraphicRaycaster>();
         }
 
+        // panelObject：面板所在的节点。
         GameObject panelObject = new GameObject("BattleLogPanel");
         panelObject.transform.SetParent(canvas.transform, false);
         logRoot = panelObject.AddComponent<RectTransform>();
@@ -98,12 +108,15 @@ public class BattleLogUI : MonoBehaviour
         logRoot.anchoredPosition = new Vector2(-18f, -18f);
         logRoot.sizeDelta = panelSize;
 
+        // panelImage：面板的背景图片。
         Image panelImage = panelObject.AddComponent<Image>();
         panelImage.color = new Color(0f, 0f, 0f, 0.42f);
         panelImage.raycastTarget = false;
 
+        // textObject：挂载文字组件的节点。
         GameObject textObject = new GameObject("BattleLogText");
         textObject.transform.SetParent(panelObject.transform, false);
+        // textTransform：用于设置文字布局的变换组件。
         RectTransform textTransform = textObject.AddComponent<RectTransform>();
         textTransform.anchorMin = Vector2.zero;
         textTransform.anchorMax = Vector2.one;

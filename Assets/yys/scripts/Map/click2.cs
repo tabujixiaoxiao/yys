@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class click2 : MonoBehaviour
 {
+    // 地图按钮绑定的关卡配置。
     public StageData stageData;
 
     // 主要调用：StageSelectionService.EnterTeamSelection()。

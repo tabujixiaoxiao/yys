@@ -24,7 +24,9 @@ public static class BattleSkillRules
     // 主要调用：BattleFireModel.CanSpend()。
     public static bool CanPayCost(Shikimanager actor, SkillData skill, int skillIndex)
     {
+        // cost：施放技能要消耗的鬼火。
         int cost = GetEffectiveCost(skill, skillIndex);
+        // fire：当前使用的鬼火模型。
         BattleFireModel fire = GetFireModel(actor);
         return cost <= 0 || (fire != null && fire.CanSpend(cost));
     }
@@ -33,13 +35,16 @@ public static class BattleSkillRules
     // 涉及的调用：skilldata.cs 中的 SkillData.GetRangeKey()、BattleRuntimeContext.GetLivingUnits()。
     public static List<Shikimanager> GetEligibleTargets(Shikimanager actor, SkillData skill)
     {
+        // result：当前方法要返回或进一步检查的结果。
         List<Shikimanager> result = new List<Shikimanager>();
+        // context：当前这局的运行数据入口，可查询参战单位、行动顺序和双方鬼火。
         BattleRuntimeContext context = BattleRuntimeContext.Current;
         if (actor == null || skill == null || context == null)
         {
             return result;
         }
 
+        // range：技能选择目标的范围。
         string range = skill.GetRangeKey();
         if (range == "Self")
         {
@@ -50,10 +55,13 @@ public static class BattleSkillRules
             return result;
         }
 
+        // canTargetDefeated：技能是否允许选择已倒下的单位。
         bool canTargetDefeated = HasEffect<ReviveEffectData>(skill);
+        // units：参与当前流程的单位集合。
         IEnumerable<Shikimanager> units = canTargetDefeated
             ? context.Units.Values
             : context.GetLivingUnits();
+        // target：当前操作指向的目标。
         foreach (Shikimanager target in units)
         {
             if (target == null || (!target.IsAlive && !canTargetDefeated))
@@ -74,6 +82,7 @@ public static class BattleSkillRules
     static bool HasEffect<T>(SkillData skill) where T : SkillEffectData
     {
         if (skill == null || skill.effects == null) return false;
+        // i：遍历 skill.effects 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < skill.effects.Count; i++)
         {
             if (skill.effects[i] is T) return true;
@@ -103,6 +112,7 @@ public static class BattleSkillRules
             return false;
         }
 
+        // eligible：经过条件筛选的可用目标。
         List<Shikimanager> eligible = GetEligibleTargets(request.actor, request.skill);
         if (request.targets.Count == 0)
         {
@@ -110,6 +120,7 @@ public static class BattleSkillRules
             return false;
         }
 
+        // i：遍历 request.targets 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < request.targets.Count; i++)
         {
             if (!eligible.Contains(request.targets[i]))
@@ -119,7 +130,9 @@ public static class BattleSkillRules
             }
         }
 
+        // cost：施放技能要消耗的鬼火。
         int cost = GetEffectiveCost(request.skill, request.skillIndex);
+        // fire：当前使用的鬼火模型。
         BattleFireModel fire = GetFireModel(request.actor);
         if (cost > 0 && (fire == null || !fire.CanSpend(cost)))
         {

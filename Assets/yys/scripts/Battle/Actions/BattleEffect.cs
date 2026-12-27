@@ -18,14 +18,23 @@ public enum BattleEffectType
 
 public abstract class BattleEffect
 {
+    // 操作或效果的来源，用于追踪谁发起了本次处理。
     public Shikimanager Source { get; }
+    // 当前操作指向的目标。
     public Shikimanager Target { get; }
+    // 解析器据此选择具体的效果处理分支。
     public BattleEffectType EffectType { get; }
+    // 本次操作携带的数值，含义由所属事件或配置决定。
     public float Value { get; }
+    // 产生效果的技能配置。
     public SkillData SkillSource { get; }
+    // 产生效果的状态配置。
     public BuffData BuffSource { get; }
+    // 产生效果的被动配置。
     public PassiveData PassiveSource { get; }
+    // 产生效果的原始配置对象。
     public SkillEffectData ConfigSource { get; }
+    // 触发这次被动的原始事件，供效果选择目标和读取触发条件。
     public BattleTriggerEvent TriggerEvent { get; }
 
     protected BattleEffect(
@@ -69,7 +78,9 @@ public sealed class HealBattleEffect : BattleEffect
 
 public sealed class ApplyBuffBattleEffect : BattleEffect
 {
+    // 本次处理的状态或状态配置。
     public BuffData Buff { get; }
+    // 本次效果指定的替代数值。
     public int ValueOverride { get; }
 
     public ApplyBuffBattleEffect(Shikimanager source, Shikimanager target, BuffData buff, int valueOverride = 0,
@@ -107,6 +118,7 @@ public sealed class ModifyFireBattleEffect : BattleEffect
 
 public sealed class ShieldBattleEffect : BattleEffect
 {
+    // 用作护盾的状态配置。
     public BuffData ShieldBuff { get; }
 
     public ShieldBattleEffect(Shikimanager source, Shikimanager target, BuffData shieldBuff, int amount,
@@ -120,7 +132,9 @@ public sealed class ShieldBattleEffect : BattleEffect
 
 public sealed class DispelBattleEffect : BattleEffect
 {
+    // 控制驱散时是否移除减益。
     public bool RemoveDebuffs { get; }
+    // 单次允许处理的数量上限。
     public int MaxCount { get; }
 
     public DispelBattleEffect(Shikimanager source, Shikimanager target, bool removeDebuffs, int maxCount,
@@ -135,6 +149,7 @@ public sealed class DispelBattleEffect : BattleEffect
 
 public sealed class ReviveBattleEffect : BattleEffect
 {
+    // 以最大生命为基准的比例。
     public float MaxHpRatio { get; }
 
     public ReviveBattleEffect(Shikimanager source, Shikimanager target, float maxHpRatio,
@@ -148,6 +163,7 @@ public sealed class ReviveBattleEffect : BattleEffect
 
 public sealed class MultiHitDamageBattleEffect : BattleEffect
 {
+    // 一次技能要结算的命中段数。
     public int HitCount { get; }
 
     public MultiHitDamageBattleEffect(Shikimanager source, Shikimanager target, int totalDamage, int hitCount,

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public sealed class ModifyFireEffectData : SkillEffectData
 {
+    // 本次增加或扣除的鬼火点数。
     public int fireDelta;
 
     // 主要调用：BattleEffectResolver.Resolve()。

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public static class BattleSkillPresentation
 {
+    // 使用专属演出的角色配置编号。
     const string ShowcaseShikiId = "13";
 
     public static float GetDuration(BattleSkillRequest request, float defaultDuration)
@@ -25,6 +26,7 @@ public static class BattleSkillPresentation
 
     public static int GetShowcaseSkillIndex(SkillData skill)
     {
+        // name：用于标识或显示对象的名称。
         string name = skill?.skillName ?? string.Empty;
         if (name.EndsWith("skill1")) return 0;
         if (name.EndsWith("skill2")) return 1;

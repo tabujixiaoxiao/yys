@@ -3,7 +3,9 @@ using UnityEngine;
 
 public sealed class ApplyBuffEffectData : SkillEffectData
 {
+    // 本次处理的状态或状态配置。
     public BuffData buff;
+    // 施加状态时用于命中判定的概率。
     [Range(0f, 1f)] public float hitRate = 1f;
 
     // 主要调用：BattleEffectResolver.Resolve()。

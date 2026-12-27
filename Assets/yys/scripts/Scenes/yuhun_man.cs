@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class yuhun_man : MonoBehaviour
 {
     // 记录是否点击了灵印入口。
+    // 控制当前流程是否继续的标记。
     public bool flag = false;
     void Start()
     {

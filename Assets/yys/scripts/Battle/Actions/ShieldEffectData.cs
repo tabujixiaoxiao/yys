@@ -3,7 +3,9 @@ using UnityEngine;
 
 public sealed class ShieldEffectData : SkillEffectData
 {
+    // 用作护盾的状态配置。
     public BuffData shieldBuff;
+    // 护盾可吸收的伤害额度。
     [Min(1)] public int shieldAmount = 30;
 
     // 主要调用：BattleEffectResolver.Resolve()。

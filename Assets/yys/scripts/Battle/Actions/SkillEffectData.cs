@@ -13,8 +13,10 @@ public enum EffectTargetMode
 
 public abstract class SkillEffectData : ScriptableObject
 {
+    // 同一技能内的效果排序值，较小的先执行。
     [Tooltip("Lower values resolve first.")]
     public int executionOrder;
+    // 决定本项效果从谁身上取目标。
     public EffectTargetMode targetMode = EffectTargetMode.SelectedTargets;
 
     public abstract void Resolve(BattleEffectContext context);

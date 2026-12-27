@@ -6,18 +6,26 @@ using UnityEngine;
 
 public static class PlayerSaveManager
 {
+    // 本地存档使用的文件名。
     const string SaveFileName = "player_save.json";
+    // 当前代码写入的存档格式版本。
     const int CurrentSaveVersion = 2;
+    // 允许出战的最大人数。
     const int MaxTeamSize = 3;
+    // 每个角色的装备槽上限。
     const int MaxEquipmentSlots = 6;
+    // 当前初始装备方案的版本。
     const int CurrentEquipmentSeedVersion = 1;
+    // 自动生成角色实例 ID 的前缀。
     const string AutoOwnedPrefix = "shiki_auto_";
 
+    // 主存档文件的位置。
     public static string SavePath
     {
         get { return Path.Combine(Application.persistentDataPath, SaveFileName); }
     }
 
+    // 备份存档文件的位置。
     public static string BackupPath => SavePath + ".bak";
 
     public static bool TryDeserialize(string json, out PlayerSaveData saveData, out string error)
@@ -32,6 +40,7 @@ public static class PlayerSaveManager
             error = null;
             return true;
         }
+        // exception：当前捕获的异常。
         catch (Exception exception)
         {
             saveData = null;
@@ -43,19 +52,23 @@ public static class PlayerSaveManager
     // 首次启动创建存档；已有文件读取失败时保留损坏文件并尝试恢复备份。
     public static PlayerSaveData Load()
     {
+        // savePath：主存档文件的位置。
         string savePath = SavePath;
         if (!File.Exists(savePath))
         {
+            // defaultSave：无法使用已有存档时准备的初始数据。
             PlayerSaveData defaultSave = CreateDefaultSave();
             Save(defaultSave);
             return defaultSave;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData;
         try
         {
             saveData = ReadSave(savePath);
         }
+        // exception：当前捕获的异常。
         catch (Exception exception)
         {
             PreserveCorruptSave(savePath, exception);
@@ -64,6 +77,7 @@ public static class PlayerSaveManager
                 saveData = File.Exists(BackupPath) ? ReadSave(BackupPath) : null;
                 if (saveData != null) Debug.LogWarning("Recovered player save from backup.");
             }
+            // backupException：处理备份文件时捕获的异常。
             catch (Exception backupException)
             {
                 Debug.LogError("Backup save recovery failed: " + backupException.Message);
@@ -78,6 +92,7 @@ public static class PlayerSaveManager
             return saveData;
         }
 
+        // changed：记录变化或通知订阅者刷新。
         bool changed = Migrate(saveData);
         changed |= EnsureAllSkillReadyShikisOwned(saveData);
         changed |= EnsureStarterEquipments(saveData);
@@ -98,13 +113,16 @@ public static class PlayerSaveManager
         EnsureLists(saveData);
         saveData.saveVersion = CurrentSaveVersion;
         saveData.lastSavedUtc = DateTime.UtcNow.ToString("O");
+        // directory：报告所在的文件夹。
         string directory = Path.GetDirectoryName(SavePath);
         if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
         {
             Directory.CreateDirectory(directory);
         }
 
+        // json：序列化后用于读写的数据文本。
         string json = JsonUtility.ToJson(saveData, true);
+        // temporaryPath：正式写入前暂存新存档的位置。
         string temporaryPath = SavePath + ".tmp";
         File.WriteAllText(temporaryPath, json);
         try
@@ -125,6 +143,7 @@ public static class PlayerSaveManager
     // 构造首次进入游戏使用的存档与初始出战队伍。
     public static PlayerSaveData CreateDefaultSave()
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = new PlayerSaveData();
         saveData.saveVersion = CurrentSaveVersion;
         saveData.gold = 1000;
@@ -132,8 +151,10 @@ public static class PlayerSaveManager
         EnsureAllSkillReadyShikisOwned(saveData);
         EnsureStarterEquipments(saveData);
 
+        // i：遍历 saveData.ownedShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedShikis.Count && saveData.teamShikiInstanceIds.Count < MaxTeamSize; i++)
         {
+            // ownedShiki：玩家拥有的某个角色实例。
             OwnedShikiData ownedShiki = saveData.ownedShikis[i];
             if (ownedShiki != null && !string.IsNullOrEmpty(ownedShiki.instanceId))
             {
@@ -153,7 +174,9 @@ public static class PlayerSaveManager
             return null;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = CreateOwnedShiki(GenerateShikiInstanceId(), shikigamiId, level);
         saveData.ownedShikis.Add(ownedShiki);
         Save(saveData);
@@ -174,7 +197,9 @@ public static class PlayerSaveManager
             return null;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // equipment：正在查询或修改的装备。
         OwnedEquipmentData equipment = new OwnedEquipmentData();
         equipment.instanceId = GenerateEquipmentInstanceId();
         equipment.equipmentDataId = equipmentDataId;
@@ -191,8 +216,11 @@ public static class PlayerSaveManager
     // 更新灵印所属的角色和槽位，并持久化装备变更。
     public static bool EquipItem(string shikiInstanceId, string equipmentInstanceId)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = FindOwnedShikiByInstanceId(saveData, shikiInstanceId);
+        // equipment：正在查询或修改的装备。
         OwnedEquipmentData equipment = FindEquipment(saveData, equipmentInstanceId);
         if (ownedShiki == null || equipment == null)
         {
@@ -200,16 +228,20 @@ public static class PlayerSaveManager
         }
 
         EnsureShikiLists(ownedShiki);
+        // shikiIndex：遍历 saveData.ownedShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int shikiIndex = 0; shikiIndex < saveData.ownedShikis.Count; shikiIndex++)
         {
+            // candidate：正在检查是否满足条件的候选项。
             OwnedShikiData candidate = saveData.ownedShikis[shikiIndex];
             if (candidate == null) continue;
             EnsureShikiLists(candidate);
             candidate.equippedItemInstanceIds.Remove(equipmentInstanceId);
         }
 
+        // i：从后往前遍历时使用的下标。
         for (int i = ownedShiki.equippedItemInstanceIds.Count - 1; i >= 0; i--)
         {
+            // equipped：已穿戴的物品或其绑定情况。
             OwnedEquipmentData equipped = FindEquipment(saveData, ownedShiki.equippedItemInstanceIds[i]);
             if (equipped == null || equipped.slotIndex == equipment.slotIndex)
                 ownedShiki.equippedItemInstanceIds.RemoveAt(i);
@@ -226,7 +258,9 @@ public static class PlayerSaveManager
 
     public static bool UnequipItem(string shikiInstanceId, string equipmentInstanceId)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = FindOwnedShikiByInstanceId(saveData, shikiInstanceId);
         if (ownedShiki == null || string.IsNullOrEmpty(equipmentInstanceId))
         {
@@ -234,6 +268,7 @@ public static class PlayerSaveManager
         }
 
         EnsureShikiLists(ownedShiki);
+        // removed：本次移除的内容或数量。
         bool removed = ownedShiki.equippedItemInstanceIds.Remove(equipmentInstanceId);
         if (removed)
         {
@@ -247,7 +282,9 @@ public static class PlayerSaveManager
     // 涉及的调用：EquipmentUpgradeRules.IsMaxLevel()、EquipmentUpgradeRules.ClampLevel()。
     public static bool TryUpgradeEquipment(string equipmentInstanceId)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // equipment：正在查询或修改的装备。
         OwnedEquipmentData equipment = FindEquipment(saveData, equipmentInstanceId);
         if (equipment == null || EquipmentUpgradeRules.IsMaxLevel(equipment.level))
         {
@@ -262,6 +299,7 @@ public static class PlayerSaveManager
     // 校验出战实例编号并保存名单，供下一次战斗装载。
     public static void SetTeam(List<string> shikiInstanceIds)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
         saveData.teamShikiInstanceIds.Clear();
         if (shikiInstanceIds == null)
@@ -270,8 +308,10 @@ public static class PlayerSaveManager
             return;
         }
 
+        // i：遍历 shikiInstanceIds 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < shikiInstanceIds.Count && saveData.teamShikiInstanceIds.Count < MaxTeamSize; i++)
         {
+            // instanceId：区分同一配置下不同个体的唯一编号。
             string instanceId = shikiInstanceIds[i];
             if (OwnsShiki(saveData, instanceId) && !saveData.teamShikiInstanceIds.Contains(instanceId))
             {
@@ -289,6 +329,7 @@ public static class PlayerSaveManager
             return;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
         saveData.gold += amount;
         Save(saveData);
@@ -301,6 +342,7 @@ public static class PlayerSaveManager
             return true;
         }
 
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
         if (saveData.gold < amount)
         {
@@ -315,8 +357,10 @@ public static class PlayerSaveManager
     public static void MarkStageCompleted(string stageId)
     {
         if (string.IsNullOrWhiteSpace(stageId)) return;
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
         if (!saveData.completedStageIds.Contains(stageId)) saveData.completedStageIds.Add(stageId);
+        // stageNumber：从关卡标识解析出的关卡序号。
         if (int.TryParse(stageId, out int stageNumber))
             saveData.highestUnlockedStage = Mathf.Max(saveData.highestUnlockedStage, stageNumber + 1);
         Save(saveData);
@@ -324,7 +368,9 @@ public static class PlayerSaveManager
 
     public static int GetResourceAmount(string resourceId)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // resource：存档中正在查找或更新的资源项。
         PlayerResourceData resource = FindResource(saveData, resourceId);
         return resource == null ? 0 : resource.amount;
     }
@@ -332,7 +378,9 @@ public static class PlayerSaveManager
     public static void AddResource(string resourceId, int amount)
     {
         if (string.IsNullOrWhiteSpace(resourceId) || amount <= 0) return;
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // resource：存档中正在查找或更新的资源项。
         PlayerResourceData resource = FindResource(saveData, resourceId);
         if (resource == null)
         {
@@ -346,7 +394,9 @@ public static class PlayerSaveManager
     public static bool SpendResource(string resourceId, int amount)
     {
         if (amount <= 0) return true;
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
+        // resource：存档中正在查找或更新的资源项。
         PlayerResourceData resource = FindResource(saveData, resourceId);
         if (resource == null || resource.amount < amount) return false;
         resource.amount -= amount;
@@ -358,14 +408,17 @@ public static class PlayerSaveManager
     public static List<OwnedShikiData> GetTeamShikis(PlayerSaveData saveData)
     {
         EnsureLists(saveData);
+        // team：准备保存或还原的出战队伍。
         List<OwnedShikiData> team = new List<OwnedShikiData>();
         if (saveData == null)
         {
             return team;
         }
 
+        // i：遍历 saveData.teamShikiInstanceIds 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.teamShikiInstanceIds.Count; i++)
         {
+            // ownedShiki：玩家拥有的某个角色实例。
             OwnedShikiData ownedShiki = FindOwnedShikiByInstanceId(saveData, saveData.teamShikiInstanceIds[i]);
             if (ownedShiki != null)
             {
@@ -384,8 +437,10 @@ public static class PlayerSaveManager
             return null;
         }
 
+        // i：遍历 saveData.ownedShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedShikis.Count; i++)
         {
+            // ownedShiki：玩家拥有的某个角色实例。
             OwnedShikiData ownedShiki = saveData.ownedShikis[i];
             if (ownedShiki != null && ownedShiki.instanceId == instanceId)
             {
@@ -410,8 +465,10 @@ public static class PlayerSaveManager
             return null;
         }
 
+        // i：遍历 saveData.ownedEquipments 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedEquipments.Count; i++)
         {
+            // equipment：正在查询或修改的装备。
             OwnedEquipmentData equipment = saveData.ownedEquipments[i];
             if (equipment != null && equipment.instanceId == equipmentInstanceId)
             {
@@ -425,21 +482,26 @@ public static class PlayerSaveManager
 
     public static List<OwnedEquipmentData> GetEquippedItems(string shikiInstanceId)
     {
+        // saveData：本页或当前操作读取的玩家存档。
         PlayerSaveData saveData = Load();
         return GetEquippedItems(saveData, shikiInstanceId);
     }
 
     public static List<OwnedEquipmentData> GetEquippedItems(PlayerSaveData saveData, string shikiInstanceId)
     {
+        // equippedItems：角色各槽位已穿戴的装备。
         var equippedItems = new List<OwnedEquipmentData>();
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = FindOwnedShikiByInstanceId(saveData, shikiInstanceId);
         if (ownedShiki == null || ownedShiki.equippedItemInstanceIds == null)
         {
             return equippedItems;
         }
 
+        // i：遍历 ownedShiki.equippedItemInstanceIds 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < ownedShiki.equippedItemInstanceIds.Count; i++)
         {
+            // equipment：正在查询或修改的装备。
             OwnedEquipmentData equipment = FindEquipment(saveData, ownedShiki.equippedItemInstanceIds[i]);
             if (equipment != null)
             {
@@ -460,10 +522,14 @@ public static class PlayerSaveManager
             return false;
         }
 
+        // changed：记录变化或通知订阅者刷新。
         bool changed = false;
+        // allShikis：可供查询的全部角色配置。
         List<shikigamiDatas> allShikis = ShikiDataRepository.GetAll();
+        // i：遍历 allShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < allShikis.Count; i++)
         {
+            // shikiData：角色的基础配置。
             shikigamiDatas shikiData = allShikis[i];
             if (!HasUsableSkills(shikiData) || FindOwnedShikiByShikigamiId(saveData, shikiData.shikigamiId) != null)
             {
@@ -484,6 +550,7 @@ public static class PlayerSaveManager
             return false;
         }
 
+        // i：遍历 shikiData.shikskill 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < shikiData.shikskill.Length; i++)
         {
             if (shikiData.shikskill[i] != null)
@@ -503,8 +570,10 @@ public static class PlayerSaveManager
             return null;
         }
 
+        // i：遍历 saveData.ownedShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedShikis.Count; i++)
         {
+            // ownedShiki：玩家拥有的某个角色实例。
             OwnedShikiData ownedShiki = saveData.ownedShikis[i];
             if (ownedShiki != null && ownedShiki.shikigamiId == shikigamiId)
             {
@@ -518,6 +587,7 @@ public static class PlayerSaveManager
 
     static OwnedShikiData CreateOwnedShiki(string instanceId, string shikigamiId, int level)
     {
+        // ownedShiki：玩家拥有的某个角色实例。
         OwnedShikiData ownedShiki = new OwnedShikiData();
         ownedShiki.instanceId = instanceId;
         ownedShiki.shikigamiId = shikigamiId;
@@ -560,7 +630,10 @@ public static class PlayerSaveManager
 
     static PlayerSaveData ReadSave(string path)
     {
+        // json：序列化后用于读写的数据文本。
         string json = File.ReadAllText(path);
+        // saveData：本页或当前操作读取的玩家存档。
+        // error：调用失败时返回的具体原因。
         if (!TryDeserialize(json, out PlayerSaveData saveData, out string error))
             throw new InvalidDataException(error);
         return saveData;
@@ -572,10 +645,13 @@ public static class PlayerSaveManager
         if (!File.Exists(path)) return;
         try
         {
+            // directory：报告所在的文件夹。
             string directory = Path.GetDirectoryName(path);
+            // fileName：去掉目录后使用的文件名称。
             string fileName = "player_save.corrupt." + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".json";
             File.Copy(path, Path.Combine(directory ?? string.Empty, fileName), true);
         }
+        // copyException：复制文件时捕获的异常。
         catch (Exception copyException)
         {
             Debug.LogError("Could not preserve damaged save: " + copyException.Message);
@@ -585,6 +661,7 @@ public static class PlayerSaveManager
     static bool Migrate(PlayerSaveData saveData)
     {
         if (saveData == null) return false;
+        // changed：记录变化或通知订阅者刷新。
         bool changed = false;
         EnsureLists(saveData);
         if (saveData.saveVersion < 1)
@@ -608,6 +685,7 @@ public static class PlayerSaveManager
     static PlayerResourceData FindResource(PlayerSaveData saveData, string resourceId)
     {
         if (saveData?.resources == null || string.IsNullOrWhiteSpace(resourceId)) return null;
+        // i：遍历 saveData.resources 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.resources.Count; i++)
             if (saveData.resources[i] != null && saveData.resources[i].resourceId == resourceId)
                 return saveData.resources[i];
@@ -616,8 +694,10 @@ public static class PlayerSaveManager
 
     static void AddStarterSet(PlayerSaveData saveData, string equipmentDataId, string mainStat, string subStat)
     {
+        // slot：当前装备或角色槽位。
         for (int slot = 1; slot <= MaxEquipmentSlots; slot++)
         {
+            // equipment：正在查询或修改的装备。
             var equipment = new OwnedEquipmentData
             {
                 instanceId = GenerateEquipmentInstanceId(),
@@ -657,11 +737,13 @@ public static class PlayerSaveManager
         if (saveData.resources == null) saveData.resources = new List<PlayerResourceData>();
         saveData.highestUnlockedStage = Mathf.Max(1, saveData.highestUnlockedStage);
 
+        // i：遍历 saveData.ownedShikis 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedShikis.Count; i++)
         {
             EnsureShikiLists(saveData.ownedShikis[i]);
         }
 
+        // i：遍历 saveData.ownedEquipments 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedEquipments.Count; i++)
         {
             EnsureEquipmentLists(saveData.ownedEquipments[i]);
@@ -690,11 +772,15 @@ public static class PlayerSaveManager
     static bool NormalizeEquipmentLevels(PlayerSaveData saveData)
     {
         if (saveData == null || saveData.ownedEquipments == null) return false;
+        // changed：记录变化或通知订阅者刷新。
         bool changed = false;
+        // i：遍历 saveData.ownedEquipments 时的下标，从当前位置取出本轮要处理的元素。
         for (int i = 0; i < saveData.ownedEquipments.Count; i++)
         {
+            // equipment：正在查询或修改的装备。
             OwnedEquipmentData equipment = saveData.ownedEquipments[i];
             if (equipment == null) continue;
+            // normalized：换算到统一范围后的数值。
             int normalized = EquipmentUpgradeRules.ClampLevel(equipment.level);
             if (normalized == equipment.level) continue;
             equipment.level = normalized;
